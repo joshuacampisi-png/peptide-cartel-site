@@ -2,7 +2,7 @@
    build-equipment.js: the Peptide Cartel Equipment shop section (equipment.html).
    A clean grid of injecting + reconstitution gear (like Pepology), wired to the
    site cart. Pack-size products render selectable pack chips; single items show
-   a price + Add to cart. Images live in np-assets/equip/<slug>.jpg.
+   a price + Add to cart. Images live in np-assets/equip-nobg/<slug>.jpg.
    Run: node build-equipment.js
    ===================================================================== */
 'use strict';
@@ -41,7 +41,7 @@ function eqCard(p) {
   const packTag = (!multi && first.strength) ? ' <span class="eq-tag">' + esc(first.strength) + '</span>' : '';
   return (
     '<article class="eq-card" data-slug="' + attr(p.slug) + '">' +
-      '<div class="eq-media"><img src="np-assets/equip/' + attr(p.img) + '?v=' + IMGV + '" alt="' + attr(p.name) + '" width="760" height="760" loading="lazy"></div>' +
+      '<div class="eq-media"><img src="np-assets/equip-nobg/' + attr(p.img) + '?v=' + IMGV + '" alt="' + attr(p.name) + '" width="760" height="760" loading="lazy"></div>' +
       '<div class="eq-body">' +
         '<span class="eq-cat">Equipment</span>' +
         '<h3 class="eq-name">' + esc(p.name) + packTag + '</h3>' +
@@ -67,7 +67,7 @@ function eqKitCard() {
   return (
     '<article class="eq-card eq-card-kit" data-slug="' + attr(id) + '">' +
       '<span class="eq-best">Best value</span>' +
-      '<div class="eq-media"><img src="np-assets/pep/' + attr(cat.FULLKIT_PRODUCT.img) + '?v=' + IMGV + '" alt="Full Reconstitution Kit" width="760" height="760" loading="lazy"></div>' +
+      '<div class="eq-media"><img src="np-assets/pep-nobg/' + attr(cat.FULLKIT_PRODUCT.img) + '?v=' + IMGV + '" alt="Full Reconstitution Kit" width="760" height="760" loading="lazy"></div>' +
       '<div class="eq-body">' +
         '<span class="eq-cat">Equipment</span>' +
         '<h3 class="eq-name">Full Reconstitution Kit</h3>' +
@@ -93,7 +93,7 @@ function eqRefillCard() {
   return (
     '<article class="eq-card eq-card-kit eq-card-refill" data-slug="' + attr(id) + '">' +
       '<span class="eq-best eq-best-refill">Refill</span>' +
-      '<div class="eq-media"><img src="np-assets/pep/' + attr(cat.REFILLKIT_PRODUCT.img) + '?v=' + IMGV + '" alt="Pen Refill Kit" width="760" height="760" loading="lazy"></div>' +
+      '<div class="eq-media"><img src="np-assets/pep-nobg/' + attr(cat.REFILLKIT_PRODUCT.img) + '?v=' + IMGV + '" alt="Pen Refill Kit" width="760" height="760" loading="lazy"></div>' +
       '<div class="eq-body">' +
         '<span class="eq-cat">Equipment</span>' +
         '<h3 class="eq-name">Pen Refill Kit</h3>' +

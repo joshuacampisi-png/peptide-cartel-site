@@ -38,6 +38,7 @@ let PDP_COPY = {};
 try { PDP_COPY = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdp-copy.json'), 'utf8')); } catch (e) { PDP_COPY = {}; }
 
 const SITE = 'https://www.peptidecartel.com.au';
+const NO_KITS = true; // Peptide Cartel: vials only, Full Kit variant removed sitewide.
 const WA = '61420744532';
 const ENQUIRE = "Hi Peptide Cartel, I'd like some help choosing a research peptide.";
 
@@ -80,14 +81,14 @@ function buildShopData() {
       const stackable = p.cat !== 'Equipment' && !isBundle && !p.noKit;
       variants[baseId] = {
         name: p.name, strength: variant.strength, price: variant.price_aud,
-        stock: variant.stock_quantity, img: (p.isEquipment ? 'np-assets/equip/' : 'np-assets/pep/') + p.img, isKit: false, slug: p.slug, stackable: stackable, cat: p.cat,
+        stock: variant.stock_quantity, img: (p.isEquipment ? 'np-assets/equip-nobg/' : 'np-assets/pep-nobg/') + p.img, isKit: false, slug: p.slug, stackable: stackable, cat: p.cat,
       };
       // A "was" price (only the Spring Stack bundle carries one) drives the
       // strikethrough + savings chip the cart and checkout render on that line.
       if (p.wasAud) variants[baseId].was = p.wasAud;
       // No Full Kit variant for equipment (its own range), the equipment upsells,
       // or oral tablets (p.noKit — nothing to reconstitute, so no kit is offered).
-      if (!p.isEquipment && !isBundle && !p.noKit && p.slug !== cat.UPSELL_PRODUCT.slug && p.slug !== cat.FULLKIT_PRODUCT.slug) {
+      if (!p.isEquipment && !isBundle && !p.noKit && !NO_KITS && p.slug !== cat.UPSELL_PRODUCT.slug && p.slug !== cat.FULLKIT_PRODUCT.slug) {
         variants[baseId + '-kit'] = {
           name: p.name, strength: variant.strength, price: variant.kit_price_aud,
           stock: variant.stock_quantity, img: cat.KIT_IMAGE, isKit: true, slug: p.slug, stackable: stackable, cat: p.cat,
@@ -179,21 +180,21 @@ function buildShopData() {
     // solvent), then the standalone Full Kit at $95. Kits carry `includes` (a
     // "what's in the kit" dropdown) and the refill carries a `note`.
     upsells: [
-      { id: cat.REFILLKIT_PRODUCT.slug, name: cfg.REFILL_KIT.name, blurb: cfg.REFILL_KIT.blurb, img: 'np-assets/pep/' + cat.REFILLKIT_PRODUCT.img, price: cat.REFILLKIT_PRODUCT.variants[0].price_aud, includes: cfg.REFILL_INCLUDES, note: cfg.REFILL_KIT.note },
-      { id: cat.UPSELL_PRODUCT.slug, name: cfg.UPSELL.name, blurb: cfg.UPSELL.blurb, img: 'np-assets/pep/' + cat.UPSELL_PRODUCT.img, price: cat.UPSELL_PRODUCT.variants[0].price_aud },
-      { id: cat.FULLKIT_PRODUCT.slug, name: cfg.FULL_KIT.name, blurb: cfg.FULL_KIT.blurb, img: 'np-assets/pep/' + cat.FULLKIT_PRODUCT.img, price: cat.FULLKIT_PRODUCT.variants[0].price_aud, valueAud: cfg.FULL_KIT.valueAud, includes: cfg.KIT_INCLUDES },
+      { id: cat.REFILLKIT_PRODUCT.slug, name: cfg.REFILL_KIT.name, blurb: cfg.REFILL_KIT.blurb, img: 'np-assets/pep-nobg/' + cat.REFILLKIT_PRODUCT.img, price: cat.REFILLKIT_PRODUCT.variants[0].price_aud, includes: cfg.REFILL_INCLUDES, note: cfg.REFILL_KIT.note },
+      { id: cat.UPSELL_PRODUCT.slug, name: cfg.UPSELL.name, blurb: cfg.UPSELL.blurb, img: 'np-assets/pep-nobg/' + cat.UPSELL_PRODUCT.img, price: cat.UPSELL_PRODUCT.variants[0].price_aud },
+      { id: cat.FULLKIT_PRODUCT.slug, name: cfg.FULL_KIT.name, blurb: cfg.FULL_KIT.blurb, img: 'np-assets/pep-nobg/' + cat.FULLKIT_PRODUCT.img, price: cat.FULLKIT_PRODUCT.variants[0].price_aud, valueAud: cfg.FULL_KIT.valueAud, includes: cfg.KIT_INCLUDES },
     ],
     // The bac water upsell alone, for the PDP inline slot (PDP already offers the
     // per-variant Full Kit option, so it only needs the solvent add-on).
-    upsell: { id: cat.UPSELL_PRODUCT.slug, name: cfg.UPSELL.name, blurb: cfg.UPSELL.blurb, img: 'np-assets/pep/' + cat.UPSELL_PRODUCT.img, price: cat.UPSELL_PRODUCT.variants[0].price_aud },
+    upsell: { id: cat.UPSELL_PRODUCT.slug, name: cfg.UPSELL.name, blurb: cfg.UPSELL.blurb, img: 'np-assets/pep-nobg/' + cat.UPSELL_PRODUCT.img, price: cat.UPSELL_PRODUCT.variants[0].price_aud },
     kitUpsellAud: cat.KIT_UPSELL_AUD,
     kitImage: cat.KIT_IMAGE,
     kitIncludes: cfg.KIT_INCLUDES,
-    upsellIds: [cat.UPSELL_PRODUCT.slug, cat.FULLKIT_PRODUCT.slug],
+    upsellIds: [cat.UPSELL_PRODUCT.slug],
     // Featured products (hero order) with a from-price, for the homepage tiles.
     featured: cfg.FEATURED_ORDER.map(function (slug) {
       var p = cat.productBySlug(slug); if (!p) return null;
-      return { slug: p.slug, name: p.name, img: 'np-assets/pep/' + p.img, fromPrice: minPrice(p), multi: p.variants.length > 1, soldOut: isSoldOut(p) };
+      return { slug: p.slug, name: p.name, img: 'np-assets/pep-nobg/' + p.img, fromPrice: minPrice(p), multi: p.variants.length > 1, soldOut: isSoldOut(p) };
     }).filter(Boolean),
     // Lightweight product list for the predictive shop search: one entry per
     // product (deduped, sold-out sunk to the bottom). `terms` is the searchable
@@ -207,7 +208,7 @@ function buildShopData() {
       var terms = (p.name + ' ' + (p.buyLabel || '') + ' ' + (p.cat || '') + ' ' + nameAliases(p.name)
         + ' peptide peptides research peptide' + syn
         + ' ' + (SEARCH_SYN[p.slug] || '') + ' ' + (p.searchTerms || '')).toLowerCase().replace(/\s+/g, ' ').trim();
-      return { slug: p.slug, name: p.name, label: p.buyLabel || p.name, cat: p.cat, img: 'np-assets/pep/' + p.img, href: 'shop-' + p.slug + '.html', fromPrice: minPrice(p), soldOut: isSoldOut(p), terms: terms };
+      return { slug: p.slug, name: p.name, label: p.buyLabel || p.name, cat: p.cat, img: 'np-assets/pep-nobg/' + p.img, href: 'shop-' + p.slug + '.html', fromPrice: minPrice(p), soldOut: isSoldOut(p), terms: terms };
     // Equipment range (incl. the reconstitution waters) is searchable too. It has
     // no per-product PDP, so results link to equipment.html. Synonyms let common
     // shopper searches ("bac water", "solvent", "diluent") match.
@@ -225,7 +226,7 @@ function buildShopData() {
       if (/cartridge/i.test(p.name)) syn += ' cartridge vial';
       if (/case/i.test(p.name)) syn += ' case carry case storage travel';
       var terms = (p.name + ' ' + strengths + syn + ' ' + (p.cat || '') + ' ' + nameAliases(p.name)).toLowerCase().replace(/\s+/g, ' ').trim();
-      return { slug: p.slug, name: p.name, label: p.name, cat: p.cat, img: 'np-assets/equip/' + p.img, href: 'equipment.html', fromPrice: minPrice(p), soldOut: isSoldOut(p), terms: terms };
+      return { slug: p.slug, name: p.name, label: p.name, cat: p.cat, img: 'np-assets/equip-nobg/' + p.img, href: 'equipment.html', fromPrice: minPrice(p), soldOut: isSoldOut(p), terms: terms };
     })),
   };
   const body = 'window.NP_SHOP=' + JSON.stringify({ config: config, variants: variants }) + ';\n';
@@ -282,6 +283,17 @@ function cardBuyRow(p, variant, active) {
           '<div class="npp-oralbuy-top"><span class="npp-oralbuy-total">' + singleP + '</span>' + (oSave > 0 ? '<span class="npp-oralbuy-save">Save ' + oSave + '%</span>' : '') + '</div>' +
           '<span class="npp-oralbuy-per">' + (oN > 1 ? price(Math.round(variant.price_aud / oN)) + ' per pack' : 'Single pack') + '</span>' +
         '</div>' +
+        '<button type="button" class="npp-add" data-add-row' + (soldOut ? ' disabled' : '') + '>' + CART_ICON + '<span>' + (soldOut ? 'Sold out' : 'Add to cart') + '</span>' + (soldOut ? '' : ' <span class="npp-add-p">' + singleP + '</span>') + '</button>' +
+      '</div>'
+    );
+  }
+  // Peptide Cartel: vials only. A clean single-vial price row (no kit choice).
+  if (NO_KITS) {
+    return (
+      '<div class="npp-buyrow npp-buyrow-solo"' + (active ? '' : ' hidden') + ' data-str="' + attr(variant.strength || '_') + '">' +
+        '<div class="npp-stock npp-stock-' + st.key + '">' + (st.key === 'in' ? CHECK_ICON : '') + esc(st.label) + '</div>' +
+        '<button type="button" class="npp-cell is-sel" data-kind="single" data-id="' + attr(singleId) + '" data-price="' + attr(singleP) + '" hidden aria-hidden="true" tabindex="-1"></button>' +
+        '<div class="npp-oralbuy"><div class="npp-oralbuy-top"><span class="npp-oralbuy-total">' + singleP + '</span></div><span class="npp-oralbuy-per">Single research vial</span></div>' +
         '<button type="button" class="npp-add" data-add-row' + (soldOut ? ' disabled' : '') + '>' + CART_ICON + '<span>' + (soldOut ? 'Sold out' : 'Add to cart') + '</span>' + (soldOut ? '' : ' <span class="npp-add-p">' + singleP + '</span>') + '</button>' +
       '</div>'
     );
@@ -359,9 +371,9 @@ function card(p) {
   ) : '<span class="npp-verify npp-verify-none" aria-hidden="true"></span>';
   return (
     '<article class="npp-card' + (soldOut ? ' npp-card-out' : '') + '" data-slug="' + attr(p.slug) + '" data-cat="' + attr(p.cat) + '">' +
-      '<a class="npp-media" data-mode="' + (p.noKit ? 'single' : 'kit') + '"' + (p.noKit ? '' : ' data-has-kit="1"') + ' href="shop-' + attr(p.slug) + '.html" aria-label="' + attr(p.name) + ' details">' +
-        '<span class="npp-media-item npp-media-vial"><img src="np-assets/pep/' + attr(p.img) + '?v=20260928" alt="' + attr(p.name + (p.oral ? ' oral tablets' : ' research vial')) + '" width="' + (p.oral ? '1000' : '760') + '" height="1000" ' + (p.oral ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + '></span>' +
-        (p.noKit ? '' : '<span class="npp-media-plus" aria-hidden="true">+</span><span class="npp-media-item npp-media-kit"><img src="' + attr(cat.KIT_IMAGE) + '?v=20260928" alt="' + attr(p.name + ' Full Kit') + '" width="1100" height="1100" loading="lazy"></span>') +
+      '<a class="npp-media" data-mode="' + ((p.noKit || NO_KITS) ? 'single' : 'kit') + '"' + ((p.noKit || NO_KITS) ? '' : ' data-has-kit="1"') + ' href="shop-' + attr(p.slug) + '.html" aria-label="' + attr(p.name) + ' details">' +
+        '<span class="npp-media-item npp-media-vial"><img src="np-assets/pep-nobg/' + attr(p.img) + '?v=20260928" alt="' + attr(p.name + (p.oral ? ' oral tablets' : ' research vial')) + '" width="' + (p.oral ? '1000' : '760') + '" height="1000" ' + (p.oral ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + '></span>' +
+        ((p.noKit || NO_KITS) ? '' : '<span class="npp-media-plus" aria-hidden="true">+</span><span class="npp-media-item npp-media-kit"><img src="' + attr(cat.KIT_IMAGE) + '?v=20260928" alt="' + attr(p.name + ' Full Kit') + '" width="1100" height="1100" loading="lazy"></span>') +
       '</a>' +
       '<div class="npp-body">' +
         '<span class="npp-cat">' + esc(p.cat) + '</span>' +
@@ -381,7 +393,7 @@ function buildShopPage() {
   const SLUG = 'shop-peptides.html';
   const URL = SITE + '/' + SLUG;
   const TITLE = 'Shop All Research Peptides | Prices, Kits & COAs | Peptide Cartel';
-  const DESC = 'Shop the full Pepology research range from Peptide Cartel Australia. Every vial priced, with a Full Kit option and a verified Novagen Certificate of Analysis on every batch. Add to cart and check out. Research use only.';
+  const DESC = 'Shop the full Pepology research range from Peptide Cartel Australia. Every vial priced, with a verified Novagen Certificate of Analysis on every batch. Add to cart and check out. Research use only.';
   const OG_IMG = SITE + '/np-assets/opt/desktop-hero.jpg';
 
   const chips = ['All'].concat(cat.CATEGORIES).map(function (c, i) {
@@ -406,7 +418,7 @@ function buildShopPage() {
     '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
     '<meta name="theme-color" content="#0b3b3f">\n' +
     '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Peptide Cartel">\n' +
-    '<meta property="og:title" content="Shop all research peptides, priced, with Full Kits and COAs | Peptide Cartel">\n' +
+    '<meta property="og:title" content="Shop all research peptides, priced, with COAs | Peptide Cartel">\n' +
     '<meta property="og:description" content="' + attr(DESC) + '">\n' +
     '<meta property="og:url" content="' + URL + '">\n' +
     '<meta property="og:image" content="' + OG_IMG + '">\n' +
@@ -421,7 +433,7 @@ function buildShopPage() {
     '  <section class="sp-hero">\n    <div class="wrap">\n' +
     '      <div class="sp-eyebrow">The full range</div>\n' +
     '      <h1>Shop all peptides</h1>\n' +
-    '      <p class="lead">Every research compound in our range, priced, with a Full Kit option and a verified Novagen Certificate of Analysis on every batch. Pick a strength, add to cart and check out. Free Express shipping over $' + cfg.FREE_SHIPPING.thresholdAud + '.</p>\n' +
+    '      <p class="lead">Every research compound in our range, priced, with a verified Novagen Certificate of Analysis on every batch. Pick a strength, add to cart and check out. Free Express shipping over $' + cfg.FREE_SHIPPING.thresholdAud + '.</p>\n' +
     '      <p class="sp-ruo">Research use only.</p>\n' +
     '    </div>\n  </section>\n\n' +
     '  <div class="sp-filterbar">\n    <div class="sp-filters" role="group" aria-label="Filter products by category">' + chips + '</div>\n  </div>\n\n' +
@@ -489,10 +501,10 @@ function pdp(p) {
   const URL = SITE + '/shop-' + p.slug + '.html';
   const TITLE = p.noKit
     ? p.name + ' | Buy oral peptide tablets in Australia, Novagen COA | Peptide Cartel'
-    : p.name + ' | Price, Full Kit & Novagen COA | Peptide Cartel';
+    : p.name + ' | Price & Novagen COA | Peptide Cartel';
   const DESC = p.noKit
     ? p.name + ' for research use. ' + p.blurb + ' 25, 50 and 100 tablet packs, no reconstitution and no needles, with a verified Novagen Certificate of Analysis. Research use only.'
-    : p.name + ' for research use. ' + p.blurb + ' Single vial or Full Kit, with a verified Novagen Certificate of Analysis. Research use only.';
+    : p.name + ' for research use. ' + p.blurb + ' Supplied as a single research vial, with a verified Novagen Certificate of Analysis. Research use only.';
 
   // strength options (in-stock only)
   const strChips = (hasStrengths && !productSoldOut) ? (
@@ -527,20 +539,35 @@ function pdp(p) {
         '</div>'
       );
     }
+    // Peptide Cartel: vials only. Single-vial price block, no Single/Kit choice.
+    if (NO_KITS) {
+      return (
+        '<div class="pdp-optblock"' + (i === 0 ? '' : ' hidden') + ' data-str="' + attr(variant.strength || '_') + '">' +
+          '<div class="pdp-stock pdp-stock-' + st.key + '">' + (st.key === 'in' ? CHECK_ICON : '') + esc(st.label) + '</div>' +
+          '<div class="pdp-solo">' +
+            '<span class="pdp-solo-row"><span class="pdp-solo-p">' + price(variant.price_aud) + '</span></span>' +
+            '<span class="pdp-solo-cap">Single research vial · ' + esc(variant.strength) + '</span>' +
+          '</div>' +
+          '<button type="button" class="pdp-add" data-add data-single="' + attr(singleId) + '" data-kit="' + attr(singleId) + '"' + (soldOut ? ' disabled' : '') + '>' +
+            CART_ICON + ' <span class="pdp-add-t">' + (soldOut ? 'Sold out' : 'Add to cart') + '</span> <span class="pdp-add-p">' + (soldOut ? '' : price(variant.price_aud)) + '</span>' +
+          '</button>' +
+        '</div>'
+      );
+    }
     const kitId = singleId + '-kit';
     return (
       '<div class="pdp-optblock"' + (i === 0 ? '' : ' hidden') + ' data-str="' + attr(variant.strength || '_') + '">' +
         '<div class="pdp-stock pdp-stock-' + st.key + '">' + (st.key === 'in' ? CHECK_ICON : '') + esc(st.label) + '</div>' +
         '<div class="pdp-choice" role="radiogroup" aria-label="Single vial or Full Kit">' +
           '<button type="button" class="pdp-pick active" data-pick="single" role="radio" aria-checked="true">' +
-            '<img src="np-assets/pep/' + attr(p.img) + '?v=20260928" alt="' + attr(p.name + ' single vial') + '" width="70" height="70" loading="lazy">' +
+            '<img src="np-assets/pep-nobg/' + attr(p.img) + '?v=20260928" alt="' + attr(p.name + ' single vial') + '" width="70" height="70" loading="lazy">' +
             '<span class="pdp-pick-k">Single Vial</span>' +
             '<span class="pdp-pick-p">' + price(variant.price_aud) + '</span>' +
             '<span class="pdp-pick-note">The vial on its own</span>' +
           '</button>' +
           '<button type="button" class="pdp-pick pdp-pick-kit" data-pick="kit" role="radio" aria-checked="false">' +
             '<span class="pdp-kitflag">Best value</span>' +
-            '<span class="pdp-pick-combo"><img class="pdp-pick-vial" src="np-assets/pep/' + attr(p.img) + '?v=20260928" alt="" width="70" height="70" loading="lazy"><span class="pdp-pick-plus" aria-hidden="true">+</span><img class="pdp-pick-kitimg" src="' + attr(cat.KIT_IMAGE) + '?v=20260928" alt="' + attr(p.name + ' full kit') + '" width="70" height="70" loading="lazy"></span>' +
+            '<span class="pdp-pick-combo"><img class="pdp-pick-vial" src="np-assets/pep-nobg/' + attr(p.img) + '?v=20260928" alt="" width="70" height="70" loading="lazy"><span class="pdp-pick-plus" aria-hidden="true">+</span><img class="pdp-pick-kitimg" src="' + attr(cat.KIT_IMAGE) + '?v=20260928" alt="' + attr(p.name + ' full kit') + '" width="70" height="70" loading="lazy"></span>' +
             '<span class="pdp-pick-k">Full Kit</span>' +
             '<span class="pdp-pick-p">' + price(variant.kit_price_aud) + '</span>' +
             '<span class="pdp-pick-note">Vial + full reconstitution kit</span>' +
@@ -578,7 +605,7 @@ function pdp(p) {
     { q: 'Is ' + p.name + ' for human use?', a: 'No. Everything on Peptide Cartel is supplied strictly for laboratory research and educational reference.' },
     (p.noKit
       ? { q: 'Do the tablets need reconstitution or any equipment?', a: 'No. The tablets are ready as they are, with no bacteriostatic water, no mixing and no needles. Each pack is a bottle of 25 tablets' + (p.tabletStrength ? ' at ' + p.tabletStrength + ' each' : '') + ', and you can buy 1, 2 or 3 packs.' }
-      : { q: 'What is the difference between the Single Vial and the Full Kit?', a: 'The Single Vial is the compound on its own. The Full Kit adds everything needed to reconstitute and handle it: a reusable dosing pen, Bacteriostatic Water, a mixing syringe, needle tips and a travel case.' }),
+      : { q: 'How is ' + p.name + ' supplied?', a: 'As a single research vial at your chosen strength. Every batch is independently tested by Novagen with a Certificate of Analysis you can verify before you buy. Reconstitution gear — bacteriostatic water, pins and syringes — is available separately in our Equipment range.' }),
     { q: 'How do I know it is what it says it is?', a: cert ? 'Every batch is tested by ' + certs.NOVAGEN_LAB_NAME + '. This batch passed at ' + cert.purity + ' purity. You can open the certificate on the lab\'s own register from the button above.' : 'Every batch ships with a verifiable Certificate of Analysis.' },
     { q: 'How does shipping work?', a: 'Standard tracked shipping is $' + cfg.SHIPPING.methods[0].priceAud + ' and Express tracked is $' + cfg.SHIPPING.methods[1].priceAud + ' Australia wide, with free Express shipping once your order is over $' + cfg.FREE_SHIPPING.thresholdAud + '.' },
   ];
@@ -592,10 +619,10 @@ function pdp(p) {
   // price range (single/kit for vials, pack sizes for oral) so Google can show
   // price + availability. No rating (we never fabricate reviews).
   var _sp = [];
-  p.variants.forEach(function (v) { _sp.push(v.price_aud); if (!p.noKit) _sp.push(v.kit_price_aud); });
+  p.variants.forEach(function (v) { _sp.push(v.price_aud); if (!p.noKit && !NO_KITS) _sp.push(v.kit_price_aud); });
   const productJsonLd = {
     '@context': 'https://schema.org', '@type': 'Product', 'name': p.name,
-    'image': [SITE + '/np-assets/pep/' + p.img],
+    'image': [SITE + '/np-assets/pep-nobg/' + p.img],
     'description': DESC,
     'brand': { '@type': 'Brand', 'name': 'Peptide Cartel' },
     'category': p.cat,
@@ -644,7 +671,7 @@ function pdp(p) {
 
   // Shown only when Full Kit is selected: spells out exactly what the kit adds so
   // the buyer understands why it costs more. Hidden by default (single vial).
-  const kitDescHtml = p.noKit ? '' : (
+  const kitDescHtml = (p.noKit || NO_KITS) ? '' : (
     '        <div class="pdp-kitdesc" data-kitdesc hidden role="group" aria-live="polite" aria-label="What the Full Kit includes">\n' +
     '          <div class="pdp-kitdesc-h">' + CHECK_ICON + ' Your Full Kit adds everything to reconstitute and dose it</div>\n' +
     '          <ul class="pdp-kitdesc-list">\n' +
@@ -681,7 +708,7 @@ function pdp(p) {
     '        </div>\n'
   ) : '';
   const oralInfoHtml = p.oral ? (
-    '        <figure class="pdp-oral-figure"><img src="' + A + 'np-assets/pep/' + attr(p.img) + '?v=20260928" alt="' + attr(p.name + ', oral peptide tablets') + '" width="1100" height="1100" loading="lazy"></figure>\n' +
+    '        <figure class="pdp-oral-figure"><img src="' + A + 'np-assets/pep-nobg/' + attr(p.img) + '?v=20260928" alt="' + attr(p.name + ', oral peptide tablets') + '" width="1100" height="1100" loading="lazy"></figure>\n' +
     oralBlock(oral.what) +
     oralBlock(oral.bio) +
     ((oral.seo && oral.seo.length) ? ('        <div class="pdp-oral-seo">\n' + (oral.seoTitle ? '          <h2>' + esc(oral.seoTitle) + '</h2>\n' : '') + oral.seo.map(function (s) { var paras = Array.isArray(s.p) ? s.p : [s.p]; return '          <h3>' + esc(s.h) + '</h3>\n' + paras.map(function (t) { return '          <p>' + esc(t) + '</p>\n'; }).join(''); }).join('') + '        </div>\n') : '') +
@@ -700,7 +727,7 @@ function pdp(p) {
     '<meta property="og:title" content="' + attr(p.name + ' | Peptide Cartel') + '">\n' +
     '<meta property="og:description" content="' + attr(DESC) + '">\n' +
     '<meta property="og:url" content="' + URL + '">\n' +
-    '<meta property="og:image" content="' + SITE + '/np-assets/pep/' + attr(p.img) + '">\n' +
+    '<meta property="og:image" content="' + SITE + '/np-assets/pep-nobg/' + attr(p.img) + '">\n' +
     '<link rel="icon" type="image/png" href="' + A + 'np-assets/mark.png">\n' +
     shared.HEAD_ASSETS +
     '<script type="application/ld+json">' + JSON.stringify(productJsonLd) + '</script>\n' +
@@ -712,9 +739,9 @@ function pdp(p) {
     '<main id="main">\n' +
     '  <section class="pdp">\n    <div class="pdp-wrap">\n' +
     '      <div class="pdp-gallery">\n' +
-    '        <div class="pdp-hero" data-mode="single"' + (p.noKit ? '' : ' data-has-kit="1"') + '>\n' +
-    '          <div class="pdp-hero-item pdp-hero-vial"><img id="pdpHero" src="' + A + 'np-assets/pep/' + attr(p.img) + '?v=20260928" alt="' + attr(p.name) + ' research vial" width="760" height="1000"></div>\n' +
-    (p.noKit ? '' :
+    '        <div class="pdp-hero" data-mode="single"' + ((p.noKit || NO_KITS) ? '' : ' data-has-kit="1"') + '>\n' +
+    '          <div class="pdp-hero-item pdp-hero-vial"><img id="pdpHero" src="' + A + 'np-assets/pep-nobg/' + attr(p.img) + '?v=20260928" alt="' + attr(p.name) + ' research vial" width="760" height="1000"></div>\n' +
+    ((p.noKit || NO_KITS) ? '' :
     '          <span class="pdp-hero-plus" aria-hidden="true">+</span>\n' +
     '          <div class="pdp-hero-item pdp-hero-kit"><img src="' + A + attr(cat.KIT_IMAGE) + '?v=20260928" alt="' + attr(p.name + ' Full Kit: reusable dosing pen, bacteriostatic water, needles and thermal carry case') + '" width="1100" height="1005" loading="lazy"></div>\n') +
     '        </div>\n' +
@@ -735,7 +762,7 @@ function pdp(p) {
     '          <li>' + CHECK_ICON + ' Free Express shipping over $' + cfg.FREE_SHIPPING.thresholdAud + '</li>\n' +
     (p.noKit
       ? '          <li>' + CHECK_ICON + ' Better price per pack on 2 and 3 packs</li>\n'
-      : '          <li>' + CHECK_ICON + ' Stack &amp; Save up to ' + cfg.STACK_SAVE.tiers[cfg.STACK_SAVE.tiers.length - 1].percentOff + '% on multiple vials</li>\n') +
+      : '          <li>' + CHECK_ICON + ' Independent Novagen lab testing on every batch</li>\n') +
     '        </ul>\n' +
     '        <p class="pdp-ruo">Research use only.</p>\n' +
     '      </div>\n' +
@@ -744,11 +771,14 @@ function pdp(p) {
     '  <section class="pdp-info">\n    <div class="pdp-info-wrap">\n' +
     '      <div class="pdp-info-main">\n' +
     specTable +
-    (p.oral ? oralInfoHtml : (
+    (p.oral ? oralInfoHtml : (NO_KITS ? (
+    '        <h2>What you get</h2>\n' +
+    '        <p>Supplied as a single research vial of ' + esc(p.name) + ' at your chosen strength. Every batch is independently tested by Novagen, with a Certificate of Analysis you can verify before you buy. Reconstitution gear — bacteriostatic water, pins and syringes — is available in <a href="equipment.html">Equipment</a>.</p>\n'
+    ) : (
     '        <h2>The Full Kit</h2>\n' +
     '        <figure class="pdp-kit-figure"><img src="' + A + attr(cat.KIT_IMAGE) + '?v=20260928" alt="' + attr(p.name + ' Full Kit contents: reusable dosing pen, bacteriostatic water, needles and thermal carry case') + '" width="1100" height="1100" loading="lazy"></figure>\n' +
     '        <p>Choose the Full Kit and your ' + esc(p.name) + ' arrives ready to reconstitute, with everything you need in one box:</p>\n' +
-    '        ' + kitIncludes + '\n')) +
+    '        ' + kitIncludes + '\n'))) +
     verifyBlock + '\n' +
     '        <h2>Frequently asked</h2>\n' +
     '        <div class="pdp-faqs">' + faqHtml + '</div>\n' +
@@ -760,7 +790,7 @@ function pdp(p) {
     '  </div></div></section>\n' +
     '  <div class="pdp-sticky" id="pdpSticky" hidden aria-hidden="true">\n' +
     '    <div class="pdp-sticky-in">\n' +
-    '      <img id="pdpStickyImg" src="' + A + 'np-assets/pep/' + attr(p.img) + '?v=20260928" alt="" width="40" height="40">\n' +
+    '      <img id="pdpStickyImg" src="' + A + 'np-assets/pep-nobg/' + attr(p.img) + '?v=20260928" alt="" width="40" height="40">\n' +
     '      <div class="pdp-sticky-t"><b>' + esc(p.name) + '</b><span id="pdpStickySel"></span></div>\n' +
     '      <button type="button" class="pdp-sticky-add" id="pdpStickyAdd">' + CART_ICON + ' Add <span id="pdpStickyP"></span></button>\n' +
     '    </div>\n' +
@@ -771,7 +801,7 @@ function pdp(p) {
     '<script>\n(function(){\n' +
     '  var buy=document.querySelector(".pdp-buy"); if(!buy) return;\n' +
     '  var heroWrap=document.querySelector(".pdp-hero");\n' +
-    '  var vialSrc="' + A + 'np-assets/pep/' + attr(p.img) + '?v=20260928", kitSrc="' + A + attr(cat.KIT_IMAGE) + '?v=20260928";\n' +
+    '  var vialSrc="' + A + 'np-assets/pep-nobg/' + attr(p.img) + '?v=20260928", kitSrc="' + A + attr(cat.KIT_IMAGE) + '?v=20260928";\n' +
     '  var mode="single";\n' +
     // Certificates per strength, present only when they actually differ. A strength
     // filled from its own lot has its own COA, and showing the previous strength's
@@ -947,7 +977,7 @@ function buildCoasPage() {
   const cards = items.map(function (it) {
     const p = it.p, c = it.c;
     return '<article class="coa-card">' +
-      '<div class="coa-top"><img src="np-assets/pep/' + attr(p.img) + '?v=20260928" alt="" width="48" height="48" loading="lazy">' +
+      '<div class="coa-top"><img src="np-assets/pep-nobg/' + attr(p.img) + '?v=20260928" alt="" width="48" height="48" loading="lazy">' +
         '<div class="coa-id"><h3>' + esc(p.name) + '</h3><span class="coa-cat">' + esc(p.cat) + '</span></div>' +
         '<span class="coa-pass">' + SHIELD_ICON + ' ' + esc(c.result) + '</span></div>' +
       '<div class="coa-meta"><span>Batch <b>' + esc(c.batch) + '</b></span><span>Purity <b>' + esc(c.purity) + '</b></span></div>' +
