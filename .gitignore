@@ -5,3 +5,4 @@ _trash/
 .env.*
 /tmp/
 *.log
+.vercel

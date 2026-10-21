@@ -1,33 +1,32 @@
 {
   "version": 2,
-  "builds": [
+  "github": {
+    "enabled": false
+  },
+  "headers": [
     {
-      "src": "server.js",
-      "use": "@vercel/node",
-      "config": {
-        "includeFiles": [
-          "api/**",
-          "tracker/**",
-          "NOVA_AI_BRAIN.md",
-          "np-assets/mark.png"
-        ]
-      }
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
-  "env": {
-    "TRUSTED_PROXY_HOPS": "1"
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "services": {
+    "web": {
+      "root": "."
+    }
   },
-  "routes": [
+  "rewrites": [
     {
-      "src": "/",
-      "status": 308,
-      "headers": { "Location": "/tracker/" }
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/server.js",
-      "headers": {
-        "X-Robots-Tag": "noindex, nofollow"
+      "source": "/(.*)",
+      "destination": {
+        "type": "service",
+        "service": "web"
       }
     }
   ]
