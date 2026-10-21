@@ -40,6 +40,14 @@ const head =
 '<meta property="og:site_name" content="Peptide Cartel">\n' +
 '<meta property="og:title" content="' + TITLE + '">\n' +
 '<meta property="og:description" content="' + DESC + '">\n' +
+'<meta property="og:image" content="' + SITE + '/np-assets/brand/og-share.jpg">\n' +
+'<meta property="og:image:width" content="1200">\n' +
+'<meta property="og:image:height" content="630">\n' +
+'<meta property="og:image:alt" content="Peptide Cartel — Science, Performance, Recovery. No Limits.">\n' +
+'<meta name="twitter:card" content="summary_large_image">\n' +
+'<meta name="twitter:title" content="' + TITLE + '">\n' +
+'<meta name="twitter:description" content="' + DESC + '">\n' +
+'<meta name="twitter:image" content="' + SITE + '/np-assets/brand/og-share.jpg">\n' +
 shared.HEAD_ASSETS +
 /* Tiny page-local polish layered on top of the themed loc.css. */
 '<style>\n' +
