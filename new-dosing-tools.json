@@ -1,0 +1,338 @@
+[
+  {
+    "key": "reta10",
+    "tabName": "Reta 10",
+    "tabSub": "Retatrutide · 10 mg",
+    "displayName": "Reta 10 (Retatrutide)",
+    "vialMg": 10,
+    "defaultMl": 2,
+    "startDose": 1,
+    "sliderMin": 0.5,
+    "sliderMax": 6,
+    "step": 0.5,
+    "chips": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "quickRef": [
+      1,
+      2,
+      3,
+      4.5,
+      6
+    ],
+    "vialName": "Reta 10",
+    "vialLine": "Reta 10 is a 10&#8201;mg Retatrutide vial,",
+    "note": "Retatrutide is dosed once weekly and titrated up slowly over months. This 10&#8201;mg vial suits low starting doses; begin at the lowest sensible dose and step up gradually. Research use only, not medical advice.",
+    "doseHeader": "Weekly dose",
+    "startBadge": "START"
+  },
+  {
+    "key": "reta30",
+    "tabName": "Reta 30",
+    "tabSub": "Retatrutide · 30 mg",
+    "displayName": "Reta 30 (Retatrutide)",
+    "vialMg": 30,
+    "defaultMl": 2,
+    "startDose": 1,
+    "sliderMin": 0.5,
+    "sliderMax": 10,
+    "step": 0.5,
+    "chips": [
+      1,
+      3,
+      6,
+      10
+    ],
+    "quickRef": [
+      1,
+      2.5,
+      5,
+      7.5,
+      10
+    ],
+    "vialName": "Reta 30",
+    "vialLine": "Reta 30 is a 30&#8201;mg Retatrutide vial,",
+    "note": "Retatrutide is dosed once weekly and titrated up slowly over months. Start at the lowest sensible dose and step up gradually as tolerated. Research use only, not medical advice.",
+    "doseHeader": "Weekly dose",
+    "startBadge": "START"
+  },
+  {
+    "key": "ss10",
+    "tabName": "SS-31 10",
+    "tabSub": "Elamipretide · 10 mg",
+    "displayName": "SS-31 10 (Elamipretide)",
+    "vialMg": 10,
+    "defaultMl": 2,
+    "startDose": 1,
+    "sliderMin": 0.5,
+    "sliderMax": 5,
+    "step": 0.5,
+    "chips": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "quickRef": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "vialName": "SS-31 10",
+    "vialLine": "SS-31 10 is a 10&#8201;mg Elamipretide vial,",
+    "note": "SS-31 (elamipretide) is a mitochondrial peptide studied in cellular-energy research, commonly referenced around 1 to 5&#8201;mg daily. Start low at 1&#8201;mg and titrate slowly. Research use only, not medical advice.",
+    "doseHeader": "Daily dose",
+    "startBadge": "START"
+  },
+  {
+    "key": "bpc-157",
+    "tabName": "BPC-157",
+    "tabSub": "BPC-157 · 5 mg",
+    "displayName": "BPC-157",
+    "vialMg": 5,
+    "defaultMl": 2,
+    "startDose": 0.2,
+    "sliderMin": 0.1,
+    "sliderMax": 0.6,
+    "step": 0.05,
+    "chips": [
+      0.2,
+      0.25,
+      0.5,
+      0.6
+    ],
+    "quickRef": [
+      0.1,
+      0.2,
+      0.25,
+      0.3,
+      0.5,
+      0.6
+    ],
+    "vialName": "BPC-157 5",
+    "vialLine": "BPC-157 is a 5&#8201;mg vial,",
+    "note": "BPC-157 is a body protection compound studied in the research community for tissue and gut-focused protocols, most often dosed once daily subcutaneously. Community references cluster around 0.2 to 0.5 mg per day; start low at 0.2 mg and titrate slowly over weeks only if needed. Research-reference arithmetic only, not medical advice.",
+    "doseHeader": "Daily dose",
+    "startBadge": "START"
+  },
+  {
+    "key": "tb-500",
+    "tabName": "TB-500",
+    "tabSub": "TB-500 (Thymosin Beta-4) · 10 mg",
+    "displayName": "TB-500",
+    "vialMg": 10,
+    "defaultMl": 2,
+    "startDose": 1,
+    "sliderMin": 1,
+    "sliderMax": 5,
+    "step": 0.25,
+    "chips": [
+      1,
+      2,
+      2.5,
+      3
+    ],
+    "quickRef": [
+      1,
+      2,
+      2.5,
+      3,
+      4,
+      5
+    ],
+    "vialName": "TB-500 10",
+    "vialLine": "TB-500 is a 10&#8201;mg vial,",
+    "note": "TB-500, a standalone Thymosin Beta-4 fragment, is referenced in the research community with a twice-weekly loading phase that tapers to once weekly for maintenance. Start at the low end of the cited range and adjust conservatively. Research use only, not medical advice.",
+    "doseHeader": "Dose per injection",
+    "startBadge": "START"
+  },
+  {
+    "key": "ghk-cu",
+    "tabName": "GHK-Cu",
+    "tabSub": "GHK-Cu · 100 mg",
+    "displayName": "GHK-Cu",
+    "vialMg": 100,
+    "defaultMl": 2,
+    "startDose": 0.5,
+    "sliderMin": 0.5,
+    "sliderMax": 2,
+    "step": 0.25,
+    "chips": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "quickRef": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "vialName": "GHK-Cu 100",
+    "vialLine": "GHK-Cu is a 100&#8201;mg vial,",
+    "note": "Community and research-reference protocols dose standalone GHK-Cu subcutaneously in the 0.5 to 2 mg range, once daily, with the most conservative starting point being 0.5 mg/day to assess tolerability before any upward titration. Note: this 100 mg vial is highly concentrated — at the default 2 mL reconstitution one click delivers 0.5 mg, so 0.5 mg is a single click. Start low and titrate slowly.",
+    "doseHeader": "Daily dose",
+    "startBadge": "START"
+  },
+  {
+    "key": "cjc-1295-dac",
+    "tabName": "CJC-1295",
+    "tabSub": "CJC-1295 DAC · 5 mg",
+    "displayName": "CJC-1295 DAC",
+    "vialMg": 5,
+    "defaultMl": 2,
+    "startDose": 0.3,
+    "sliderMin": 0.3,
+    "sliderMax": 2,
+    "step": 0.05,
+    "chips": [
+      0.3,
+      0.5,
+      1,
+      2
+    ],
+    "quickRef": [
+      0.3,
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2
+    ],
+    "vialName": "CJC-1295 DAC 5",
+    "vialLine": "CJC-1295 is a 5&#8201;mg vial,",
+    "note": "CJC-1295 DAC is a long-acting GHRH analog whose albumin-binding DAC extends its half-life to roughly 6 to 8 days, so research-community references dose it once or twice weekly rather than daily. This tool reflects the commonly cited community range; start at the lowest reference dose and titrate up slowly.",
+    "doseHeader": "Weekly dose",
+    "startBadge": "START"
+  },
+  {
+    "key": "tesamorelin",
+    "tabName": "Tesamorelin",
+    "tabSub": "Tesamorelin · 20 mg",
+    "displayName": "Tesamorelin",
+    "vialMg": 20,
+    "defaultMl": 2,
+    "startDose": 0.5,
+    "sliderMin": 0.5,
+    "sliderMax": 3,
+    "step": 0.1,
+    "chips": [
+      0.5,
+      1,
+      1.4,
+      2
+    ],
+    "quickRef": [
+      0.5,
+      1,
+      1.4,
+      2,
+      2.5,
+      3
+    ],
+    "vialName": "Tesamorelin 20",
+    "vialLine": "Tesamorelin is a 20&#8201;mg vial,",
+    "note": "Tesamorelin is a GHRH analogue studied in the research literature for effects on visceral (abdominal) fat and the growth-hormone axis; registration formulations referenced roughly 1.4 to 2 mg subcutaneously once daily. This tool is dosed once daily and deliberately biases to the lowest community start so you can titrate upward slowly. Start low. Research use only, not medical advice.",
+    "doseHeader": "Daily dose",
+    "startBadge": "START"
+  },
+  {
+    "key": "mots-c",
+    "tabName": "MOTS-c",
+    "tabSub": "MOTS-c · 20 mg",
+    "displayName": "MOTS-c",
+    "vialMg": 20,
+    "defaultMl": 2,
+    "startDose": 5,
+    "sliderMin": 2.5,
+    "sliderMax": 15,
+    "step": 0.5,
+    "chips": [
+      5,
+      7.5,
+      10,
+      12.5
+    ],
+    "quickRef": [
+      2.5,
+      5,
+      7.5,
+      10,
+      12.5,
+      15
+    ],
+    "vialName": "MOTS-c 20",
+    "vialLine": "MOTS-c is a 20&#8201;mg vial,",
+    "note": "MOTS-c is a mitochondrial-derived peptide studied in metabolic research and is typically dosed 2 to 3 times a week in community references, with some references starting it as low as once weekly. Start low at 5 mg to assess tolerance before adjusting. Research use only; not medical advice.",
+    "doseHeader": "Dose per injection",
+    "startBadge": "START"
+  },
+  {
+    "key": "nad-plus",
+    "tabName": "NAD+",
+    "tabSub": "NAD+ · 500 mg",
+    "displayName": "NAD+",
+    "vialMg": 500,
+    "defaultMl": 2,
+    "startDose": 20,
+    "sliderMin": 10,
+    "sliderMax": 150,
+    "step": 2.5,
+    "chips": [
+      20,
+      50,
+      75,
+      100
+    ],
+    "quickRef": [
+      20,
+      50,
+      75,
+      100,
+      125,
+      150
+    ],
+    "vialName": "NAD+ 500",
+    "vialLine": "NAD+ is a 500&#8201;mg vial,",
+    "note": "Research-community references dose subcutaneous NAD+ 2 to 3 times a week and stress starting very low because it is far more injection-site sensitive than IV. Start at the conservative low end and titrate up slowly by roughly 25 mg as tolerated. Research-use-only; this is reconstitution arithmetic, not medical advice.",
+    "doseHeader": "Dose per injection",
+    "startBadge": "START"
+  },
+  {
+    "key": "pt-141",
+    "tabName": "PT-141",
+    "tabSub": "Bremelanotide · 10 mg",
+    "displayName": "PT-141",
+    "vialMg": 10,
+    "defaultMl": 2,
+    "startDose": 0.25,
+    "sliderMin": 0.25,
+    "sliderMax": 3,
+    "step": 0.05,
+    "chips": [
+      0.25,
+      0.5,
+      1,
+      1.75
+    ],
+    "quickRef": [
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.5,
+      1.75
+    ],
+    "vialName": "PT-141 10",
+    "vialLine": "PT-141 is a 10&#8201;mg vial,",
+    "note": "Community and clinical references for Bremelanotide (PT-141) point to a pronounced side-effect profile (nausea, flushing), so it is typically dosed as needed rather than daily and titrated up slowly. Start at the lowest cited reference dose to gauge tolerance, and wait at least 72 hours before repeating. Research reference only, not medical advice.",
+    "doseHeader": "Dose per use",
+    "startBadge": "START"
+  }
+]

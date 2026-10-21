@@ -1,0 +1,61 @@
+{
+  "$comment": [
+    "LOOK-AROUND PREVIEW ONLY. Not a deployment anyone should keep data in.",
+    "",
+    "NOVA_ALLOW_UNVERIFIED_DB=1 switches off the boot gate that normally refuses to serve",
+    "accounts without a verified database. That gate is there on purpose, which is why this",
+    "lives in its own file and never in vercel.json: a redeploy from the default config",
+    "produces a build that refuses accounts, and that is the correct default to fall back to.",
+    "",
+    "What this config actually gets you, measured on 2026-08-26 against the deployed URL:",
+    "the app runs, signup and login work, and 27 of 48 page loads still came back as the",
+    "sign-in page. Storage falls back to the file driver, the file lives in /tmp, and /tmp",
+    "belongs to one serverless instance, so any request routed to a second instance arrives",
+    "in a world where the account was never created. Seeding failed the same way once with a",
+    "401 partway through, then succeeded on the next attempt. It is instance roulette and no",
+    "amount of configuration fixes it. A database fixes it.",
+    "",
+    "SESSION_SECRET is deliberately absent. Without it every instance invents its own at boot,",
+    "which is one more way to be signed out, but adding a fixed one to a file in the repo",
+    "trades a real problem for a worse habit, and it would not fix the roulette above anyway.",
+    "Generate one with `openssl rand -hex 32` and add it here if a preview needs to survive",
+    "a restart.",
+    "",
+    "To deploy a preview: copy this over vercel.json, deploy, then put vercel.json back.",
+    "The -A flag that would avoid the copy is not available in this environment."
+  ],
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "api/**",
+          "tracker/**",
+          "NOVA_AI_BRAIN.md",
+          "np-assets/mark.png"
+        ]
+      }
+    }
+  ],
+  "env": {
+    "NOVA_ALLOW_UNVERIFIED_DB": "1",
+    "NOVA_DATA_DIR": "/tmp/nova-preview-data",
+    "TRUSTED_PROXY_HOPS": "1"
+  },
+  "routes": [
+    {
+      "src": "/",
+      "status": 308,
+      "headers": { "Location": "/tracker/" }
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/server.js",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    }
+  ]
+}

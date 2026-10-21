@@ -1,0 +1,862 @@
+[
+  {
+    "slug": "retatrutide",
+    "name": "Retatrutide (10/20/30mg)",
+    "starterDoseText": "2 mg once weekly",
+    "freqText": "once weekly",
+    "typicalRange": "2 to 12 mg weekly, stepped up every 4 weeks",
+    "sliderMaxMg": 15,
+    "chipsMg": [
+      2,
+      4,
+      8,
+      12
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A GIP/GLP-1/glucagon triple receptor agonist studied in obesity and metabolic research (Lilly TRIUMPH program).",
+    "confidence": "high",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/retatrutide",
+      "https://clinicaltrials.gov/study/NCT07467447",
+      "https://lolahealth.com/blogs/longevity/retatrutide-dose-escalation-chart"
+    ]
+  },
+  {
+    "slug": "tirzepatide",
+    "name": "Tirzepatide (5/30/40/50/60mg)",
+    "starterDoseText": "2.5 mg once weekly",
+    "freqText": "once weekly",
+    "typicalRange": "2.5 to 15 mg weekly, stepped up 2.5 mg every 4 weeks",
+    "sliderMaxMg": 20,
+    "chipsMg": [
+      2.5,
+      5,
+      10,
+      15
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A dual GIP/GLP-1 receptor agonist studied in type 2 diabetes and obesity research (Lilly SURPASS/SURMOUNT trials).",
+    "confidence": "high",
+    "sources": [
+      "https://ro.co/weight-loss/tirzepatide-dosage/",
+      "https://cdn.clinicaltrials.gov/large-docs/18/NCT04844918/Prot_000.pdf",
+      "https://clinicaltrials.gov/study/NCT04184622"
+    ]
+  },
+  {
+    "slug": "semaglutide",
+    "name": "Semaglutide (5/30mg)",
+    "starterDoseText": "0.25 mg once weekly",
+    "freqText": "once weekly",
+    "typicalRange": "0.25 to 2.4 mg weekly, stepped up every 4 weeks",
+    "sliderMaxMg": 3,
+    "chipsMg": [
+      0.25,
+      0.5,
+      1,
+      2.4
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A GLP-1 receptor agonist studied in type 2 diabetes and weight-management research.",
+    "confidence": "high",
+    "sources": [
+      "https://www.testing.com/treatments/compounded-semaglutide-dosage-chart/",
+      "https://clinicaltrials.gov/study/NCT02207374"
+    ]
+  },
+  {
+    "slug": "aod-9604",
+    "name": "AOD-9604 (5/10mg)",
+    "starterDoseText": "250 mcg (0.25 mg) once daily",
+    "freqText": "once daily",
+    "typicalRange": "250 to 500 mcg daily",
+    "sliderMaxMg": 0.6,
+    "chipsMg": [
+      0.25,
+      0.3,
+      0.5
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A modified fragment of human growth hormone (176-191) researched in fat-metabolism models; note the 2024 FDA review found no formal human pharmacokinetic study of the subcutaneous route, so cited amounts are anecdotal rather than an established clinical protocol.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/aod-9604",
+      "https://peptideinitiative.com/peptides/protocols/aod-9604-protocol",
+      "https://thepeptidecatalog.com/articles/aod-9604-dosing-guide"
+    ]
+  },
+  {
+    "slug": "l-carnitine",
+    "name": "L-Carnitine (1200mg)",
+    "starterDoseText": "500 mg per session",
+    "freqText": "up to a few times weekly, often before training",
+    "typicalRange": "500 to 1000 mg per session; the pen holds up to about 600 mg per fill at this mix, so split a larger session across refills",
+    "fixedReconMl": 1.2,
+    "sliderMaxMg": 600,
+    "chipsMg": [
+      250,
+      400,
+      500,
+      600
+    ],
+    "reconstitution": "bac",
+    "researchContext": "An amino-acid derivative studied for its role in fatty-acid transport and fat oxidation; injectable per-session amounts are anecdotal and vary widely, while the oral weight-loss literature centres on about 2000 mg daily, so no single injectable protocol is well established.",
+    "confidence": "low",
+    "sources": [
+      "https://www.peptidedosage.org/peptides/l-carnitine/dosage",
+      "https://pubmed.ncbi.nlm.nih.gov/32359762/",
+      "https://www.pathtopeptides.com/l-carnitine-protocol.html"
+    ]
+  },
+  {
+    "slug": "lemon-bottle",
+    "name": "Lemon Bottle",
+    "starterDoseText": "No widely cited starting point; use the calculator to convert any amount you choose",
+    "freqText": "sessions spaced about 7 to 10 days apart",
+    "typicalRange": "Dosed by volume per injection site (about 0.2 to 0.3 mL per point on the face, 1 to 3 mL per body site), not by a systemic mg dose",
+    "sliderMaxMg": 10,
+    "chipsMg": [
+      1,
+      2,
+      3
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A pre-mixed lipolysis solution built around riboflavin (vitamin B2), lecithin and bromelain; it is administered by volume per site rather than a reconstituted mg dose, so the chip values above are indicative mL amounts, not milligrams.",
+    "confidence": "low",
+    "sources": [
+      "https://facesconsent.com/blog/how-to-use-lemon-bottle-fat-dissolving-injections/",
+      "https://www.medsupplysolutions.com/blog/lemon-bottle/how-to-inject-lemon-bottle/",
+      "https://www.mjsmedicals.com/how-many-sessions-of-lemon-bottle-fat-dissolving/"
+    ]
+  },
+  {
+    "slug": "bpc-157",
+    "name": "BPC-157",
+    "starterDoseText": "250 mcg (0.25 mg)",
+    "freqText": "once daily, commonly 5 days on 2 off",
+    "typicalRange": "250 to 500 mcg daily",
+    "sliderMaxMg": 1,
+    "chipsMg": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Studied in preclinical animal models for soft-tissue, tendon and gut-lining repair and angiogenesis.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/bpc-157",
+      "https://www.pathtopeptides.com/bpc-157-protocol.html",
+      "https://www.gethealthspan.com/research/article/bpc-157-dosage-and-protocol-zyj1"
+    ]
+  },
+  {
+    "slug": "tb-500",
+    "name": "TB-500 (Thymosin Beta-4)",
+    "starterDoseText": "2 mg",
+    "freqText": "twice weekly for a loading phase, then once weekly",
+    "typicalRange": "2 to 2.5 mg twice weekly (loading), then 2 to 2.5 mg once weekly",
+    "sliderMaxMg": 10,
+    "chipsMg": [
+      1,
+      2,
+      2.5,
+      5
+    ],
+    "reconstitution": "bac",
+    "researchContext": "The thymosin beta-4 fragment researched in models of tissue repair, actin regulation and cell migration; note the fragment itself has no registered human trial.",
+    "confidence": "low",
+    "sources": [
+      "https://tb500prescribed.com/dosage",
+      "https://www.peptidedosingprotocols.com/protocol/tb-500",
+      "https://www.pathtopeptides.com/tb-500.html"
+    ]
+  },
+  {
+    "slug": "bpc-157-tb-500-wolverine",
+    "name": "BPC-157 + TB-500 (Wolverine Stack)",
+    "starterDoseText": "600 mcg (0.6 mg) total blend",
+    "freqText": "once daily, commonly 5 days on 2 off",
+    "typicalRange": "600 to 1000 mcg total blend daily (roughly 300 to 500 mcg of each peptide)",
+    "sliderMaxMg": 1.5,
+    "chipsMg": [
+      0.6,
+      0.8,
+      1,
+      1.5
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A community reference pairing of BPC-157 and TB-500 explored in recovery and tissue-repair research; dosing is described per total blend volume, so the 10, 20 and 30 mg vials share the same per-vial logic.",
+    "confidence": "low",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/stacks/wolverine-stack",
+      "https://thepeptideguide.net/peptide-protocol/wolverine-recovery-stack-bpc-157-tb-500-protocol/",
+      "https://www.perfectb.com/wolverine-peptide-bpc-157-tb-500/"
+    ]
+  },
+  {
+    "slug": "kpv",
+    "name": "KPV",
+    "starterDoseText": "250 mcg (0.25 mg)",
+    "freqText": "once daily",
+    "typicalRange": "200 to 500 mcg daily",
+    "sliderMaxMg": 1,
+    "chipsMg": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "reconstitution": "bac",
+    "researchContext": "An alpha-MSH tripeptide fragment studied in preclinical models of inflammation and gut-lining research; human pharmacokinetics are not established.",
+    "confidence": "low",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/kpv",
+      "https://www.pathtopeptides.com/kpv-protocol.html",
+      "https://thepeptideguide.net/peptide-protocol/kpv-10mg-dosage-protocol/"
+    ]
+  },
+  {
+    "slug": "ara-290",
+    "name": "ARA-290 (Cibinetide)",
+    "starterDoseText": "2 mg",
+    "freqText": "once daily (published trials ran 28 days); some protocols cite twice weekly",
+    "typicalRange": "1 to 8 mg daily; 4 mg was the most tested amount in trials",
+    "sliderMaxMg": 10,
+    "chipsMg": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "reconstitution": "bac",
+    "researchContext": "An innate-repair-receptor agonist studied in human trials for small-fibre neuropathy and inflammation, including in sarcoidosis.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/ara-290",
+      "https://peptideinitiative.com/peptides/protocols/ara-290-cibinetide-protocol",
+      "https://thepeptidecatalog.com/articles/ara-290-dosing-guide"
+    ]
+  },
+  {
+    "slug": "tesamorelin",
+    "name": "Tesamorelin",
+    "starterDoseText": "1 mg daily",
+    "typicalRange": "1 to 2 mg once daily",
+    "freqText": "once daily (commonly at night)",
+    "sliderMaxMg": 3,
+    "chipsMg": [
+      0.5,
+      1,
+      2,
+      3
+    ],
+    "reconstitution": "bac+acetic",
+    "researchContext": "GHRH analogue studied for reduction of visceral adipose tissue and growth hormone axis effects in research models.",
+    "confidence": "high",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/tesamorelin",
+      "https://formblends.com/articles/peptide-hub/tesamorelin-dosage-protocols",
+      "https://www.perfectb.com/tesamorelin-dosage-protocol/"
+    ]
+  },
+  {
+    "slug": "ipamorelin",
+    "name": "Ipamorelin",
+    "starterDoseText": "200 mcg (0.2 mg)",
+    "typicalRange": "100 to 300 mcg per dose",
+    "freqText": "one to three times daily",
+    "sliderMaxMg": 0.5,
+    "chipsMg": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "reconstitution": "bac+acetic",
+    "researchContext": "Selective growth hormone secretagogue (ghrelin-receptor agonist) researched for pulsatile growth hormone release in study models.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.pathtopeptides.com/cjc-1295-ipamorelin-protocol.html",
+      "https://peptidemind.com/peptides/cjc-ipa-protocol"
+    ]
+  },
+  {
+    "slug": "cjc-1295-no-dac",
+    "name": "CJC-1295 No DAC",
+    "starterDoseText": "100 mcg (0.1 mg)",
+    "typicalRange": "100 to 300 mcg per dose",
+    "freqText": "one to three times daily",
+    "sliderMaxMg": 0.5,
+    "chipsMg": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "reconstitution": "bac",
+    "researchContext": "GHRH analogue (modified GRF 1-29) studied for short, sharp growth hormone pulses in research settings; there is no validated human dose, so figures below are a commonly cited research convention.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.perfectb.com/cjc-1295-ipamorelin-dosage-protocol/",
+      "https://peptidesexplorer.com/blog/cjc-1295-dosage-guide"
+    ]
+  },
+  {
+    "slug": "cjc-1295-no-dac-ipamorelin",
+    "name": "CJC-1295 No DAC + Ipamorelin blend",
+    "starterDoseText": "100 mcg of each (about 200 mcg blend)",
+    "typicalRange": "100 to 300 mcg of each per dose",
+    "freqText": "two to three times daily",
+    "sliderMaxMg": 0.6,
+    "chipsMg": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "reconstitution": "bac+acetic",
+    "researchContext": "Combination of a GHRH analogue and a ghrelin-receptor agonist studied for synergistic growth hormone release in research models.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.mypeptidematch.com/blog/cjc-1295-no-dac-ipamorelin-10mg-blend-dosage-guide",
+      "https://www.pathtopeptides.com/cjc-1295-ipamorelin-protocol.html"
+    ]
+  },
+  {
+    "slug": "sermorelin-acetate",
+    "name": "Sermorelin Acetate",
+    "starterDoseText": "200 mcg (0.2 mg)",
+    "typicalRange": "100 to 300 mcg per dose",
+    "freqText": "once daily, commonly at bedtime",
+    "sliderMaxMg": 0.5,
+    "chipsMg": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "reconstitution": "bac+acetic",
+    "researchContext": "GHRH (1-29) analogue studied for stimulation of the body's own growth hormone secretion in research settings.",
+    "confidence": "medium",
+    "sources": [
+      "https://peptides.id/sermorelin-ghrp-6-ghrp-2/",
+      "https://www.pathtopeptides.com/cjc-1295-ipamorelin-protocol.html"
+    ]
+  },
+  {
+    "slug": "ghrp-2",
+    "name": "GHRP-2",
+    "starterDoseText": "100 mcg (0.1 mg)",
+    "typicalRange": "100 to 300 mcg per dose",
+    "freqText": "one to three times daily, doses at least 4 hours apart",
+    "sliderMaxMg": 0.5,
+    "chipsMg": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Growth hormone releasing peptide (ghrelin-receptor agonist) studied for growth hormone secretion in research.",
+    "confidence": "medium",
+    "sources": [
+      "https://peptides.id/sermorelin-ghrp-6-ghrp-2/",
+      "https://www.peptidedosingprotocols.com/protocol/ghrp-6"
+    ]
+  },
+  {
+    "slug": "ghrp-6",
+    "name": "GHRP-6",
+    "starterDoseText": "100 mcg (0.1 mg)",
+    "typicalRange": "100 to 300 mcg per dose",
+    "freqText": "one to three times daily, doses at least 4 hours apart",
+    "sliderMaxMg": 0.5,
+    "chipsMg": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Growth hormone releasing peptide studied for growth hormone release and appetite signalling in research models.",
+    "confidence": "medium",
+    "sources": [
+      "https://thepeptideguides.com/protocols/ghrp-6-protocol",
+      "https://peptides.id/sermorelin-ghrp-6-ghrp-2/"
+    ]
+  },
+  {
+    "slug": "hgh",
+    "name": "HGH",
+    "starterDoseText": "1 to 2 IU daily (roughly 0.33 to 0.67 mg; this product is measured in IU, about 3 IU per mg)",
+    "typicalRange": "1 to 4 IU daily (roughly 0.33 to 1.33 mg)",
+    "freqText": "once daily",
+    "sliderMaxMg": 2,
+    "chipsMg": [
+      0.33,
+      0.67,
+      1,
+      1.33
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Recombinant human growth hormone studied in growth hormone deficiency research; note it is dosed in IU rather than mg, with about 3 IU per mg.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.pathtopeptides.com/hgh-somatropin-protocol.html",
+      "https://www.drugs.com/dosage/somatropin.html"
+    ]
+  },
+  {
+    "slug": "nad-plus",
+    "name": "NAD+",
+    "starterDoseText": "50 mg",
+    "typicalRange": "50 to 100 mg per injection, 2 to 3 times weekly",
+    "freqText": "2 to 3 times weekly",
+    "sliderMaxMg": 500,
+    "chipsMg": [
+      50,
+      100,
+      250,
+      500
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Studied for cellular energy metabolism and NAD+ replenishment in ageing and mitochondrial research models.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/nad-plus",
+      "https://purepeptideclinic.com/guides/nad-injection-dosage/",
+      "https://www.jinfiniti.com/blog/nad-dosage-and-frequency/"
+    ]
+  },
+  {
+    "slug": "mots-c",
+    "name": "MOTS-C",
+    "starterDoseText": "2 mg",
+    "typicalRange": "2 to 10 mg weekly, often split into smaller doses",
+    "freqText": "2 to 3 times weekly",
+    "sliderMaxMg": 15,
+    "chipsMg": [
+      2,
+      5,
+      10,
+      15
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Researched in models of mitochondrial metabolism and AMPK signalling; no human dose-finding trials exist, so cited figures are research conventions.",
+    "confidence": "low",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/mots-c",
+      "https://www.pathtopeptides.com/mots-c-protocol.html",
+      "https://peptidesexplorer.com/blog/mots-c-peptide-dosage"
+    ]
+  },
+  {
+    "slug": "ss-31",
+    "name": "SS-31 Elamipretide",
+    "starterDoseText": "5 mg",
+    "typicalRange": "5 to 10 mg daily in research protocols; clinical trials used 20 to 40 mg daily",
+    "freqText": "once daily",
+    "sliderMaxMg": 40,
+    "chipsMg": [
+      5,
+      10,
+      20,
+      40
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Studied in mitochondrial myopathy and cardiolipin-related mitochondrial function trials; no approved dosing exists outside clinical protocols.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/ss-31",
+      "https://peptideinitiative.com/peptides/protocols/ss-31-protocol",
+      "https://clinicaltrials.gov/study/NCT03323749"
+    ]
+  },
+  {
+    "slug": "epithalon",
+    "name": "Epithalon",
+    "starterDoseText": "5 mg",
+    "typicalRange": "5 to 10 mg daily across a 10 to 20 day cycle",
+    "freqText": "once daily for a 10 to 20 day cycle",
+    "sliderMaxMg": 10,
+    "chipsMg": [
+      2.5,
+      5,
+      10
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Studied for telomerase activity and circadian and ageing markers in research models; remains experimental.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/epitalon",
+      "https://www.pathtopeptides.com/epitalon-protocol.html",
+      "https://help.purepeptide.co/en/articles/13207194-epithalon-10mg-vial-dosage-protocol"
+    ]
+  },
+  {
+    "slug": "5-amino-1mq",
+    "name": "5-Amino-1MQ",
+    "starterDoseText": "50 mg",
+    "typicalRange": "50 to 150 mg once daily, cycles of 4 to 12 weeks",
+    "freqText": "once daily",
+    "sliderMaxMg": 150,
+    "chipsMg": [
+      50,
+      100,
+      150
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Researched as an NNMT inhibitor in fat metabolism and body composition models; figures are extrapolated from preclinical data, not validated human dosing.",
+    "confidence": "low",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/5-amino-1mq",
+      "https://www.peptidedosage.org/peptides/5-amino-1mq/dosage",
+      "https://www.bhrcenter.com/5-amino-1mq-dosage-guide/"
+    ]
+  },
+  {
+    "slug": "semax",
+    "name": "Semax",
+    "starterDoseText": "250 mcg (0.25 mg)",
+    "typicalRange": "250 to 600 mcg (0.25 to 0.6 mg) intranasally, once or twice daily",
+    "freqText": "once or twice daily",
+    "sliderMaxMg": 1,
+    "chipsMg": [
+      0.25,
+      0.3,
+      0.5,
+      0.6
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Studied in Russian research for cognition, focus and neuroprotection; the commonly cited education starting point is a single morning intranasal dose.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/semax",
+      "https://dosingcalc.com/guides/semax-peptide-nootropic-research-dosing-protocols",
+      "https://parahealth.com/blogs/blog/semax-dosing-guide"
+    ]
+  },
+  {
+    "slug": "selank",
+    "name": "Selank",
+    "starterDoseText": "300 mcg (0.3 mg)",
+    "typicalRange": "300 to 900 mcg (0.3 to 0.9 mg) daily, split across two to three intranasal doses",
+    "freqText": "two to three times daily",
+    "sliderMaxMg": 1.5,
+    "chipsMg": [
+      0.3,
+      0.45,
+      0.6,
+      0.9
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Studied in Russian research as an anxiolytic and for calm and stress regulation; the most studied single amount cited is around 450 mcg.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/selank",
+      "https://www.peptidedosage.org/peptides/selank/dosage",
+      "https://peptidewiki.pro/en/articles/selank-research-guide"
+    ]
+  },
+  {
+    "slug": "semax-selank-blend",
+    "name": "Semax and Selank Blend",
+    "starterDoseText": "250 to 300 mcg (0.25 to 0.3 mg) of the blend",
+    "typicalRange": "200 to 500 mcg per administration, once or twice daily",
+    "freqText": "once or twice daily",
+    "sliderMaxMg": 1,
+    "chipsMg": [
+      0.25,
+      0.3,
+      0.5,
+      0.6
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Studied only informally as a combined nootropic stack; no clinical trial has tested the two together in humans, so cited amounts mirror the per-compound research ranges.",
+    "confidence": "low",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/stacks/russian-nootropic-stack",
+      "https://thepeptideguide.net/peptide-protocol/selank-semax-blend-research-dosing-protocol/",
+      "https://peptides.academy/learn/protocols/selank-cognitive-protocol/"
+    ]
+  },
+  {
+    "slug": "dsip",
+    "name": "DSIP",
+    "starterDoseText": "100 mcg (0.1 mg)",
+    "typicalRange": "100 to 300 mcg (0.1 to 0.3 mg) once nightly, 30 to 60 minutes before bed",
+    "freqText": "once nightly before bed",
+    "sliderMaxMg": 0.5,
+    "chipsMg": [
+      0.1,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Delta sleep inducing peptide; studied in relation to slow wave sleep and stress or circadian regulation. No official dosing guideline exists, so cited amounts are extrapolated from research and reports.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptides.org/dsip-dosage-calculator/",
+      "https://formblends.com/articles/peptide-hub/dsip-dosage-protocols",
+      "https://thepeptideguides.com/protocols/dsip-protocol"
+    ]
+  },
+  {
+    "slug": "ghk-cu",
+    "name": "GHK-Cu",
+    "starterDoseText": "1 mg",
+    "typicalRange": "1 to 2 mg daily (community protocols also cite a lower 200 to 600 mcg daily start)",
+    "freqText": "once daily",
+    "sliderMaxMg": 2.5,
+    "chipsMg": [
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A copper tripeptide studied in laboratory and topical settings for skin repair, collagen and extracellular-matrix signalling, wound models and hair follicle activity.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/ghk-cu",
+      "https://dosingcalc.com/guides/ghk-cu-peptide-research-dosing-guide",
+      "https://peptiq.io/blog/ghk-cu-dosing-guide"
+    ]
+  },
+  {
+    "slug": "glow",
+    "name": "GLOW repair blend",
+    "starterDoseText": "2 mg total blend",
+    "typicalRange": "2 to 2.5 mg total blend daily (about 10 units on an insulin syringe from a 70 mg vial in 3 mL)",
+    "freqText": "once daily",
+    "sliderMaxMg": 3,
+    "chipsMg": [
+      1,
+      1.5,
+      2,
+      2.5
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A pre-mixed blend of BPC-157, TB-500 and GHK-Cu researched in tissue-repair, recovery and skin models; no clinical trial exists for the combined blend, only for the individual components.",
+    "confidence": "low",
+    "sources": [
+      "https://peptidemind.com/peptides/glow-protocol",
+      "https://www.peptidedosingprotocols.com/stacks/glow-stack",
+      "https://peptidedosages.com/peptide-blend-dosages/glow-peptide-blend-70-mg-vial-dosage-protocol/"
+    ]
+  },
+  {
+    "slug": "klow",
+    "name": "KLOW 4-peptide blend",
+    "starterDoseText": "About 2.5 mg total blend (a 10 unit draw from an 80 mg vial in 3 mL)",
+    "typicalRange": "2.5 to 5 mg total blend daily",
+    "freqText": "once daily",
+    "sliderMaxMg": 6,
+    "chipsMg": [
+      2.5,
+      3,
+      4,
+      5
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A fixed four-peptide research blend of GHK-Cu, BPC-157, TB-500 and KPV studied in tissue-repair and inflammation models; there is no clinical trial of the combined blend and no validated human dose.",
+    "confidence": "low",
+    "sources": [
+      "https://www.pathtopeptides.com/klow-protocol.html",
+      "https://peptidemind.com/peptides/klow-protocol",
+      "https://www.peptidedosingprotocols.com/stacks/klow-stack"
+    ]
+  },
+  {
+    "slug": "matrixyl",
+    "name": "Matrixyl",
+    "starterDoseText": "No widely cited starting point; use the calculator to convert any amount you choose",
+    "typicalRange": "Used topically in cosmetic formulations rather than by injection; no established subcutaneous research dose",
+    "freqText": "topical use, commonly once or twice daily",
+    "sliderMaxMg": 10,
+    "chipsMg": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A palmitoyl pentapeptide (KTTKS matrikine) studied in cosmetic and in-vitro work for collagen and extracellular-matrix signalling; researched as a topical ingredient, not an injectable.",
+    "confidence": "low",
+    "sources": [
+      "https://www.peptideprotocolwiki.com/blog/anti-wrinkle-peptides-guide",
+      "https://www.sciencedirect.com/science/article/pii/S0196978125001019",
+      "https://www.peptable.com/peptides/compare/matrixyl-vs-snap-8"
+    ]
+  },
+  {
+    "slug": "snap-8",
+    "name": "Snap-8",
+    "starterDoseText": "No widely cited starting point; use the calculator to convert any amount you choose",
+    "typicalRange": "Used topically in cosmetic formulations rather than by injection; no established subcutaneous research dose",
+    "freqText": "topical use, commonly once or twice daily",
+    "sliderMaxMg": 10,
+    "chipsMg": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "reconstitution": "bac",
+    "researchContext": "Acetyl octapeptide-3, an Argireline analogue studied topically for its effect on the SNARE complex and the appearance of expression lines; researched as a topical cosmetic ingredient, not an injectable.",
+    "confidence": "low",
+    "sources": [
+      "https://www.peptideprotocolwiki.com/blog/anti-wrinkle-peptides-guide",
+      "https://formblends.com/articles/comparison-hub/all-cosmetic-peptides-ranked",
+      "https://www.snap8peptide.com/snap-8-vs-matrixyl/"
+    ]
+  },
+  {
+    "slug": "melanotan-1",
+    "name": "Melanotan 1 MT-1",
+    "starterDoseText": "0.25 mg",
+    "typicalRange": "0.25 mg daily to start for 3 to 5 days, then a 0.5 to 1 mg daily loading phase",
+    "freqText": "once daily during loading, then 2 to 3 times weekly for maintenance",
+    "sliderMaxMg": 2,
+    "chipsMg": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "reconstitution": "bac",
+    "researchContext": "An MC1R agonist (afamelanotide) studied for melanogenesis and photoprotection; the pharmaceutical form (Scenesse implant) is approved for erythropoietic protoporphyria, but there is no validated human dose for the reconstituted research peptide.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.calcmypeptide.com/peptides/melanotan-1",
+      "https://peptidewiki.co/guides/dosage-guides/melanotan-1-dosage-guide",
+      "https://peptidesexplorer.com/blog/melanotan-1-dosage"
+    ]
+  },
+  {
+    "slug": "melanotan-2",
+    "name": "Melanotan 2 MT-2",
+    "starterDoseText": "0.25 mg",
+    "typicalRange": "0.25 to 0.5 mg daily loading phase, then 0.25 to 0.5 mg 2 to 3 times weekly for maintenance",
+    "freqText": "once daily during loading, then 2 to 3 times weekly for maintenance",
+    "sliderMaxMg": 1.5,
+    "chipsMg": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A non-selective melanocortin agonist studied for melanogenesis in laboratory and controlled settings; not approved by regulators and long-term safety data is limited, with no validated human dose.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/melanotan-ii",
+      "https://www.calcmypeptide.com/peptides/melanotan-2",
+      "https://peptidesexplorer.com/blog/melanotan-2-dosage-protocol"
+    ]
+  },
+  {
+    "slug": "vip",
+    "name": "VIP (Vasoactive Intestinal Peptide)",
+    "starterDoseText": "50 mcg",
+    "typicalRange": "50 to 100 mcg per dose",
+    "freqText": "up to four times daily",
+    "sliderMaxMg": 0.2,
+    "chipsMg": [
+      0.05,
+      0.1,
+      0.15
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A 28 amino acid peptide studied for vasodilation, anti-inflammatory signalling and endocrine regulation; most human reference dosing comes from intranasal compounded protocols rather than injectable research.",
+    "confidence": "medium",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/23444784/",
+      "https://www.strivepharmacy.com/medications/vasoactive-intestinal-peptide-vip-nasal-spray"
+    ]
+  },
+  {
+    "slug": "thymosin-alpha-1",
+    "name": "Thymosin Alpha-1",
+    "starterDoseText": "1.6 mg",
+    "typicalRange": "1.6 mg twice weekly (studied range 0.5 to 4.5 mg)",
+    "freqText": "twice weekly",
+    "sliderMaxMg": 4.5,
+    "chipsMg": [
+      0.75,
+      1.6,
+      3.2
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A 28 amino acid immunomodulatory peptide researched in models of immune function and viral clearance; the 1.6 mg twice weekly subcutaneous schedule is the most extensively studied regimen.",
+    "confidence": "high",
+    "sources": [
+      "https://www.peptidedosingprotocols.com/protocol/thymosin-alpha-1",
+      "https://clinicaltrials.gov/study/NCT02883595",
+      "https://formblends.com/articles/peptide-hub/peptides-thymosin-alpha-1-dosage"
+    ]
+  },
+  {
+    "slug": "kisspeptin",
+    "name": "Kisspeptin",
+    "starterDoseText": "50 mcg",
+    "typicalRange": "50 to 200 mcg per dose",
+    "freqText": "once or twice daily",
+    "sliderMaxMg": 0.5,
+    "chipsMg": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A hypothalamic peptide studied for its role in gonadotropin (LH and FSH) and testosterone signalling; clinical studies commonly use weight-based subcutaneous infusions, with 50 to 200 mcg the widely cited fixed-dose research range.",
+    "confidence": "medium",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/42549827/",
+      "https://www.peptidedosingprotocols.com/protocol/kisspeptin",
+      "https://clinicaltrials.gov/study/NCT05633966"
+    ]
+  },
+  {
+    "slug": "hcg",
+    "name": "HCG (Human Chorionic Gonadotropin)",
+    "starterDoseText": "5000 IU. Note: HCG is standardised by biological activity and measured in IU only; never convert IU to mg. The dial figures below are IU, not mg, for this product.",
+    "typicalRange": "500 to 1500 IU per dose for maintenance-style research; 5000 to 10000 IU as a single trigger dose",
+    "freqText": "varies (e.g. every 3 to 4 days for maintenance, or a single trigger dose)",
+    "sliderMaxMg": 10000,
+    "chipsMg": [
+      500,
+      1000,
+      1500
+    ],
+    "reconstitution": "bac",
+    "researchContext": "A gonadotropin studied for its role in reproductive and luteal signalling; 5000 IU is the lowest commonly cited single trigger dose in fertility research, with 10000 IU also standard. Dosing is always expressed in IU.",
+    "confidence": "medium",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5818401/",
+      "https://dosingcalc.com/guides/hcg-reconstitution-dosing-guide",
+      "https://www.peptidedosage.org/peptides/hcg/dosage"
+    ]
+  },
+  {
+    "slug": "b12",
+    "name": "B12 (Methylcobalamin)",
+    "starterDoseText": "500 mcg (0.5 mg)",
+    "typicalRange": "0.5 mg (500 mcg) per day for low B12, or 1 mg per week for maintenance",
+    "freqText": "daily (low B12) or 1 mg per week (maintenance)",
+    "sliderMaxMg": 0.6,
+    "chipsMg": [
+      0.25,
+      0.5
+    ],
+    "reconstitution": "bac",
+    "preMixed": true,
+    "preMixedMl": 10,
+    "protocolLow": "For low B12, take 50 clicks, which is 0.5 mg (500 mcg), per day. Do this for one and two weeks and then get your bloods tested again to make sure you are at maintenance level.",
+    "protocolMaintain": "To maintain your B12 levels, take 1 mg per week: 0.5 mg (50 clicks) at the start of the week and 0.5 mg (50 clicks) at the end of the week.",
+    "researchContext": "A cobalamin compound studied in models of B12 status and peripheral nerve function.",
+    "confidence": "high",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/30013732/",
+      "https://www.goodrx.com/vitamin-b12/dosage",
+      "https://reference.medscape.com/drug/vitamin-b12-nascobal-cyanocobalamin-344418"
+    ]
+  }
+]

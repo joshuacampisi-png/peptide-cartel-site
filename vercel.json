@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "api/**",
+          "tracker/**",
+          "NOVA_AI_BRAIN.md",
+          "np-assets/mark.png"
+        ]
+      }
+    }
+  ],
+  "env": {
+    "TRUSTED_PROXY_HOPS": "1"
+  },
+  "routes": [
+    {
+      "src": "/",
+      "status": 308,
+      "headers": { "Location": "/tracker/" }
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/server.js",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      }
+    }
+  ]
+}

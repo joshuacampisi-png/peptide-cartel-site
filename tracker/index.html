@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tracker · NovaPeptides</title>
+<meta name="description" content="A private tracker for peptide research logs: doses, schedules, vials, reconstitution maths and the published literature behind each compound.">
+
+<!-- The tracker holds health information. It must never appear in a search index,
+     and a link out of it must not carry the page path to a third party. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0c3b28">
+
+<!-- Standalone-capable on iOS so a home-screen shortcut opens without browser chrome. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nova Tracker">
+<!-- The brand mark, which exists. This used to point at /np-assets/favicon.ico, and there
+     has never been a favicon.ico in this project: the request fell through to the catch-all
+     and came back as the marketing homepage with a 200, so the browser threw the HTML away
+     and drew a blank icon. It was the only broken asset reference on the whole site. -->
+<link rel="icon" href="/np-assets/mark.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tracker/app.css">
+</head>
+<body>
+
+<!-- The href is a real fallback target, but the click is intercepted in app.js. This is
+     a hash-routed application, so letting the browser navigate to "#main" would hand
+     "main" to the router as a path, match nothing, and replace the page the user was
+     trying to skip into with a not-found screen. -->
+<a class="skip" id="skip-link" href="#main">Skip to main content</a>
+
+<!-- The application renders into this root. There is no server-rendered markup and
+     no inline script anywhere in this file: /tracker is served under a Content Security
+     Policy of script-src 'self', so an inline handler would be blocked. Every
+     listener is attached in JavaScript. -->
+<!-- No role="application" here. It reads as a helpful label, but it switches a screen
+     reader out of browse mode for everything inside it, and everything inside it is the
+     whole app: headings, tables, paragraphs and links stop being reachable with the
+     usual reading keys. That role is for a genuine custom widget with its own keystroke
+     model, such as a canvas grid. This is a document-shaped application built from
+     native controls, so the default semantics are the correct ones. -->
+<div id="root">
+  <div class="auth-wrap">
+    <div class="auth-card" style="text-align:center">
+      <div class="auth-brand">
+        <div class="logo">Nova<span>Peptides</span></div>
+        <p>Loading your tracker</p>
+      </div>
+      <span class="spinner dark" role="status" aria-label="Loading"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Live region for route changes and confirmations. Screen readers announce from
+     here; without it a single-page app is silent to anyone not looking at it. -->
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="toasts" class="toasts"></div>
+<div id="modal-host"></div>
+
+<noscript>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h2>JavaScript is switched off</h2>
+      <p class="small muted">The tracker is an application rather than a set of pages, so it needs JavaScript to run. The rest of the NovaPeptides site works without it.</p>
+      <p><a class="btn secondary" href="/">Back to the site</a></p>
+    </div>
+  </div>
+</noscript>
+
+<!-- Independent of the application below it. Asks the server whether this deployment can
+     actually keep anything and, if it cannot, says so at the top of the page. Silent on a
+     deployment with a database. -->
+<script src="/tracker/durability-banner.js" defer></script>
+
+<script src="/tracker/core.js" defer></script>
+<script src="/tracker/views-auth.js" defer></script>
+<script src="/tracker/views-track.js" defer></script>
+<script src="/tracker/views-library.js" defer></script>
+<script src="/tracker/views-research.js" defer></script>
+<script src="/tracker/views-progress.js" defer></script>
+<script src="/tracker/views-settings.js" defer></script>
+<script src="/tracker/app.js" defer></script>
+</body>
+</html>

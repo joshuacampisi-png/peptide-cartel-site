@@ -1,0 +1,426 @@
+{
+  "_comment": "Research-backed SEO content calendar for the daily 7am auto-blog. Topics ranked by opportunity from Google Trends + AU search research (2026). The daily task publishes the next item with published:false (lowest order), writes it compliance-safe, generates a hero image, builds + deploys, then sets published:true. When fewer than 4 remain unpublished, the task researches + appends a fresh batch.",
+  "updated": "2026-10-21",
+  "topics": [
+    {
+      "order": 1,
+      "slug": "is-retatrutide-legal-australia",
+      "title": "Is Retatrutide Legal in Australia? (2026)",
+      "primaryKeyword": "is retatrutide legal australia",
+      "intent": "regulatory",
+      "accent": "teal",
+      "angle": "Neutral regulatory explainer: unapproved/experimental status, not on the ARTG, research-use-only framing. Mirrors the proven is-bpc-157-legal-australia template on a hotter term.",
+      "published": true
+    },
+    {
+      "order": 2,
+      "slug": "retatrutide-vs-semaglutide",
+      "title": "Retatrutide vs Semaglutide: Research Compared",
+      "primaryKeyword": "retatrutide vs semaglutide",
+      "intent": "comparison",
+      "accent": "blue",
+      "angle": "Literature summary of mechanism (triple vs single agonist) and trial design. No better-for-you, no dosing.",
+      "published": true
+    },
+    {
+      "order": 3,
+      "slug": "peptides-for-weight-loss-australia",
+      "title": "Peptides for Weight Loss in Australia (Research)",
+      "primaryKeyword": "peptides for weight loss australia",
+      "intent": "commercial",
+      "accent": "green",
+      "angle": "Category pillar overview of compounds studied in fat-metabolism research + legal-status notes. No outcomes or weight-loss promises. Hub linking the GLP-1 pages.",
+      "published": true
+    },
+    {
+      "order": 4,
+      "slug": "cagrisema-australia",
+      "title": "CagriSema Australia: What It Is (2026)",
+      "primaryKeyword": "cagrisema australia",
+      "intent": "informational",
+      "accent": "purple",
+      "angle": "Research overview of the amylin/GLP-1 combination + trial status. Not approved, research use only.",
+      "published": true
+    },
+    {
+      "order": 5,
+      "slug": "peptides-for-recovery-australia",
+      "title": "Peptides for Recovery in Australia (Research)",
+      "primaryKeyword": "peptides for recovery australia",
+      "intent": "commercial",
+      "accent": "teal",
+      "angle": "Research-literature overview of tissue-repair study compounds. Informational only, no injury-treatment claims. Funnels to BPC-157/TB-500.",
+      "published": true
+    },
+    {
+      "order": 6,
+      "slug": "cagrilintide-australia",
+      "title": "Cagrilintide Australia: Research Overview",
+      "primaryKeyword": "cagrilintide australia",
+      "intent": "commercial",
+      "accent": "blue",
+      "angle": "Mechanism + research-literature context of the amylin analogue. Research-use-only, no satiety/weight claims.",
+      "published": true
+    },
+    {
+      "order": 7,
+      "slug": "peptides-for-muscle-growth-australia",
+      "title": "Peptides for Muscle Growth in Australia (Research)",
+      "primaryKeyword": "peptides for muscle growth australia",
+      "intent": "commercial",
+      "accent": "green",
+      "angle": "Overview of GH/IGF-1 pathway research compounds, preclinical status flagged. No body-composition promises. Hub for the GH-axis pages.",
+      "published": true
+    },
+    {
+      "order": 8,
+      "slug": "survodutide-australia",
+      "title": "Survodutide Australia: What the Research Shows",
+      "primaryKeyword": "survodutide australia",
+      "intent": "informational",
+      "accent": "purple",
+      "angle": "Trial-status + mechanism explainer (GLP-1/glucagon dual agonist). Experimental/unapproved framing, no efficacy promises.",
+      "published": true
+    },
+    {
+      "order": 9,
+      "slug": "peptides-for-anti-ageing-australia",
+      "title": "Peptides for Anti-Ageing in Australia (Research)",
+      "primaryKeyword": "peptides for anti ageing australia",
+      "intent": "commercial",
+      "accent": "teal",
+      "angle": "Healthspan/longevity research overview (MOTS-c, Epithalon, GHK-Cu). Experimental status emphasised, no rejuvenation claims. AU spelling advantage.",
+      "published": true
+    },
+    {
+      "order": 10,
+      "slug": "cagrilintide-vs-semaglutide",
+      "title": "Cagrilintide vs Semaglutide: Research Compared",
+      "primaryKeyword": "cagrilintide vs semaglutide",
+      "intent": "comparison",
+      "accent": "blue",
+      "angle": "Mechanism + trial-endpoint comparison (amylin vs GLP-1). Literature only, no human recommendations.",
+      "published": true
+    },
+    {
+      "order": 11,
+      "slug": "tesamorelin-australia",
+      "title": "Tesamorelin Australia: What the Research Shows",
+      "primaryKeyword": "tesamorelin australia",
+      "intent": "informational",
+      "accent": "green",
+      "angle": "Mechanism + regulatory-status explainer (GHRH analogue). Research-use-only framing, no dosing claims.",
+      "published": true
+    },
+    {
+      "order": 12,
+      "slug": "peptide-half-life-explained",
+      "title": "Peptide Half-Life Explained (Research Guide)",
+      "primaryKeyword": "peptide half life",
+      "intent": "informational",
+      "accent": "amber",
+      "angle": "Scientific definition of pharmacokinetic half-life and why it varies. Conceptual/educational only, no dosing-frequency advice. AEO linkable asset.",
+      "published": true
+    },
+    {
+      "order": 13,
+      "slug": "peptide-reconstitution-calculator-australia",
+      "title": "Peptide Reconstitution Calculator (AU Guide)",
+      "primaryKeyword": "peptide reconstitution calculator australia",
+      "intent": "informational",
+      "accent": "amber",
+      "angle": "Vial-size + BAC-water-to-mL arithmetic for laboratory handling, framed as research-measurement math. No human-dose recommendations. Linkable asset.",
+      "published": true
+    },
+    {
+      "order": 14,
+      "slug": "tga-peptide-rules-australia-2026",
+      "title": "TGA Peptide Rules in Australia (2026)",
+      "primaryKeyword": "tga peptide rules australia 2026",
+      "intent": "regulatory",
+      "accent": "teal",
+      "angle": "Neutral explainer of TGA scheduling, ARTG listing and 2026 compliance priorities. Information only, no product, reinforces Nova's research-use-only positioning. (Softer framing than a crackdown newsjack.)",
+      "published": true
+    },
+    {
+      "slug": "orforglipron-australia",
+      "title": "Orforglipron Australia: What the Research Shows",
+      "primaryKeyword": "orforglipron australia",
+      "intent": "informational",
+      "accent": "blue",
+      "angle": "Neutral explainer on orforglipron, the oral small-molecule non-peptide GLP-1 receptor agonist. Mechanism, trial/approval status abroad, and AU regulatory position. Research/information only, no efficacy or weight-loss promises.",
+      "order": 15,
+      "published": true
+    },
+    {
+      "slug": "amycretin-australia",
+      "title": "Amycretin Australia: Research Overview (2026)",
+      "primaryKeyword": "amycretin australia",
+      "intent": "informational",
+      "accent": "purple",
+      "angle": "Overview of amycretin, the single-molecule GLP-1 plus amylin dual agonist in Phase 3. Mechanism vs CagriSema co-formulation, trial stage, AU unapproved/research-use-only framing. No outcome claims.",
+      "order": 16,
+      "published": true
+    },
+    {
+      "slug": "mazdutide-australia",
+      "title": "Mazdutide Australia: What It Is (2026)",
+      "primaryKeyword": "mazdutide australia",
+      "intent": "informational",
+      "accent": "green",
+      "angle": "Research explainer on mazdutide, a GLP-1/glucagon dual agonist approved in China and in global Phase 3. Mechanism and AU regulatory status. Not TGA-approved, research use only, no efficacy claims.",
+      "order": 17,
+      "published": true
+    },
+    {
+      "slug": "is-tirzepatide-legal-australia",
+      "title": "Is Tirzepatide Legal in Australia? (2026)",
+      "primaryKeyword": "is tirzepatide legal australia",
+      "intent": "regulatory",
+      "accent": "teal",
+      "angle": "Winnable regulatory AEO term mirroring is-bpc-157/is-retatrutide. Note tirzepatide IS ARTG-registered Schedule 4 prescription-only (Mounjaro), so the angle is approved-medicine vs research-grade supply distinction. Neutral, no dosing.",
+      "order": 18,
+      "published": true
+    },
+    {
+      "slug": "pt-141-australia",
+      "title": "PT-141 Australia: Research Overview",
+      "primaryKeyword": "pt-141 australia",
+      "intent": "commercial",
+      "accent": "purple",
+      "angle": "Research guide for PT-141 (bremelanotide), the melanocortin receptor agonist. Mechanism, the Vyleesi context abroad, Schedule 4/AU status, WADA note. Research-use-only, no libido/efficacy claims. Fills the shop-pt-141 content gap.",
+      "order": 19,
+      "published": true
+    },
+    {
+      "slug": "pemvidutide-australia",
+      "title": "Pemvidutide Australia: Research Overview",
+      "primaryKeyword": "pemvidutide australia",
+      "intent": "informational",
+      "accent": "blue",
+      "angle": "Explainer on pemvidutide, an investigational GLP-1/glucagon dual agonist in the next-wave metabolic pipeline. Mechanism, trial stage, AU unapproved status. Research use only, no promises.",
+      "order": 20,
+      "published": true
+    },
+    {
+      "slug": "vk2735-australia",
+      "title": "VK2735 Australia: What the Research Shows",
+      "primaryKeyword": "vk2735 australia",
+      "intent": "informational",
+      "accent": "green",
+      "angle": "Research overview of VK2735 (Viking), a late-stage dual GIP/GLP-1 agonist candidate in subcutaneous and oral forms. Mechanism, trial stage, AU research-use-only framing. No efficacy or weight claims.",
+      "order": 21,
+      "published": true
+    },
+    {
+      "slug": "ghk-cu-australia",
+      "title": "GHK-Cu Australia: Research Overview",
+      "primaryKeyword": "ghk-cu australia",
+      "intent": "commercial",
+      "accent": "teal",
+      "angle": "Standalone research guide for the copper tripeptide GHK-Cu, the fastest-rising anti-ageing/skin search term in AU. Mechanism (copper-binding, matrix signalling), evidence stage, regulatory status. Research-use-only, no cosmetic/efficacy claims. Fills the standalone GHK-Cu gap (only a comparison page exists).",
+      "order": 22,
+      "published": true
+    },
+    {
+      "slug": "tb-500-australia",
+      "title": "TB-500 Australia: Research Overview",
+      "primaryKeyword": "tb-500 australia",
+      "intent": "commercial",
+      "accent": "green",
+      "angle": "Standalone research guide for TB-500 (thymosin beta-4 fragment), a top recovery search term with no dedicated page yet. Mechanism (actin binding, cell migration), preclinical-only status, AU regulatory notes, WADA S2 prohibited note. Research-use-only, no injury/treatment claims.",
+      "order": 23,
+      "published": true
+    },
+    {
+      "slug": "ss-31-australia",
+      "title": "SS-31 Australia: What the Research Shows",
+      "primaryKeyword": "ss-31 australia",
+      "intent": "informational",
+      "accent": "purple",
+      "angle": "Research explainer on SS-31 (elamipretide), the mitochondria-targeting peptide rising in longevity search interest. Cardiolipin-binding mechanism, trial stage, AU unapproved/research-use-only framing. No healthspan or efficacy promises.",
+      "order": 24,
+      "published": true
+    },
+    {
+      "slug": "is-semaglutide-legal-australia",
+      "title": "Is Semaglutide Legal in Australia? (2026)",
+      "primaryKeyword": "is semaglutide legal australia",
+      "intent": "regulatory",
+      "accent": "teal",
+      "angle": "Winnable regulatory AEO term mirroring is-tirzepatide/is-bpc-157. Semaglutide IS ARTG-registered Schedule 4 (Ozempic/Wegovy), so the angle is approved-medicine vs research-grade supply distinction. Neutral, no dosing.",
+      "order": 25,
+      "published": true
+    },
+    {
+      "slug": "tirzepatide-vs-semaglutide",
+      "title": "Tirzepatide vs Semaglutide: Research Compared",
+      "primaryKeyword": "tirzepatide vs semaglutide",
+      "intent": "comparison",
+      "accent": "blue",
+      "angle": "High-volume comparison gap (dual GIP/GLP-1 vs single GLP-1). Mechanism and trial-endpoint literature only, both ARTG-registered medicines noted, no better-for-you or dosing recommendations.",
+      "order": 26,
+      "published": true
+    },
+    {
+      "slug": "peptides-vs-sarms-australia",
+      "title": "Peptides vs SARMs in Australia (Explained)",
+      "primaryKeyword": "peptides vs sarms australia",
+      "intent": "informational",
+      "accent": "amber",
+      "angle": "AEO question explainer distinguishing peptides (amino-acid chains) from SARMs (synthetic non-steroidal small molecules), their different mechanisms, and their different AU regulatory treatment. Neutral/educational, research-use-only framing, no performance claims.",
+      "order": 27,
+      "published": true
+    },
+    {
+      "slug": "peptides-for-skin-australia",
+      "title": "Peptides for Skin in Australia (Research)",
+      "primaryKeyword": "peptides for skin australia",
+      "intent": "commercial",
+      "accent": "green",
+      "angle": "Goal-based research hub for skin/dermal study compounds (GHK-Cu, Matrixyl/Pal-KTTKS, SNAP-8), mechanism and evidence stage, AU spelling advantage. Research-use-only, no cosmetic or anti-wrinkle efficacy claims. Links the skin-peptide pages.",
+      "order": 28,
+      "published": true
+    },
+    {
+      "slug": "mounjaro-vs-ozempic-australia",
+      "title": "Mounjaro vs Ozempic in Australia: Compared",
+      "primaryKeyword": "mounjaro vs ozempic australia",
+      "intent": "comparison",
+      "accent": "blue",
+      "angle": "A neutral comparison of tirzepatide (Mounjaro) and semaglutide (Ozempic) covering mechanism, ARTG registration and PBS status in Australia for general information only, with no personal dosing or efficacy guidance.",
+      "order": 29,
+      "published": true
+    },
+    {
+      "slug": "wegovy-vs-ozempic-australia",
+      "title": "Wegovy vs Ozempic in Australia: Key Differences",
+      "primaryKeyword": "wegovy vs ozempic australia",
+      "intent": "comparison",
+      "accent": "blue",
+      "angle": "An informational overview of how Wegovy and Ozempic (both semaglutide) differ by registered indication, dose range and PBS status in Australia, without any treatment recommendations or outcome claims.",
+      "order": 30,
+      "published": true
+    },
+    {
+      "slug": "is-tb-500-legal-australia",
+      "title": "Is TB-500 Legal in Australia? Research Status",
+      "primaryKeyword": "is tb-500 legal australia",
+      "intent": "regulatory",
+      "accent": "teal",
+      "angle": "A conservative explainer of the regulatory and scheduling position of TB-500 (thymosin beta-4 fragment) in Australia for laboratory research-use-only context, making no therapeutic or efficacy claims.",
+      "order": 31,
+      "published": true
+    },
+    {
+      "slug": "is-pt-141-legal-australia",
+      "title": "Is PT-141 Legal in Australia? What to Know",
+      "primaryKeyword": "is pt-141 legal australia",
+      "intent": "regulatory",
+      "accent": "teal",
+      "angle": "An informational review of the scheduling and ARTG position of PT-141 (bremelanotide) in Australia framed strictly for research-use-only, avoiding any use, dosing or efficacy statements.",
+      "order": 32,
+      "published": true
+    },
+    {
+      "slug": "peptides-for-sleep-australia",
+      "title": "Peptides for Sleep in Australia: Research Hub",
+      "primaryKeyword": "peptides for sleep australia",
+      "intent": "informational",
+      "accent": "teal",
+      "angle": "A goal-based hub summarising compounds studied in sleep and circadian research (such as DSIP) with a neutral note that human evidence is limited, strictly research-use-only and without efficacy claims.",
+      "order": 33,
+      "published": true
+    },
+    {
+      "slug": "peptides-for-gut-health-australia",
+      "title": "Peptides for Gut Health in Australia: Overview",
+      "primaryKeyword": "peptides for gut health australia",
+      "intent": "informational",
+      "accent": "green",
+      "angle": "A research-focused overview of peptides investigated in gastrointestinal and gut-barrier studies (such as BPC-157 and KPV) presented for laboratory context only, with no treatment or efficacy claims.",
+      "order": 34,
+      "published": true
+    },
+    {
+      "slug": "peptides-for-longevity-australia",
+      "title": "Peptides for Longevity in Australia: Research Guide",
+      "primaryKeyword": "peptides for longevity australia",
+      "intent": "informational",
+      "accent": "teal",
+      "angle": "A neutral hub covering compounds studied in ageing and cellular-health research (such as epithalon, NAD+ precursors and MOTS-c) for research-use-only purposes, making no anti-ageing or efficacy claims.",
+      "order": 35,
+      "published": true
+    },
+    {
+      "slug": "brp-peptide-australia",
+      "title": "BRP Peptide Australia: Research Overview (2026)",
+      "primaryKeyword": "brp peptide australia",
+      "intent": "informational",
+      "accent": "blue",
+      "angle": "Neutral explainer on BRP (BRP-encoded appetite peptide), the early-stage appetite-pathway discovery drawing rising search interest. Mechanism in neutral terms, preclinical/early status, AU unapproved research-use-only framing. No efficacy or weight claims.",
+      "order": 36,
+      "published": true
+    },
+    {
+      "slug": "argireline-australia",
+      "title": "Argireline Australia: Research Overview",
+      "primaryKeyword": "argireline australia",
+      "intent": "commercial",
+      "accent": "teal",
+      "angle": "Research guide for Argireline (acetyl hexapeptide-8), a topical cosmetic research peptide. Mechanism in neutral terms, cosmetic-ingredient context, research-use-only framing. No wrinkle/anti-ageing efficacy claims. Fills a cosmetic-peptide content gap.",
+      "order": 37,
+      "published": false
+    },
+    {
+      "slug": "retatrutide-vs-cagrisema",
+      "title": "Retatrutide vs CagriSema: Research Compared",
+      "primaryKeyword": "retatrutide vs cagrisema",
+      "intent": "comparison",
+      "accent": "blue",
+      "angle": "Literature comparison of the two most-watched metabolic candidates: triple agonist vs amylin/GLP-1 combination. Mechanism and trial-design contrast only. No better-for-you, no dosing, no outcome promises.",
+      "order": 38,
+      "published": false
+    },
+    {
+      "slug": "peptides-for-hair-growth-australia",
+      "title": "Peptides for Hair Growth in Australia (Research)",
+      "primaryKeyword": "peptides for hair growth australia",
+      "intent": "commercial",
+      "accent": "green",
+      "angle": "Research-literature overview of compounds studied in hair-follicle and scalp research models (e.g. GHK-Cu, copper peptides, thymosin beta-4 context). Informational only, no hair-regrowth claims. Goal-based hub.",
+      "order": 39,
+      "published": false
+    },
+    {
+      "slug": "is-melanotan-2-legal-australia",
+      "title": "Is Melanotan-2 Legal in Australia? (2026)",
+      "primaryKeyword": "is melanotan 2 legal australia",
+      "intent": "regulatory",
+      "accent": "teal",
+      "angle": "Winnable regulatory AEO term mirroring is-bpc-157/is-pt-141. Neutral explainer of TGA scheduling and ARTG position of Melanotan-2 (afamelanotide distinction noted), research-use-only framing. No tanning/use/dosing statements.",
+      "order": 40,
+      "published": false
+    },
+    {
+      "slug": "bacteriostatic-vs-sterile-water-peptides",
+      "title": "Bacteriostatic vs Sterile Water for Peptides",
+      "primaryKeyword": "bacteriostatic water vs sterile water peptides",
+      "intent": "informational",
+      "accent": "amber",
+      "angle": "Conceptual laboratory-handling comparison of bacteriostatic water (benzyl alcohol preserved) vs sterile water for reconstituting research peptides. Educational/measurement framing, no human-use or dosing advice. Linkable AEO asset.",
+      "order": 41,
+      "published": false
+    },
+    {
+      "slug": "peptides-for-cognition-australia",
+      "title": "Peptides for Cognition in Australia (Research)",
+      "primaryKeyword": "peptides for cognition australia",
+      "intent": "commercial",
+      "accent": "purple",
+      "angle": "Research-literature overview of nootropic-studied compounds (Semax, Selank and related) and their neutral mechanism context. Experimental status flagged, research-use-only. No cognitive-enhancement or benefit claims. Goal-based hub.",
+      "order": 42,
+      "published": false
+    }
+  ]
+}

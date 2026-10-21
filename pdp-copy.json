@@ -1,0 +1,345 @@
+{
+ "botulinum-toxin": {
+  "hook": "One of the most-studied molecules in neuromuscular research. Botulinum Toxin is a neurotoxic protein prized in the lab for the precision of its mechanism.",
+  "body": "It is a neurotoxic protein produced by the bacterium Clostridium botulinum, and a cornerstone of neuromuscular and protein-trafficking research. Laboratory interest centres on its action as a zinc-dependent protease that cleaves SNARE proteins such as SNAP-25, blocking synaptic vesicle fusion and acetylcholine release at the neuromuscular junction in experimental models. That exquisitely specific mechanism is why it remains a reference tool in signalling and vesicle-trafficking studies. Independently tested with batch documentation, Australian owned, same-day Gold Coast dispatch. For laboratory research use only, not for human or animal use.",
+  "compounds": "Botulinum Toxin is a neurotoxic protein and zinc-dependent protease produced by Clostridium botulinum. Research use only."
+ },
+ "retatrutide": {
+  "hook": "The most powerful fat-loss peptide yet studied. Retatrutide hits three metabolic switches at once where earlier compounds hit one.",
+  "body": "It is a single molecule that activates the GLP-1, GIP and glucagon receptors together, calming appetite while telling the body to spend more energy rather than store it. That triple action is why it is studied for powerful appetite suppression, tighter blood-sugar control, higher energy expenditure and the largest body-weight reductions in its class. When the goal is serious metabolic change, this is the compound researchers are watching most closely. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Retatrutide is a single-molecule triple agonist at the GLP-1, GIP and glucagon receptors. Research use only."
+ },
+ "tirzepatide": {
+  "hook": "Two fat-loss pathways, one molecule. Tirzepatide works the GIP and GLP-1 receptors together for appetite control that holds.",
+  "body": "It activates both the GIP and GLP-1 receptors at the same time, dialling down hunger signals while helping the body manage blood sugar more efficiently. That dual action is why it is studied for strong appetite control, steadier blood-sugar regulation and significant fat loss. For buyers chasing real body-composition change, it is one of the most talked-about dual agonists going. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Tirzepatide is a dual agonist at the GIP and GLP-1 receptors. Research use only."
+ },
+ "klow": {
+  "hook": "The everything stack. Klow blends four of the most researched repair peptides into one all-in-one for recovery, inflammation and skin.",
+  "body": "It combines KPV, GHK-Cu, BPC-157 and TB-500 so you hit anti-inflammatory signalling, tissue remodelling, angiogenesis and cell migration in a single stack. That is why it is explored for all-round repair, calming inflammation and visibly better skin at the same time. Four peptides, one coordinated job. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Klow is a four-peptide blend of KPV, GHK-Cu, BPC-157 and TB-500. Research use only."
+ },
+ "glow": {
+  "hook": "The glow-up stack. Glow pairs skin-loving GHK-Cu with two heavyweight repair peptides for skin, hair and healing.",
+  "body": "It blends GHK-Cu, BPC-157 and TB-500 so copper-peptide skin remodelling meets angiogenesis and cell migration in one formula. That is why it is studied for skin quality, recovery and tissue repair, the stack researchers reach for when the goal is looking and healing better. Beauty and repair in the same vial. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Glow is a three-peptide blend of GHK-Cu, BPC-157 and TB-500. Research use only."
+ },
+ "wolverine-stack": {
+  "hook": "The recovery stack everyone talks about. The Wolverine Stack combines BPC-157 and TB-500, the two peptides most researched for repair.",
+  "body": "It pairs BPC-157's angiogenesis and growth-factor signalling with TB-500's actin regulation and cell migration, two complementary repair mechanisms working together. That is why it is the go-to stack explored for tissue repair, recovery and getting back to full strength. Two of the biggest names in peptide research, in one vial. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "The Wolverine Stack is a blend of BPC-157 and TB-500. Research use only."
+ },
+ "nad-plus": {
+  "hook": "Cellular fuel at its source. NAD+ is the redox coenzyme every cell runs on, and the same molecule your longevity and DNA-repair machinery depend on to work.",
+  "body": "NAD+ shuttles energy inside every cell and powers the sirtuin longevity enzymes and the PARP DNA-repair system that keeps your genetic code intact. That is why it is studied for cellular energy, DNA repair, anti-ageing and metabolic health, the foundations of how well cells perform as the years add up. One of the most researched molecules in the entire longevity field. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "NAD+ is a redox coenzyme present in every living cell and the substrate for the sirtuin and PARP enzyme families. Research use only."
+ },
+ "semax": {
+  "hook": "Mental clarity in a vial. Semax is an ACTH(4-10) analogue studied for switching on the brain's own BDNF, the growth signal behind sharp thinking.",
+  "body": "It mimics a fragment of a natural brain signalling hormone and is researched for raising BDNF, the molecule your neurons use to grow and strengthen connections. That is why it is studied for sharper focus, stronger memory, mental clarity under pressure and neuroprotection. A favourite of the nootropic world for a reason. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Semax is a synthetic heptapeptide analogue of the ACTH(4-10) fragment. Research use only."
+ },
+ "selank": {
+  "hook": "Calm without the fog. Selank is a synthetic anxiolytic peptide studied for taking the edge off stress while keeping you sharp.",
+  "body": "It is an anxiolytic peptide researched for easing anxiety and stress without the sedation that comes with typical calming agents. It is studied for steady, clear-headed focus, a settled mood and immune support. Calm that keeps you switched on. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Selank is a synthetic anxiolytic peptide. Research use only."
+ },
+ "hgh": {
+  "hook": "The gold standard of growth. HGH is the full recombinant human growth hormone sequence researchers turn to when the goal is building muscle, stripping fat and turning back the clock.",
+  "body": "It is somatropin, the complete 191-amino-acid growth hormone, binding the growth hormone receptor and driving IGF-1 to signal the body to build and repair. That is why it is studied for lean muscle gain, fat loss, faster recovery, deeper sleep and anti-ageing, the full-spectrum outcomes researchers chase. Nothing else hits all of them at once. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "HGH is recombinant human growth hormone (somatropin), the 191-amino-acid sequence that acts on the growth hormone receptor and raises IGF-1. Research use only."
+ },
+ "hcg": {
+  "hook": "The natural testosterone switch. HCG signals the body to make its own testosterone instead of relying on outside sources.",
+  "body": "It mimics luteinising hormone, the pituitary signal that tells the testes to produce testosterone, keeping the body's own machinery switched on. That is why it is studied for supporting natural testosterone production and fertility signalling, the outcomes that matter for hormonal balance and function. A clean lever on the body's own hormone axis. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "HCG is human chorionic gonadotropin, a hormone that mimics luteinising hormone (LH) to stimulate natural testosterone production. Research use only."
+ },
+ "semaglutide": {
+  "hook": "The appetite switch. Semaglutide turns down hunger and slows the stomach so the cravings quiet right down.",
+  "body": "It activates the GLP-1 receptor, slowing gastric emptying so you feel full for longer while supporting steadier blood sugar. That is why it is studied for appetite suppression, slower gastric emptying, blood-sugar control and weight reduction. It is the GLP-1 that set the benchmark the whole category chases. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Semaglutide is a GLP-1 receptor agonist. Research use only."
+ },
+ "tesamorelin": {
+  "hook": "The belly-fat specialist. Tesamorelin is the GHRH analogue researchers reach for when the target is stubborn visceral fat.",
+  "body": "It is a 44-amino-acid GHRH analogue that signals the pituitary to release its own growth hormone, lifting the whole growth-hormone axis naturally. That is why it is studied specifically for reducing deep visceral belly fat and supporting growth-hormone output, the hard-to-shift outcomes buyers care about most. Precision where it counts. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Tesamorelin is a 44-amino-acid growth-hormone-releasing hormone (GHRH) analogue that acts on the pituitary. Research use only."
+ },
+ "aod-9604": {
+  "hook": "Fat loss without the growth-hormone baggage. AOD-9604 is the slice of growth hormone that targets fat and leaves the rest alone.",
+  "body": "It is a modified fragment of human growth hormone, amino acids 176 to 191, the exact region tied to fat metabolism, so it signals the body to break down and burn fat without the blood-sugar or growth effects of the full hormone. That clean focus is why it is studied for stimulating fat metabolism and fat breakdown. For targeted fat work without the wider hormonal ripple, this is the fragment researchers reach for. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "AOD-9604 is a modified fragment of human growth hormone corresponding to amino acids 176 to 191. Research use only."
+ },
+ "l-carnitine": {
+  "hook": "The fat-to-fuel shuttle. L-Carnitine carries fatty acids straight into your mitochondria to be burned for energy.",
+  "body": "It transports fatty acids into the mitochondria, the cell's engines, so stored fat gets used as fuel instead of sitting around. That is why it is studied for fat metabolism, exercise performance, energy and recovery. A workhorse compound for anyone focused on burning fat and training harder. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "L-Carnitine is a compound that shuttles fatty acids into the mitochondria to be oxidised for energy. Research use only."
+ },
+ "lemon-bottle": {
+  "hook": "Spot-reduction in a vial. Lemon Bottle is the lipolysis solution dosed site by site to break down stubborn, localised fat.",
+  "body": "It combines riboflavin, bromelain and lecithin in a solution administered by volume per site, working to break down fat where it is pooled rather than across the whole body. That is why it is studied and used for dissolving localised fat deposits. When the target is one stubborn area, this is the toolkit researchers turn to. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Lemon Bottle is a lipolysis solution of riboflavin, bromelain and lecithin. Research use only."
+ },
+ "bpc-157": {
+  "hook": "The repair peptide. BPC-157 is what researchers reach for when the job is healing, from tendons and ligaments to the gut.",
+  "body": "This stable 15-amino-acid body-protection peptide drives angiogenesis, new blood-vessel growth, alongside nitric-oxide and growth-factor signalling, the machinery your body uses to rebuild itself. That is why it is studied for faster tendon, ligament and muscle repair, calming inflammation and healing the gut lining. If one peptide built its name on putting the body back together, it is this one. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "BPC-157 is a stable 15-amino-acid body-protection peptide derived from a sequence found in gastric juice. Research use only."
+ },
+ "tb-500": {
+  "hook": "Full-body recovery in a vial. TB-500 is the peptide researchers pair with BPC-157 when the goal is repair from head to toe.",
+  "body": "As a synthetic fragment of Thymosin Beta-4, it regulates actin and drives cell migration, the process that lets fresh cells travel to where damage is and rebuild it. That is why it is studied for whole-body recovery, flexibility, and muscle and tendon repair. The classic partner to BPC-157, and a heavyweight in its own right. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "TB-500 is a synthetic fragment of the naturally occurring protein Thymosin Beta-4 that regulates actin and cell migration. Research use only."
+ },
+ "kpv": {
+  "hook": "The calm-it-down peptide. KPV is the tiny fragment researchers explore when the target is inflammation, the gut and the skin.",
+  "body": "KPV is the C-terminal tripeptide tail of alpha-MSH, and it carries that parent molecule's anti-inflammatory signalling into a compact, active form. That is why it is studied for calming inflammation, supporting the gut lining and improving skin. Small sequence, serious reputation. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "KPV is the C-terminal tripeptide fragment (lysine-proline-valine) of the alpha-MSH hormone. Research use only."
+ },
+ "dsip": {
+  "hook": "Deeper sleep, on tap. DSIP is a natural neuropeptide studied for guiding the body into genuinely restorative rest.",
+  "body": "This nine-amino-acid neuropeptide signals deep within the brain and is researched for promoting deeper, more restorative sleep. It is also studied for regulating the stress (HPA) axis and helping reset a healthy circadian rhythm. The peptide that works while you switch off. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "DSIP is delta sleep-inducing peptide, a nine-amino-acid neuropeptide. Research use only."
+ },
+ "ara-290": {
+  "hook": "Built for nerve repair. ARA-290 is a precision peptide studied for switching on the body's own innate repair receptor.",
+  "body": "Drawn from the helix B domain of erythropoietin, it selectively activates the innate repair receptor without the blood-building effects of the parent molecule. That focus is why it is researched for nerve repair, neuropathy and calming inflammation. A targeted tool for regeneration research. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "ARA-290, also called Cibinetide, is an 11-amino-acid peptide from the helix B domain of erythropoietin that selectively activates the innate repair receptor. Research use only."
+ },
+ "vip": {
+  "hook": "The body's calm-down signal. VIP is a natural neuropeptide studied for dialling down inflammation and restoring balance.",
+  "body": "It signals through the VPAC1 and VPAC2 receptors and the cyclic AMP pathway, a messaging system your body uses to regulate inflammation and immune tone. That is why it is studied for calming inflammation, rebalancing the immune system, and gut and respiratory research. A master regulator in a single peptide. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "VIP, or vasoactive intestinal peptide, is a 28-amino-acid neuropeptide signalling through VPAC1 and VPAC2 receptors. Research use only."
+ },
+ "thymosin-alpha-1": {
+  "hook": "Immune defence, dialled up. Thymosin Alpha-1 is a synthetic peptide studied for teaching the immune system to respond smarter.",
+  "body": "It signals through Toll-like receptors TLR2 and TLR9, the sensors your immune cells use to detect threats and coordinate a response. That is why it is studied for modulating and strengthening immune function. A cornerstone peptide for immune research. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Thymosin Alpha-1 is a synthetic 28-amino-acid peptide signalling through Toll-like receptors TLR2 and TLR9. Research use only."
+ },
+ "ipamorelin": {
+  "hook": "The clean pulse. Ipamorelin triggers a pure growth-hormone release with none of the hunger or cortisol spike.",
+  "body": "It is a selective growth-hormone secretagogue that switches on the ghrelin receptor to prompt a sharp, natural growth-hormone pulse, without touching appetite or stress hormones. That is why it is studied for lean recovery, better body composition and deeper sleep, the smooth outcomes researchers prize it for. The gentlest way to turn the dial up. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Ipamorelin is a selective growth-hormone secretagogue that acts as a ghrelin-receptor agonist to prompt growth-hormone release. Research use only."
+ },
+ "cjc-1295-no-dac": {
+  "hook": "The pulse amplifier. CJC-1295 No DAC boosts the body's own growth-hormone waves, and it is the perfect partner for Ipamorelin.",
+  "body": "Also known as Modified GRF 1-29, it is a GHRH analogue that works with the body's natural rhythm to amplify each growth-hormone pulse rather than flatten it. That is why it is studied for faster recovery, improved body composition and lean gains, usually stacked with Ipamorelin for a bigger combined effect. More from every pulse. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "CJC-1295 No DAC is a growth-hormone-releasing hormone analogue (Modified GRF 1-29) that amplifies natural growth-hormone pulses. Research use only."
+ },
+ "cjc-1295-ipamorelin": {
+  "hook": "The legendary stack. CJC-1295 plus Ipamorelin is the classic duo researchers combine for a stronger, synergistic growth-hormone release.",
+  "body": "It pairs a GHRH analogue that amplifies each pulse with a ghrelin-receptor agonist that triggers a clean one, so the two work together for more growth hormone than either delivers alone. That is why the combination is studied for faster recovery, lean muscle, fat loss and deeper sleep, the full stack of outcomes buyers want in one. Two levers, one synergistic result. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "CJC-1295 + Ipamorelin is a combination of a GHRH analogue and a ghrelin-receptor agonist that together drive a synergistic growth-hormone release. Research use only."
+ },
+ "ghrp-2": {
+  "hook": "Flip the switch on your own growth hormone. GHRP-2 mimics ghrelin to tell the body to release GH on command.",
+  "body": "GHRP-2 is a growth-hormone secretagogue that binds the GHS-R1a receptor, the same one ghrelin targets, triggering the pituitary to fire off its own GH. It is studied for driving strong, natural pulses of growth hormone and IGF-1, and it is well known for a sharp lift in appetite. A clean, direct way to push the body's own output. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "GHRP-2, also known as Pralmorelin, is a synthetic ghrelin mimetic and growth-hormone secretagogue that acts as a GHS-R1a agonist. Research use only."
+ },
+ "ghrp-6": {
+  "hook": "The original hunger-and-GH trigger. GHRP-6 tells the pituitary to release growth hormone and switches on a serious appetite.",
+  "body": "GHRP-6 is a growth-hormone secretagogue that signals the pituitary to release its own stored GH. It is studied for stimulating growth-hormone release and is famous for a marked appetite boost, which is why it is so often compared against other secretagogues on the bench. A classic, reliable workhorse peptide. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "GHRP-6 is a growth-hormone secretagogue peptide that stimulates the pituitary to release growth hormone. Research use only."
+ },
+ "sermorelin": {
+  "hook": "The original GH primer. Sermorelin nudges the pituitary to make more of the body's own growth hormone.",
+  "body": "It is a GHRH(1-29) analogue that acts directly on the pituitary, stimulating natural growth-hormone output while keeping the body's own feedback loop intact. That is why it is studied for faster recovery, deeper sleep and anti-ageing, the restorative outcomes researchers associate with healthy growth-hormone levels. A foundational way to work with the body, not around it. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Sermorelin is a growth-hormone-releasing hormone analogue (GHRH 1-29) that acts on the pituitary to stimulate the body's own growth hormone. Research use only."
+ },
+ "ghk-cu": {
+  "hook": "The skin-rebuilding copper peptide. GHK-Cu is the regeneration signal your own body makes, carried on copper.",
+  "body": "GHK-Cu is a copper-binding tripeptide first isolated from human plasma that delivers copper into tissue and signals repair. It is studied for skin regeneration, boosting collagen, firming and repairing skin, hair growth and wound healing. One of the most researched beauty and repair peptides in existence. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "GHK-Cu is the copper-binding tripeptide glycyl-histidyl-lysine, first isolated from human plasma. Research use only."
+ },
+ "matrixyl": {
+  "hook": "Tell your skin to rebuild its own collagen. Matrixyl is a signal peptide that acts like a wake-up call for ageing skin.",
+  "body": "Matrixyl is a matrikine peptide modelled on a fragment of collagen, so the skin reads it as a cue to repair and produce more collagen. It is studied for signalling the skin to rebuild collagen, smoothing wrinkles and firming skin. A go-to in serious anti-ageing research. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Matrixyl, also known as Palmitoyl Pentapeptide-4, is a matrikine signal peptide modelled on a collagen fragment. Research use only."
+ },
+ "snap-8": {
+  "hook": "The topical answer to expression lines. Snap-8 softens the muscle signals that carve wrinkles into skin.",
+  "body": "Snap-8 competitively mimics SNAP-25 in the SNARE complex, easing the release that drives repetitive muscle contraction at the surface. It is studied for relaxing expression lines and softening wrinkles, which is why it sits in the topical botox-style category of research peptides. A smooth, needle-free line of investigation. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Snap-8, also known as Acetyl Octapeptide-3, is a topical peptide that competitively mimics SNAP-25 within the SNARE complex. Research use only."
+ },
+ "melanotan-1": {
+  "hook": "A deeper tan with less time in the sun. Melanotan 1 switches on melanin at the source.",
+  "body": "Melanotan 1 is a synthetic alpha-MSH analogue that acts on the MC1R receptor to drive melanin production in the skin. It is studied for stimulating melanin and a deeper tan with less sun exposure, and for photoprotection. The more targeted, tan-focused member of the Melanotan family. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Melanotan 1 is a synthetic alpha-MSH analogue that acts on the MC1R receptor. Research use only."
+ },
+ "melanotan-2": {
+  "hook": "Fast, deep tan plus a libido kick. Melanotan 2 works across multiple melanocortin receptors for a bigger response.",
+  "body": "Melanotan 2 is a synthetic cyclic alpha-MSH analogue that activates MC1R, MC3R and MC4R, driving melanin and reaching pathways tied to arousal. It is studied for a fast, deep tan and for its effect on libido. The broader, more potent sibling in the Melanotan line. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Melanotan 2 is a synthetic cyclic alpha-MSH analogue that acts across the MC1R, MC3R and MC4R receptors. Research use only."
+ },
+ "mots-c": {
+  "hook": "Exercise in a vial. MOTS-C is a peptide your own mitochondria produce, and it flips on AMPK, the exact energy switch your body fires during a hard workout.",
+  "body": "It activates AMPK, your cells' master fuel sensor, telling the body to burn stored fat for energy instead of storing it. That is why it is studied for burning fat for fuel, sharpening insulin sensitivity, lifting endurance and keeping metabolism young, and why longevity researchers call it one of the most promising exercise-mimetic compounds going. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "MOTS-C is a mitochondrial-derived peptide encoded in the 12S rRNA region that activates the AMPK energy pathway. Research use only."
+ },
+ "epithalon": {
+  "hook": "The clock peptide. Epithalon is a tiny four-amino-acid sequence studied for switching telomerase back on, the enzyme that protects the very ends of your DNA.",
+  "body": "It is thought to activate telomerase, the enzyme that maintains telomeres, the protective caps on your chromosomes that shorten as cells age. That is why it is researched for supporting telomere length, regulating melatonin and the pineal gland, and anti-ageing, going after the biology of the cellular clock itself. One of the most storied compounds in longevity research. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Epithalon is a synthetic tetrapeptide with the sequence Ala-Glu-Asp-Gly. Research use only."
+ },
+ "ss-31": {
+  "hook": "A tune-up for your power plants. SS-31 is a tetrapeptide that homes straight to the mitochondria, the tiny engines that generate nearly all your cellular energy.",
+  "body": "It binds cardiolipin on the inner mitochondrial membrane, the structural lipid that keeps those engines firing cleanly and efficiently. That is why it is studied for restoring mitochondrial efficiency, lifting cellular energy and advancing cellular-ageing research, going after fatigue at its true source. When the power plants run clean, everything downstream runs better. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "SS-31, also known as elamipretide, is a mitochondria-targeting tetrapeptide that binds cardiolipin on the inner mitochondrial membrane. Research use only."
+ },
+ "5-amino-1mq": {
+  "hook": "The NAD+ unlocker for metabolism. 5-Amino-1MQ blocks the one enzyme that quietly drains your NAD+ and slows fat-burning down.",
+  "body": "It inhibits NNMT, an enzyme that chews through NAD+ and tells fat cells to hold on, so blocking it lets NAD+ climb and metabolism pick up speed. That is why it is studied for raising NAD+, boosting metabolism and fat loss, and for longevity research, the trifecta of energy, body composition and ageing. A small molecule going after a big lever. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "5-Amino-1MQ is a small-molecule inhibitor of the enzyme NNMT (nicotinamide N-methyltransferase). Research use only."
+ },
+ "semax-selank": {
+  "hook": "Focus and calm in one stack. Semax plus Selank pairs razor-sharp drive with a settled mind, no jitters.",
+  "body": "Semax is researched for raising BDNF to drive focus, memory and mental clarity, while Selank is studied for easing stress and keeping you calm without sedation. Together they are explored for clear-headed productivity that stays composed under pressure. The best of both peptides in a single blend. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "A blend of Semax, a synthetic ACTH(4-10) analogue, and Selank, a synthetic anxiolytic peptide. Research use only."
+ },
+ "kisspeptin": {
+  "hook": "The master switch for hormones. Kisspeptin sits at the very top of the reproductive hormone axis and tells the whole system to turn on.",
+  "body": "It is the product of the KISS1 gene and an agonist at the KISS1R receptor, the trigger point that signals downstream to release LH and testosterone naturally rather than overriding the body's own chain of command. That is why it is studied for stimulating natural LH, testosterone and reproductive-hormone signalling, libido and fertility research, working with your own axis instead of around it. The upstream switch everyone else works downstream of. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "Kisspeptin is the peptide product of the KISS1 gene and an agonist at the KISS1R receptor at the top of the reproductive hormone axis. Research use only."
+ },
+ "b12": {
+  "hook": "Energy and nerves, in their most usable form. B12 here is methylcobalamin, the active version your body can put to work immediately.",
+  "body": "Methylcobalamin is the ready-to-use form of vitamin B12, the exact cofactor your cells need to make energy, build healthy nerves and produce red blood cells. That is why it is studied for energy, nerve health, red-blood-cell formation and metabolism, the everyday essentials of feeling switched on. The most bioavailable B12 there is. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "compounds": "B12 here is methylcobalamin, the active, most bioavailable coenzyme form of vitamin B12. Research use only."
+ },
+ "wolverine-stack-oral": {
+  "hook": "The Wolverine Stack, no needle required. Oral capsules of BPC-157 and TB-500 for recovery you can swallow.",
+  "compounds": "Wolverine Stack Oral is an oral capsule blend of BPC-157 and TB-500. Research use only.",
+  "body": "These capsules deliver BPC-157 and TB-500 through the gut, pairing angiogenesis and growth-factor signalling with actin regulation and cell migration in a no-needle format. That is why they are studied for gut-lining support and whole-body recovery, the repair stack made convenient. The same two heavyweights, now as easy as a capsule. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "oral": {
+   "what": {
+    "title": "What the Wolverine Stack is",
+    "paras": [
+     "The Wolverine Stack pairs BPC-157, a body-protection compound studied for tendon, gut and tissue-repair research, with TB-500 (thymosin beta-4), studied for cell-migration and recovery research. The two are combined because researchers are interested in how the pair behaves together across soft-tissue and flexibility studies. It is one of the most searched recovery blends in the peptide space.",
+     "This is the oral-tablet form of that blend. Each tablet is a consistent 1mg and each pack is a bottle of 25 tablets, so 1, 2 or 3 packs is 25, 50 or 75 tablets. No mixing, no measuring, and no sharps to store or dispose of."
+    ]
+   },
+   "bio": {
+    "title": "Oral tablets and injections, the honest version",
+    "paras": [
+     "An oral tablet and a reconstituted injectable are two different delivery routes, and the route a compound takes affects how much of it becomes available. As a general rule, oral delivery of peptides is less efficient gram for gram than injection, and we are not going to pretend otherwise.",
+     "That is why researchers who want to work orally simply stock more of it. Buy a single pack, or step up to 2 or 3 packs at a lower price per pack, so the format that skips the needle also comes with more units to work with. Every tablet is a consistent 1mg, batch-verified by Novagen at a documented purity, so what is in each one is known. Research use only."
+    ]
+   },
+   "seo": [
+    {
+     "h": "Why researchers reach for an oral format",
+     "p": [
+      "The Wolverine Stack has been one of the most searched recovery blends in the peptide space for years, but almost always as a vial that has to be reconstituted and then injected. The oral tablet exists for a simple reason: a large share of researchers, and the people who follow this field closely, would rather not handle needles at all. Taking reconstitution and injection out of the workflow makes the blend far easier to store, carry and work with.",
+      "Nothing about the tablet changes what BPC-157 and TB-500 are studied for. It is the same two compounds, presented as a fixed 1mg tablet so the amount in every unit is known and consistent, rather than a powder that has to be measured after mixing."
+     ]
+    },
+    {
+     "h": "Oral peptide bioavailability, the honest version",
+     "p": [
+      "This is the part most sellers skip, so we will not. The route a peptide takes into a system changes how much of it becomes available to act. An injected peptide bypasses the digestive tract entirely, while an oral tablet has to pass through the stomach and gut, so as a general rule oral delivery of peptides is less efficient gram for gram than injection.",
+      "We are not going to pretend a tablet behaves identically to an injection, because it does not. What we will say is that researchers who want to work orally account for this by simply stocking more units, which is exactly why the tablets are priced to reward buying two or three packs at once. The format that skips the needle also comes with more units to work with."
+     ]
+    },
+    {
+     "h": "BPC-157, the body-protection compound",
+     "p": "BPC-157 is a stable fifteen amino acid peptide, a partial sequence of a protective compound first identified in gastric juice. In the research literature it is studied across angiogenesis through the VEGFR2 pathway, nitric-oxide signalling, growth-factor activity and the repair of tendon, ligament, muscle and gut tissue in preclinical models. That unusually deep and broad research footprint is a large part of why it became one of the most talked-about recovery peptides in the entire field."
+    },
+    {
+     "h": "TB-500, the cell-migration fragment",
+     "p": "TB-500 is a synthetic fragment of Thymosin Beta-4, a naturally occurring protein studied for its central role in cellular repair. Its research reputation rests on the way it binds and regulates G-actin, the building-block protein behind cell movement, which is why it is investigated for cell migration, the formation of new blood vessels and systemic tissue-repair signalling. Where BPC-157 is often framed as acting locally, TB-500 is studied as the systemic half of the pair."
+    },
+    {
+     "h": "Why the two peptides are studied together",
+     "p": "Researchers pair BPC-157 and TB-500 precisely because their proposed mechanisms are described as complementary rather than overlapping, one investigated locally and one systemically. That is the whole idea behind the blend the recovery community nicknamed the Wolverine Stack, and it is why the pair is studied side by side far more often than either compound is studied on its own."
+    },
+    {
+     "h": "What is in each tablet and each pack",
+     "p": [
+      "Every tablet is a consistent 1mg of the BPC-157 and TB-500 blend, and every pack is a single bottle of 25 tablets. One pack is 25 tablets, two packs is 50 and three packs is 75, so stepping up a pack size is simply more units at a lower price per pack.",
+      "There is nothing to reconstitute, nothing to measure, and no bacteriostatic water or syringes to store. The built-in pack discount on the tablets is separate from the peptide Stack and Save that applies to the injectable vial range, which does not apply to the oral tablets."
+     ]
+    },
+    {
+     "h": "How to store Wolverine Stack tablets",
+     "p": "As with any research material, the tablets keep best somewhere cool, dry and out of direct light, sealed in their bottle until they are needed on the bench. Tablets also remove the cold-chain handling that a reconstituted peptide solution can call for, which is another practical reason researchers ask for an oral format."
+    },
+    {
+     "h": "Verified by Novagen Laboratories",
+     "p": "Every batch of the Wolverine Stack, oral or vial, is independently tested by Novagen Laboratories, and the certificate for that batch is published on the lab's own public register. You can confirm the identity and purity of what you are buying before it ever reaches the bench, which is the standard we hold every product on the site to."
+    },
+    {
+     "h": "Where to buy Wolverine Stack oral tablets in Australia",
+     "p": "NovaPeptides supplies the BPC-157 and TB-500 Wolverine Stack as oral tablets, Australian owned and dispatched same day from the Gold Coast. Very few suppliers anywhere offer this blend as a tablet at all, which is part of why researchers searching for an oral BPC-157 and TB-500 option in Australia end up here. Everything is supplied strictly for laboratory research and educational reference, research use only."
+    }
+   ],
+   "seoTitle": "The complete guide to Wolverine Stack oral tablets"
+  }
+ },
+ "kpv-oral": {
+  "hook": "Calm, no needle required. KPV Oral delivers the anti-inflammatory alpha-MSH fragment in a simple capsule you swallow.",
+  "compounds": "KPV is the C-terminal tripeptide fragment (Lys-Pro-Val) of the alpha-MSH hormone, delivered here in oral capsules. Research use only.",
+  "body": "KPV is a three-amino-acid fragment of the alpha-MSH hormone that acts to quiet inflammatory signalling, and this oral format carries it through the gut where that matters most. That is why it is studied for calming gut inflammation and whole-body inflammation, all in a convenient no-needle format. Serious peptide research without the injection. Every batch ships with a verified Novagen Certificate of Analysis. Research use only.",
+  "oral": {
+   "what": {
+    "title": "What KPV is",
+    "paras": [
+     "KPV is the C-terminal tripeptide of alpha-MSH (lysine-proline-valine), studied for how it calms inflammatory signalling. It draws interest across gut, skin and recovery research where a gentle, well-tolerated profile is the point of study.",
+     "This is the oral-tablet form. Each tablet is a consistent 500mcg and each pack is a bottle of 25 tablets, so 1, 2 or 3 packs is 25, 50 or 75 tablets. No mixing, no measuring and no needles."
+    ]
+   },
+   "bio": {
+    "title": "Oral tablets and injections, the honest version",
+    "paras": [
+     "An oral tablet and a reconstituted injectable are two different delivery routes, and the route affects how much of a compound becomes available. As a general rule oral delivery of peptides is less efficient gram for gram than injection, and we will not pretend otherwise.",
+     "That is why researchers working orally simply stock more of it. Buy a single pack, or step up to 2 or 3 packs at a lower price per pack, so the format that skips the needle also comes with more units to work with. Every tablet is a consistent 500mcg, batch-verified by Novagen. Research use only."
+    ]
+   },
+   "seo": [
+    {
+     "h": "Why an oral KPV tablet is worth attention",
+     "p": [
+      "KPV is one of the smallest peptides in the research space, just three amino acids, and that small size is a real part of why an oral format is genuinely interesting here rather than an afterthought. The tablet removes reconstitution and injection entirely, so the compound researchers study for its calm, well-tolerated profile is also presented in the calmest possible workflow.",
+      "Each tablet is a fixed 500mcg, so the amount in every unit is known and consistent, with nothing to mix and nothing to measure."
+     ]
+    },
+    {
+     "h": "Oral peptide bioavailability, the honest version",
+     "p": [
+      "We say this on every oral product and we will say it here too. The route a peptide takes affects how much of it becomes available, and as a general rule oral delivery of peptides is less efficient gram for gram than injection, which bypasses the digestive tract completely.",
+      "KPV is an interesting case, because it is studied for uptake through the PepT1 transporter found in intestinal cells, a route that is specific to small peptides like this one. That is a genuine reason the oral form draws research interest, but it is not a promise of equivalence, and we are not going to pretend a tablet behaves exactly like an injection. Researchers working orally account for the difference by stocking more units, which is why two and three packs are priced lower per pack."
+     ]
+    },
+    {
+     "h": "KPV and the alpha-MSH connection",
+     "p": "KPV is the C-terminal fragment of alpha-melanocyte-stimulating hormone, made up of lysine, proline and valine. It is studied for the way it appears to quiet inflammatory signalling, including the NF-kB pathway, both through melanocortin receptor activity such as MC1R and through melanocortin-independent routes. That stripped-back, three-amino-acid simplicity is exactly what draws researchers to it."
+    },
+    {
+     "h": "KPV in gut research",
+     "p": "A large share of KPV research sits in gut and intestinal models, where its uptake through the PepT1 transporter in intestinal cells is a recurring theme. It is investigated in gut-barrier and colitis research for its studied anti-inflammatory behaviour, which is one of the reasons an oral, gut-facing format is such a natural fit for this particular peptide."
+    },
+    {
+     "h": "KPV in skin research",
+     "p": "Separately from the gut work, KPV is studied in skin and wound-healing research, again for that calm, anti-inflammatory profile. Across both areas the appeal is the same: a small, well-tolerated tripeptide investigated for settling inflammatory signalling rather than forcing a strong response."
+    },
+    {
+     "h": "What is in each tablet and each pack",
+     "p": [
+      "Every tablet is a consistent 500mcg of KPV, and every pack is a single bottle of 25 tablets. One pack is 25 tablets, two packs is 50 and three packs is 75, so a larger pack size is simply more units at a lower price per pack.",
+      "There is no reconstitution, no bacteriostatic water and no syringes. The pack discount on the tablets is separate from the peptide Stack and Save on the injectable vial range, which does not apply to the oral tablets."
+     ]
+    },
+    {
+     "h": "How to store KPV tablets",
+     "p": "The tablets keep best somewhere cool, dry and out of direct light, sealed in their bottle until they are needed on the bench. That is far simpler than the cold-chain handling a reconstituted peptide solution can require, which is another practical reason researchers ask for a tablet."
+    },
+    {
+     "h": "Verified by Novagen Laboratories",
+     "p": "Every KPV batch is independently tested by Novagen Laboratories, with the certificate for that batch published on the lab's own public register. Identity and purity are documented before the tablets reach the bench, the same standard we hold every product on the site to."
+    },
+    {
+     "h": "Where to buy KPV oral tablets in Australia",
+     "p": "NovaPeptides supplies KPV as oral tablets, Australian owned and dispatched same day from the Gold Coast. An oral KPV tablet is rare anywhere in the market, which is why researchers searching for KPV without injecting find their way here. Everything is supplied strictly for laboratory research and educational reference, research use only."
+    }
+   ],
+   "seoTitle": "The complete guide to KPV oral tablets"
+  }
+ }
+}

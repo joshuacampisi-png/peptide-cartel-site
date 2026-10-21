@@ -1,0 +1,25 @@
+{
+  "name": "novapeptides-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NovaPeptides catalogue and education website, plus the Nova Community Tracker at /user",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NOVA_ALLOW_UNVERIFIED_DB=1 NOVA_DATA_DIR=/tmp/nova-dev-data PORT=8140 node server.js",
+    "test": "node api/lib/__selftest.js && node api/lib/__boottest.js && bash api/lib/__gotest.sh",
+    "test:boot": "node api/lib/__boottest.js",
+    "test:go": "bash api/lib/__gotest.sh",
+    "test:ui": "node api/lib/__uitest.js",
+    "test:rls": "node api/lib/__rlstest.js",
+    "test:shots": "node api/lib/__shots.js",
+    "seed": "node api/lib/__seed.js",
+    "migrate": "node api/migrate.js",
+    "migrate:psql": "psql \"$DATABASE_URL\" -f api/schema.sql"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

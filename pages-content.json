@@ -1,0 +1,1204 @@
+[
+ {
+  "key": "peptides",
+  "kind": "hub",
+  "data": {
+   "seo": {
+    "title": "Peptide Research Library | NovaPeptides",
+    "metaDescription": "Plain-English research peptide guides from NovaPeptides. Learn what each compound is investigated for, how to compare them, and how Novagen-tested kits and COAs work.",
+    "keywords": [
+     "peptide research library",
+     "research peptides Australia",
+     "research use only peptides",
+     "peptide guides",
+     "Novagen COA",
+     "certificate of analysis peptides",
+     "what is a research peptide",
+     "research peptide education",
+     "peptide reconstitution guide"
+    ]
+   },
+   "hero": {
+    "eyebrow": "Research Use Only Education",
+    "h1": "The Peptide Research Library",
+    "dek": "Clear, honestly framed guides to the research peptides we supply, what each one is investigated for in the literature, and how our third-party-tested kits and Certificates of Analysis work. Written for researchers, not patients."
+   },
+   "sections": [
+    {
+     "id": "what-these-guides-cover",
+     "h2": "What these guides cover",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every guide in this library is a single, focused reference for one research peptide. We explain what the compound is, the broad areas it has been studied or investigated for, how it is typically handled and reconstituted in a laboratory context, and where the open questions still sit. The aim is to give you an accurate, jargon-light starting point so you can read the primary literature with more context, not to make claims on its behalf."
+      },
+      {
+       "type": "p",
+       "text": "A research peptide is a short chain of amino acids supplied for laboratory and educational use. The peptides documented here are investigational and supplied for research and educational use only. They are not a treatment for any condition, and nothing in this library should be read as medical, dosing, or safety advice. Where you see a compound described, the framing is always what it has been studied for or investigated for in published research, never what it does for a person."
+      },
+      {
+       "type": "list",
+       "title": "Inside each guide you will find",
+       "items": [
+        "A plain-English explanation of the peptide and its place in the research literature",
+        "The general areas it has been investigated for, framed strictly as research, not outcomes",
+        "Handling, storage, and reconstitution notes for a laboratory setting (general, not advice)",
+        "How it is supplied as a complete, ready-to-assemble kit",
+        "The verifiable Novagen Certificate of Analysis for the batch",
+        "Honest notes on what is still uncertain or untested"
+       ]
+      },
+      {
+       "type": "callout",
+       "label": "Research framing",
+       "title": "These are reference notes, not recommendations",
+       "text": "We never promise an outcome and we never describe a peptide as treating, curing, healing, or preventing anything. Any dose target or research design is a qualified researcher's call. Our guides only supply context and arithmetic, such as the reconstitution and pen-click maths, so your own work starts from accurate numbers."
+      }
+     ]
+    },
+    {
+     "id": "how-to-choose",
+     "h2": "How to navigate and compare the guides",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The grid below lists every guide in the library. Each card opens a full reference for that single compound. There is no right place to start, but most researchers find it easiest to open the guide for the peptide already on their reading list, then use the related links inside it to branch out to anything mentioned alongside it."
+      },
+      {
+       "type": "list",
+       "title": "A practical way to read across guides",
+       "items": [
+        "Start with the compound you are actually researching, then read its 'investigated for' section first to ground everything else",
+        "Compare handling and reconstitution notes across guides, since storage and stability differ meaningfully between peptides",
+        "Check the Certificate of Analysis on each guide so you are comparing verified batches, not marketing copy",
+        "Use the interactive pen and dosing guide when you need to turn a vial and a diluent volume into a concentration and a per-click figure",
+        "Note where each guide flags open questions, as the gaps are often as useful as the findings"
+       ]
+      },
+      {
+       "type": "callout",
+       "label": "Maths, done carefully",
+       "title": "Concentration and pen-click figures",
+       "text": "Reconstitution is just division: concentration equals milligrams of powder divided by millilitres of diluent. On a U-100 insulin pen, one click is 0.01 mL. The pen and dosing guide does this calculation for you so a vial size and diluent volume turn into an accurate per-click figure. The target itself is always a qualified researcher's decision."
+      }
+     ]
+    },
+    {
+     "id": "quality-and-testing",
+     "h2": "Quality and third-party testing",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Trust on this site comes from transparency and lab proof, not from named personalities. The guides are maintained by the NovaPeptides Research Team and lean on real, verifiable documentation rather than testimonials. The single most important document for any batch is its Certificate of Analysis, and we make every one available to read before you enquire."
+      },
+      {
+       "type": "p",
+       "text": "Every batch is independently tested by Novagen, one of the most respected analytical labs in the peptide space, and the resulting Certificate of Analysis is verifiable rather than a screenshot we ask you to take on faith. Reported purity figures sit at the high end of what third-party testing returns, with SS-31 (elamipretide) verified at 99.7% and our GHK-Cu blends tested and documented batch by batch. The numbers we publish are the numbers Novagen returned, and you can request and read the report for yourself."
+      },
+      {
+       "type": "stat",
+       "label": "Independent lab",
+       "figure": "Novagen",
+       "text": "Every batch is third-party tested with a verifiable Certificate of Analysis you can request and read before enquiring."
+      },
+      {
+       "type": "list",
+       "title": "What our quality approach looks like in practice",
+       "items": [
+        "A verifiable Novagen Certificate of Analysis on every batch, not a stock image",
+        "Peptides supplied as complete, ready-to-assemble research kits rather than loose vials",
+        "Honest handling and storage guidance written for a laboratory context",
+        "References framed generally as research and education references, with no fabricated citations or statistics",
+        "Enquiries handled directly over WhatsApp, with the COA available on request"
+       ]
+      },
+      {
+       "type": "callout",
+       "label": "Research use only",
+       "title": "Important",
+       "text": "All products documented in this library are investigational and supplied for research and educational use only. They are not approved for human use. Nothing here is medical advice. Confirm the regulatory position that applies to your work before ordering or handling any compound."
+      }
+     ]
+    },
+    {
+     "id": "kits-and-coas",
+     "h2": "How the kits and COAs work",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "We supply each peptide as a complete, ready-to-assemble research kit rather than a single vial in isolation. The idea is that you receive everything needed to set up cleanly in a laboratory context, alongside the documentation that tells you exactly what is in the vial. Because this is an education and catalogue site, there is no cart and no checkout. When you are ready, you enquire directly and we handle it from there."
+      },
+      {
+       "type": "list",
+       "title": "From guide to enquiry, step by step",
+       "items": [
+        "Read the guide for the peptide you are researching and review its 'investigated for' section",
+        "Open and read the Novagen Certificate of Analysis for the batch",
+        "Use the pen and dosing guide if you need concentration or per-click maths for your own research design",
+        "Send your enquiry over WhatsApp, where we answer questions and confirm the current COA",
+        "Receive the kit with its documentation, ready to assemble in your research setting"
+       ]
+      },
+      {
+       "type": "quote",
+       "text": "Every batch is third-party tested with a verifiable Certificate of Analysis from Novagen. You can request and read it before you ever enquire."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is a research peptide?",
+     "a": "A research peptide is a short chain of amino acids supplied for laboratory and educational use. The compounds documented in this library are investigational and supplied for research and educational use only. They are not approved for human use, and are not a treatment for any condition."
+    },
+    {
+     "q": "Are these guides medical advice?",
+     "a": "No. Every guide is research-framed reference material maintained by the NovaPeptides Research Team. We describe what a peptide has been studied or investigated for in the literature, never what it does for a person, and we never promise an outcome. Nothing here is medical, dosing, or safety advice."
+    },
+    {
+     "q": "How do I know the peptides are tested?",
+     "a": "Every batch is independently tested by Novagen, one of the most trusted labs in the peptide space, and the resulting Certificate of Analysis is verifiable. You can request and read the COA for any batch before you enquire. Published figures include SS-31 (elamipretide) at 99.7% purity and GHK-Cu blends documented batch by batch."
+    },
+    {
+     "q": "What is a Certificate of Analysis (COA)?",
+     "a": "A Certificate of Analysis is the lab document that reports what is actually in a given batch, including its purity, as returned by an independent testing lab. Ours come from Novagen and are verifiable rather than a screenshot, so you are reading the lab's own result, not our marketing copy."
+    },
+    {
+     "q": "Where should I start in the library?",
+     "a": "Open the guide for the peptide you are already researching, read its 'investigated for' section first to ground everything else, then use the related links inside it to branch out. Compare the handling notes and the Certificate of Analysis across guides so you are comparing verified batches."
+    },
+    {
+     "q": "How do I order, and are there prices?",
+     "a": "This is an education and catalogue site, so there is no cart, no checkout, and no prices listed. When you are ready, you enquire directly over WhatsApp. We answer questions, confirm the current Certificate of Analysis, and arrange the kit from there."
+    }
+   ]
+  }
+ },
+ {
+  "key": "about",
+  "kind": "about",
+  "data": {
+   "seo": {
+    "title": "About NovaPeptides | Australian Research Peptides",
+    "metaDescription": "NovaPeptides is an independent, Gold Coast based supplier of research-use-only peptides. Honest, transparent and lab-verified, with a Novagen COA on every batch.",
+    "keywords": [
+     "about NovaPeptides",
+     "Australian research peptides",
+     "Gold Coast peptide supplier",
+     "research use only peptides",
+     "lab tested peptides Australia",
+     "Novagen COA",
+     "independent peptide supplier",
+     "third-party tested peptides"
+    ]
+   },
+   "hero": {
+    "eyebrow": "About NovaPeptides",
+    "h1": "Honest, transparent, lab-verified research peptides",
+    "dek": "We are an independent, Australian supplier based on the Gold Coast, built on one simple idea. Show the proof, skip the promises, and let an independent lab do the talking."
+   },
+   "sections": [
+    {
+     "id": "who-we-are",
+     "h2": "Who we are",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "NovaPeptides is an Australian supplier of research-use-only peptides, operated from the Gold Coast in Queensland. We exist for one audience: researchers and educated buyers who want clearly labelled, lab-verified material and straight answers, not hype."
+      },
+      {
+       "type": "p",
+       "text": "Everything we supply arrives as a complete, ready-to-assemble research kit. We import from trusted, lab-tested manufacturers worldwide, dispatch tracked and plainly packaged from the Gold Coast, and back every batch with a verifiable certificate of analysis. The whole catalogue is supplied for research and educational use only."
+      },
+      {
+       "type": "stat",
+       "figure": "Gold Coast, Australia",
+       "label": "Owned, operated and shipped Australia-wide"
+      }
+     ]
+    },
+    {
+     "id": "independence",
+     "h2": "Independently operated",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "NovaPeptides is independently operated. We are not a supplement brand, and we are not affiliated with any supplement manufacturer, distributor or marketing group. That independence is deliberate. It means we are free to source from the labs that test best, to publish results without anyone editing them, and to walk away from a batch that does not meet our standard."
+      },
+      {
+       "type": "list",
+       "title": "What independence means in practice",
+       "items": [
+        "We answer to our research community, not to a parent brand or a wholesaler.",
+        "We choose manufacturers on the strength of their third-party testing, not on a supply deal.",
+        "We publish certificates exactly as the lab issues them, including the figures we cannot edit.",
+        "We keep the business education-first: no medical advice, no outcome promises, no pressure."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mission",
+     "h2": "Our mission",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Our mission is simple to state and harder to live up to: supply honest, transparent, lab-verified research peptides, and make the proof easy to find. The research-peptide space is full of bold claims and thin evidence. We would rather under-promise and over-document."
+      },
+      {
+       "type": "callout",
+       "title": "Proof, not promises",
+       "text": "We do not ask you to take our word for it. Every certificate we publish carries a unique verification key from Novagen, an independent peptide-testing laboratory. You can look any report up on the lab's own website and confirm it yourself. We cannot fake what an independent lab publishes, so we do not try to."
+      },
+      {
+       "type": "list",
+       "title": "How we keep ourselves honest",
+       "items": [
+        "A verifiable Novagen certificate of analysis on every batch we supply.",
+        "Reports published in full, identity and purity figures included, exactly as tested.",
+        "Plain labelling and clear research-use-only framing on every product.",
+        "Real support over WhatsApp, so a person answers your questions before you enquire."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "research-use-only",
+     "h2": "Research use only",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Every product NovaPeptides supplies is investigational material intended strictly for research and educational use. It is not a medicine, it is not a supplement. We make no medical claims, we do not describe our products as treating, curing or preventing any condition, and we do not promise outcomes of any kind."
+      },
+      {
+       "type": "quote",
+       "text": "We are an education-first catalogue, not a clinic. We supply lab-verified research material and clear information. Decisions about how, whether and at what dose a peptide is studied are a qualified researcher's call, never ours."
+      },
+      {
+       "type": "p",
+       "text": "If you are looking for medical advice or treatment, please speak with a qualified healthcare professional. Where we reference what a peptide has been studied or investigated for, that language is research framing only, drawn from general research and education references, and should be read that way."
+      }
+     ]
+    },
+    {
+     "id": "authorship",
+     "h2": "Who writes our content",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The guides, dosing tools and product information on this site are produced and maintained by the NovaPeptides Research Team. We deliberately do not put a named doctor or invented expert behind our content, because we will not borrow credibility we have not earned."
+      },
+      {
+       "type": "p",
+       "text": "Instead, our authority rests on things you can check: the manufacturers we source from, the independent Novagen certificates we publish, and the transparency of how we present every batch. Our experience is operational. We source, test, document and dispatch research peptides, and we write about what we can verify, in research-framed terms, with the proof attached."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Where is NovaPeptides based?",
+     "a": "NovaPeptides is an Australian supplier based on the Gold Coast in Queensland. We dispatch tracked orders in plain packaging right across Australia."
+    },
+    {
+     "q": "Is NovaPeptides affiliated with a supplement company?",
+     "a": "No. NovaPeptides is independently operated and is not affiliated with any supplement manufacturer, distributor or marketing group. That independence lets us source on the strength of third-party testing and publish lab results without anyone editing them."
+    },
+    {
+     "q": "Are NovaPeptides products for human use?",
+     "a": "No. Every product is supplied strictly for research and educational use only. It is investigational material, not a medicine or supplement. We make no medical claims."
+    },
+    {
+     "q": "How can I verify your peptides are what you say?",
+     "a": "Every batch we supply carries a verifiable certificate of analysis from Novagen, an independent peptide-testing laboratory. Each report has a unique verification key you can look up on the lab's own website to confirm the result yourself."
+    },
+    {
+     "q": "Who writes the information on this site?",
+     "a": "Our guides and product information are produced by the NovaPeptides Research Team. We do not use a named or invented expert. Our content is research-framed and backed by the manufacturers we source from and the independent lab certificates we publish."
+    },
+    {
+     "q": "How do I get in touch or enquire?",
+     "a": "The fastest way to reach us is over WhatsApp, where a real person answers your questions. You can enquire about any kit directly, with no cart and no pressure."
+    }
+   ]
+  }
+ },
+ {
+  "key": "sourcing-and-testing",
+  "kind": "sourcing",
+  "data": {
+   "seo": {
+    "title": "Sourcing & Testing | NovaPeptides",
+    "metaDescription": "How NovaPeptides sources research peptides via Hong Kong from trusted, lab-tested manufacturers, and how independent Novagen testing verifies identity, purity and content on every batch.",
+    "keywords": [
+     "peptide sourcing Australia",
+     "Novagen COA",
+     "third-party tested peptides",
+     "certificate of analysis peptides",
+     "research peptide purity testing",
+     "lab-tested peptides",
+     "peptide identity purity content",
+     "verifiable COA",
+     "NovaPeptides sourcing",
+     "independent peptide testing"
+    ]
+   },
+   "hero": {
+    "eyebrow": "SOURCING & TESTING",
+    "h1": "Where our peptides come from, and how we prove what's in the vial.",
+    "dek": "We import from trusted, lab-tested manufacturers via Hong Kong, then send every batch to Novagen for independent testing. Identity, purity and content, confirmed in writing before it reaches you. Research use only."
+   },
+   "sections": [
+    {
+     "id": "no-smoke-no-mirrors",
+     "h2": "No smoke. No mirrors.",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Most peptide suppliers will not tell you where their product comes from. We take the opposite view. We import our peptides from the most trusted, lab-tested manufacturers we can find, route them through our supply partner in Hong Kong, and then prove what is in every vial with independent testing. Being open about the supply chain is not a marketing angle for us, it is simply how a research-grade catalogue should operate."
+      },
+      {
+       "type": "p",
+       "text": "Hong Kong SAR is one of the world's busiest, most established hubs for compound logistics, which is why we import through it. It is the doorway, not the lab bench. The peptide itself is produced by specialist manufacturers we have vetted on the only thing that matters, the test results their batches return."
+      },
+      {
+       "type": "callout",
+       "label": "Country of origin",
+       "title": "Imported via Hong Kong SAR",
+       "text": "Unit 1208, 12/F, Wellborne Commercial Centre, 8 Java Road, North Point, Hong Kong. We publish the import route because we have nothing to hide and because verifiable detail is what trust is actually built on."
+      }
+     ]
+    },
+    {
+     "id": "how-we-source",
+     "h2": "How we choose a manufacturer",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A clean website and a confident sales pitch tell you nothing about what is inside a vial. The only signal we act on is independent test data, batch after batch. Our sourcing standard is built around that principle, and a manufacturer stays on our list only as long as their results hold up."
+      },
+      {
+       "type": "list",
+       "title": "What we look for before a batch is offered",
+       "items": [
+        "A track record of high, consistent purity results across multiple independent tests, not a single flattering report",
+        "Identity confirmation by mass spectrometry, so the compound is genuinely what the label claims",
+        "Measured content that matches the stated label quantity, so a 30 mg vial really carries close to 30 mg",
+        "Stable, repeatable manufacturing, evidenced by results that do not swing wildly between batches",
+        "Willingness to be tested by a third party we choose, not a certificate the manufacturer supplies themselves"
+       ]
+      },
+      {
+       "type": "p",
+       "text": "If a batch does not meet that bar on independent testing, it does not get listed. We would rather hold stock than ship something we cannot stand behind on paper."
+      }
+     ]
+    },
+    {
+     "id": "Novagen-testing",
+     "h2": "How Novagen third-party testing works",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "We do not test our own peptides and ask you to take our word for it. Every batch is sent to Novagen, the independent laboratory the research-peptide community treats as the reference standard. Novagen has no stake in our sales, which is exactly why their report carries weight. They test the sample blind and publish the result, and we simply pass that result on to you."
+      },
+      {
+       "type": "p",
+       "text": "An independent analysis answers three separate questions, and a serious report covers all three rather than just one."
+      },
+      {
+       "type": "list",
+       "title": "The three things a Novagen test confirms",
+       "items": [
+        "Identity, is this actually the peptide it claims to be? Confirmed by mass spectrometry, which reads the molecular fingerprint of the compound.",
+        "Purity, what percentage of the sample is the target peptide rather than other material? Measured by HPLC and reported as a precise figure.",
+        "Content, how much of the peptide is actually in the vial, in milligrams, compared with the label quantity?"
+       ]
+      },
+      {
+       "type": "callout",
+       "label": "Why independent matters",
+       "title": "An in-house certificate proves nothing",
+       "text": "A certificate written by the same company selling the product is just a claim with a logo on it. A Novagen report is generated by a lab that does not profit from the sale, which is the entire point. We can't fake what an independent laboratory publishes, so we don't try to."
+      }
+     ]
+    },
+    {
+     "id": "what-a-coa-proves",
+     "h2": "What a Certificate of Analysis actually proves",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A Certificate of Analysis, or COA, is the laboratory's written record for one specific batch. It is not a generic brochure or a stock image of a document, it is the actual result for the actual material. A genuine COA ties identity, purity and content together against a unique test number, so the figures can be traced back to a real analysis rather than a marketing claim."
+      },
+      {
+       "type": "p",
+       "text": "Crucially, every Novagen certificate carries a verification key that you can look up on Novagen's own website. That means you never have to trust our copy of the document. You confirm it yourself, directly with the lab, in under a minute."
+      },
+      {
+       "type": "quote",
+       "text": "Don't trust us. Trust the lab. Every certificate carries a unique verification key from Novagen. Look any report up on Novagen's own site and confirm it yourself."
+      }
+     ]
+    },
+    {
+     "id": "real-coa-library",
+     "h2": "Every kit ships with a verifiable COA",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "This is not a promise we make in the abstract. Below are the real, current reports behind our catalogue, with their genuine Novagen test numbers. Each is independently verifiable, and a matching certificate travels with the batch you receive. If you would like the latest report for a specific kit before you decide, just ask and we will send it."
+      },
+      {
+       "type": "stat",
+       "label": "Retatrutide · Test #165694",
+       "title": "99.80% purity",
+       "text": "Independently confirmed by Novagen in June 2026. Measured content 32.89 mg, identity confirmed by mass spectrometry."
+      },
+      {
+       "type": "stat",
+       "label": "SS-31 · Test #150378",
+       "title": "99.73% purity",
+       "text": "Independently confirmed by Novagen in April 2026. Measured content 40.51 mg, identity confirmed."
+      },
+      {
+       "type": "list",
+       "title": "Blends, verified component by component",
+       "items": [
+        "KLOW · Test #87708 (Nov 2025), verified: GHK-Cu 71.36 mg, BPC-157 12.41 mg, TB-500 11.12 mg, KPV 11.75 mg",
+        "GLOW · Test #95581 (Dec 2025), verified: GHK-Cu 53.19 mg, BPC-157 11.14 mg, TB-500 10.67 mg",
+        "Wolverine Stack (BPC-157 + TB-500) · Test #123419, verified: BPC-157 5.32 mg, TB-500 5.24 mg"
+       ]
+      },
+      {
+       "type": "callout",
+       "label": "Verify it yourself",
+       "title": "100% of batches independently tested",
+       "text": "Every report above is public and verifiable on Novagen's own site. Owned and shipped from the Gold Coast, dispatched Australia-wide in plain packaging. Supplied strictly for research and educational use."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Where do NovaPeptides peptides actually come from?",
+     "a": "We import from the most trusted, lab-tested manufacturers we can find, routed through our supply partner in Hong Kong (Unit 1208, 12/F, Wellborne Commercial Centre, 8 Java Road, North Point). Hong Kong is the import route, not the lab. Every batch is then independently tested before it is listed."
+    },
+    {
+     "q": "What is a Certificate of Analysis, and why does it matter?",
+     "a": "A Certificate of Analysis (COA) is a laboratory's written result for one specific batch. A genuine COA confirms three things together against a unique test number: identity (is it really this peptide), purity (what percentage is the target compound), and content (how many milligrams are actually in the vial). It turns a label claim into a traceable, verifiable record."
+    },
+    {
+     "q": "Who is Novagen and why use them?",
+     "a": "Novagen is an independent laboratory widely treated as the reference standard for research-peptide testing. Because Novagen earns nothing from our sales, their report is impartial. We send every batch to them for blind testing and pass the result straight to you, rather than writing our own certificate."
+    },
+    {
+     "q": "Can I verify a COA myself?",
+     "a": "Yes, and we encourage it. Every Novagen certificate carries a unique verification key you can look up on Novagen's own website, so you confirm the result directly with the lab rather than trusting our copy. It takes under a minute."
+    },
+    {
+     "q": "Does every batch really ship with a COA?",
+     "a": "Yes. Every kit is matched to a verifiable Novagen report for that batch, covering identity, purity and content. If you would like to read the current report for a specific kit before you decide, message us and we will send it across."
+    },
+    {
+     "q": "Are these products tested for human use?",
+     "a": "No. NovaPeptides products are supplied strictly for research and educational purposes only. The testing we describe confirms what is in the vial, identity, purity and content. It is not a safety or efficacy claim of any kind. Always consult a qualified healthcare professional."
+    }
+   ]
+  }
+ },
+ {
+  "key": "research-use-only",
+  "kind": "ruo",
+  "data": {
+   "seo": {
+    "title": "Research Use Only Policy | NovaPeptides",
+    "metaDescription": "What \"research use only\" means at NovaPeptides: our products are investigational, and we make no therapeutic claims. Australian researchers should be aware of TGA guidance.",
+    "keywords": [
+     "research use only",
+     "research use only meaning",
+     "novapeptides research use only",
+     "investigational peptides australia",
+     "research peptides compliance",
+     "tga peptides guidance",
+     "research use only policy",
+     "peptides research use only australia",
+     "no therapeutic claims peptides"
+    ]
+   },
+   "hero": {
+    "eyebrow": "Compliance & Transparency",
+    "h1": "Research Use Only: What It Means, Honestly",
+    "dek": "Every product NovaPeptides supplies is investigational and intended for laboratory and educational research. We say so plainly because being honest about it is part of doing this properly."
+   },
+   "sections": [
+    {
+     "id": "what-it-means",
+     "h2": "What \"Research Use Only\" Actually Means",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "\"Research use only\" (often shortened to RUO) means a product is supplied for laboratory and educational research, not for human or veterinary consumption. The material is investigational: it has not been approved as a medicine, it is not a supplement, and it is not sold as a treatment for anything. It exists so that researchers and educators can study it, reference it and understand it."
+      },
+      {
+       "type": "p",
+       "text": "At NovaPeptides this is not fine print we hide at the bottom of a page. It is the entire framing of who we are. There is no online cart, no \"add to basket\" and no pricing presented as a consumer purchase, because these are not consumer products. We supply research peptides as complete, lab-tested kits and we are transparent that they are investigational from the first word to the last."
+      },
+      {
+       "type": "callout",
+       "title": "The one-line version",
+       "text": "Our products are supplied strictly for research and educational purposes only. They are investigational, and we make no claim that they diagnose, treat, cure or prevent any condition."
+      }
+     ]
+    },
+    {
+     "id": "investigational",
+     "h2": "Investigational, Not Approved for Human Use",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The peptides referenced across this site are investigational compounds. For many of them the evidence base is largely preclinical, drawn from animal and cell studies, and large, robust human clinical trials are limited. That means efficacy and long-term safety in people have not been established by the kind of trials that would make a compound an approved medicine."
+      },
+      {
+       "type": "p",
+       "text": "Where we describe what a peptide has been looked at for, we frame it as research: \"studied for\", \"investigated for\" or \"researched for\" a given model. These are findings in the literature, not proven human outcomes and not promises. We will never tell you a peptide will treat, cure, heal or prevent a condition, and we will never describe anything we supply as approved for human use, because none of that would be true."
+      },
+      {
+       "type": "quote",
+       "text": "If a description of a research compound sounds like a guaranteed result for a person, it has stopped describing the science. We keep our language inside what the research actually shows."
+      }
+     ]
+    },
+    {
+     "id": "responsibilities",
+     "h2": "Your Responsibilities as a Researcher",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Buying or handling a research-use-only material carries responsibilities, and they sit with the researcher. By enquiring about or acquiring anything from NovaPeptides, you confirm that you understand the following."
+      },
+      {
+       "type": "list",
+       "label": "What you take responsibility for",
+       "items": [
+        "Using the material strictly for legitimate laboratory or educational research, and never for human or animal consumption.",
+        "Confirming that you are legally permitted to acquire, hold and handle the material where you are, and complying with all applicable laws and regulations.",
+        "Storing, reconstituting and handling the material safely and appropriately, in line with sound research practice.",
+        "Making your own decisions about research design. We do not publish fixed doses and we do not give dosing advice; any clinical or dosing target is a decision for a qualified professional, not for us.",
+        "Seeking advice from a qualified healthcare professional for any question that concerns a person's health, and never substituting anything on this site for that advice."
+       ]
+      },
+      {
+       "type": "callout",
+       "title": "We will not cross the line for you",
+       "text": "NovaPeptides does not provide medical advice, prescriptions, diagnoses or treatment recommendations. If your question is really a health question, the right person to ask is a qualified healthcare professional."
+      }
+     ]
+    },
+    {
+     "id": "no-claims",
+     "h2": "We Make No Therapeutic Claims",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Nothing on this site is medical advice, a prescription, or a claim to diagnose, treat, cure or prevent any condition. Any educational content, including summaries of what a peptide has been studied for, is provided for reference only and is drawn from publicly available literature. We do not promise outcomes, and we do not present research findings as if they were settled benefits for people."
+      },
+      {
+       "type": "p",
+       "text": "Our credibility rests on two things, and only two things: transparency and proof. Every NovaPeptides batch is independently tested by Novagen Analytical Labs, an independent third-party analytical laboratory, and ships with a verifiable Certificate of Analysis (COA) reporting identity, content and purity for that specific batch. You can request and read the COA before anything else. Verified examples in our range include the GHK-Cu blends and SS-31 at 99.7% purity. That is the kind of evidence we stand on: batch-level lab proof you can check, not therapeutic claims you have to take on faith. Educational content on this site is maintained by the NovaPeptides Research Team and supported by general research and education references."
+      },
+      {
+       "type": "callout",
+       "title": "Quality filter",
+       "text": "If any supplier cannot hand you a batch-specific, third-party COA, treat the purity claim as unverified. An unverifiable vial is not research grade, no matter what the label says."
+      }
+     ]
+    },
+    {
+     "id": "australia-tga",
+     "h2": "Australian Researchers and TGA Guidance",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "If you are researching in Australia, you should be aware of how these compounds are regulated here. Many research peptides are captured by the Poisons Standard. BPC-157, for example, is treated as a Schedule 4 (prescription-only) substance, and several peptides are also prohibited in sport under WADA categories. NovaPeptides supplies everything strictly for laboratory and educational research, framed in line with each compound's regulatory status."
+      },
+      {
+       "type": "p",
+       "text": "The Therapeutic Goods Administration (TGA) is the Australian regulator for therapeutic goods, and it publishes guidance relevant to peptides and to supply, advertising and human use. Regulatory status can and does change. Staying current with TGA guidance, and confirming what applies to your specific research, is the researcher's responsibility. We frame our compliance around it, but we cannot make those determinations on your behalf."
+      },
+      {
+       "type": "callout",
+       "title": "Where to check",
+       "text": "Australian researchers should refer to current TGA guidance and the Poisons Standard, and confirm the present status of any compound before acquiring it. Status can change, and keeping up to date is your responsibility, not ours to guarantee."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "contact",
+  "kind": "contact",
+  "data": {
+   "seo": {
+    "title": "Contact NovaPeptides | Chat on WhatsApp",
+    "metaDescription": "Get in touch with NovaPeptides, the Gold Coast based research-peptide brand. Message us on WhatsApp for help with kits, COAs, reconstitution and our dose tool. Replies within a few hours during business hours. Research use only.",
+    "keywords": [
+     "contact NovaPeptides",
+     "NovaPeptides WhatsApp",
+     "research peptides Gold Coast",
+     "peptide kit enquiry Australia",
+     "COA request peptides",
+     "peptide reconstitution help",
+     "research peptides contact"
+    ]
+   },
+   "hero": {
+    "eyebrow": "GET IN TOUCH",
+    "h1": "Talk to a real person about your research",
+    "dek": "The fastest way to reach NovaPeptides is a quick WhatsApp message. We are Gold Coast based, we ship right across Australia, and we are happy to help with kits, COAs, reconstitution and our click-dosing tool."
+   },
+   "sections": [
+    {
+     "id": "how-to-reach-us",
+     "h2": "How to reach us",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "We keep contact simple. A short WhatsApp message gets you a real reply, usually faster than email and without forms or call queues. Tell us which kit or peptide you are researching, or just ask your question, and we will take it from there."
+      },
+      {
+       "type": "callout",
+       "label": "Fastest way",
+       "title": "Message us on WhatsApp",
+       "text": "Tap the WhatsApp button anywhere on the site, or send a message to 0420 744 532. It opens a normal chat, so you can ask follow-up questions, share what you are working on, and keep the whole conversation in one place. This is our primary channel and where you will always get the quickest response."
+      },
+      {
+       "type": "list",
+       "title": "A few things that help us help you faster",
+       "items": [
+        "The kit or peptide you are asking about, for example Retatrutide, GLOW, SS-31, KLOW or Wolverine Stack",
+        "Whether you want a copy of the Novagen COA for a specific batch",
+        "Your suburb or state if your question is about delivery times",
+        "Whether you have used our click-dosing tool yet, so we can point you to the right calculator"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "response-time",
+     "h2": "When you will hear back",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "We read and reply to WhatsApp messages throughout the day. During business hours you can usually expect a response within a few hours. If you message late at night or over the weekend, we will get back to you as soon as we are back at our desks, normally first thing the next business day."
+      },
+      {
+       "type": "stat",
+       "figure": "A few hours",
+       "label": "Typical WhatsApp reply time during business hours"
+      },
+      {
+       "type": "p",
+       "text": "We would rather give you a clear, accurate answer than a rushed one, so if a question needs us to check a specific COA or batch detail, we will confirm before we reply."
+      }
+     ]
+    },
+    {
+     "id": "where-we-are",
+     "h2": "Gold Coast based, shipping Australia-wide",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "NovaPeptides is an Australian owned brand based on the Gold Coast in Queensland. Every order is dispatched from here, tracked and plainly packaged, and we ship right across the country."
+      },
+      {
+       "type": "list",
+       "title": "Typical delivery times from the Gold Coast",
+       "items": [
+        "South East Queensland often arrives the next business day",
+        "Most capital cities land within 1 to 3 business days",
+        "Regional and remote areas usually take 2 to 5 business days"
+       ]
+      },
+      {
+       "type": "p",
+       "text": "If you want a delivery estimate for your exact location, send us your suburb on WhatsApp and we will give you a realistic timeframe. You can also browse our location guides to see how we ship to your state or city."
+      }
+     ]
+    },
+    {
+     "id": "what-we-help-with",
+     "h2": "What we can help you with",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Whether you are new to research peptides or you have been at it for a while, message us about any of the following. We are happy to walk through the practical side without the jargon."
+      },
+      {
+       "type": "list",
+       "title": "Common things people ask us",
+       "items": [
+        "Kits: which complete kit suits what you are researching, and what is included in the box",
+        "COAs: a copy of the verifiable Novagen certificate of analysis for any batch",
+        "Reconstitution: how much bacteriostatic water to add and how to mix and store your vial correctly",
+        "The dose tool: how to turn a target dose into pen clicks using our interactive click-dosing calculator",
+        "General questions: ordering, delivery, packaging and anything else about how we work"
+       ]
+      },
+      {
+       "type": "callout",
+       "label": "Handy before you message",
+       "title": "Try the click-dosing tool first",
+       "text": "Many reconstitution and dosing questions are answered instantly by our interactive dose guide. Pick your peptide, choose your bacteriostatic water volume, and it works out the clicks for you. If anything is unclear after that, send us a message and we will talk it through."
+      }
+     ]
+    },
+    {
+     "id": "trust",
+     "h2": "Honest, lab-proof and transparent",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "When you contact us you are talking to the people who run NovaPeptides, not an outsourced call centre. Our guidance is written and reviewed by the NovaPeptides Research Team and framed around what the research literature actually says, never as medical advice or a promise of results."
+      },
+      {
+       "type": "quote",
+       "text": "We are transparent about research use only because it is the truth, and because being honest about it is part of doing this properly."
+      },
+      {
+       "type": "p",
+       "text": "Every batch ships with a verifiable Novagen COA, and we are glad to send you the certificate for any product so you can check it yourself before you commit to anything."
+      }
+     ]
+    },
+    {
+     "id": "disclaimer",
+     "h2": "Important",
+     "blocks": [
+      {
+       "type": "callout",
+       "label": "Research use only",
+       "title": "Please read before getting in touch",
+       "text": "NovaPeptides products are supplied strictly for research and educational purposes only. Nothing on this page is medical advice, a prescription, or a claim to diagnose, treat, cure or prevent any condition. Peptides referenced here are investigational and not approved for human consumption. Dosing information is summarised from publicly available literature for reference only. Always consult a qualified healthcare professional before beginning any protocol."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is the best way to contact NovaPeptides?",
+     "a": "WhatsApp is our primary and fastest channel. Tap any WhatsApp button on the site or message 0420 744 532, and you will reach a real person who can help with kits, COAs, reconstitution and our dose tool."
+    },
+    {
+     "q": "How quickly will you reply?",
+     "a": "During business hours you can usually expect a reply within a few hours. Messages sent late at night or over the weekend are answered as soon as we are back, normally the next business day."
+    },
+    {
+     "q": "Where is NovaPeptides based and do you ship Australia-wide?",
+     "a": "We are an Australian owned brand based on the Gold Coast in Queensland, and we ship right across Australia. Orders are dispatched tracked and plainly packaged. South East Queensland is often next business day, most capital cities are 1 to 3 business days, and regional areas are typically 2 to 5."
+    },
+    {
+     "q": "Can I request a COA before I order?",
+     "a": "Yes. Just message us on WhatsApp and tell us which product or batch you are interested in, and we will send you the verifiable Novagen certificate of analysis so you can check it yourself."
+    },
+    {
+     "q": "Can you help me with reconstitution and dosing?",
+     "a": "We can point you in the right direction. Start with our interactive click-dosing tool, which converts a target dose into pen clicks based on your bacteriostatic water volume. If anything is unclear, message us and we will talk it through. This is general educational information for research use only, not medical advice."
+    },
+    {
+     "q": "Are these products for human use?",
+     "a": "No. NovaPeptides products are supplied strictly for research and educational purposes. They are investigational and not approved for human use. Always consult a qualified healthcare professional before beginning any protocol."
+    }
+   ]
+  }
+ },
+ {
+  "key": "privacy",
+  "kind": "privacy",
+  "data": {
+   "seo": {
+    "title": "Privacy & Cookies | NovaPeptides",
+    "metaDescription": "How NovaPeptides handles your data: what the website collects, what a Nova tracker account holds, who can see your health log, and how to export or delete it.",
+    "keywords": [
+     "novapeptides privacy policy",
+     "peptides privacy",
+     "cookies policy",
+     "analytics consent",
+     "australian privacy act",
+     "health data privacy",
+     "nova tracker privacy"
+    ]
+   },
+   "hero": {
+    "eyebrow": "Compliance & Transparency",
+    "h1": "Privacy & Cookies",
+    "dek": "How we handle your information, in plain language. The website collects very little and only loads analytics once you accept. The Nova tracker is a separate signed-in account that holds health information, and the sections below set out exactly what it stores and who can see it."
+   },
+   "sections": [
+    {
+     "id": "what-we-collect",
+     "h2": "What we collect",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "NovaPeptides is a catalogue and education site with no online cart and no accounts, so we collect very little. When you message us on WhatsApp, we receive whatever you choose to send us in that conversation. If you accept analytics cookies, we also collect anonymous usage data about how the site is used."
+      },
+      {
+       "type": "list",
+       "title": "The data involved",
+       "items": [
+        "Enquiry content you send us directly on WhatsApp.",
+        "Anonymous, aggregated usage analytics (pages viewed, buttons tapped) via Google Analytics 4, only if you accept cookies.",
+        "Advertising measurement via the Meta Pixel, only if it is enabled and you accept cookies.",
+        "Standard server and security logs kept by our hosting provider."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "h2": "Why we collect it",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "We use this information to answer your enquiries, to understand which parts of the site are useful so we can improve them, and to measure whether our marketing is working. We do not use it to make automated decisions about you, and we do not sell it."
+      }
+     ]
+    },
+    {
+     "id": "cookies",
+     "h2": "Cookies and your consent",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Analytics and advertising cookies are switched off by default. They only load if you choose Accept on the cookie banner. You can decline, and the site works exactly the same. You can change your mind at any time by clearing the site data in your browser, which will show the banner again."
+      },
+      {
+       "type": "callout",
+       "text": "We use Google Consent Mode, so until you accept, no analytics or advertising cookies are set."
+      }
+     ]
+    },
+    {
+     "id": "processors",
+     "h2": "Who processes your data",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "When enabled and consented to, analytics data is processed by Google (Google Analytics 4) and, where advertising measurement is used, by Meta Platforms (the Meta Pixel). Both are major providers with their own privacy policies. WhatsApp messages are handled by WhatsApp, which is also part of Meta. Our website hosting is provided by our infrastructure partner."
+      }
+     ]
+    },
+    {
+     "id": "two-things",
+     "h2": "Two separate things",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "This policy covers two systems that do not share data with each other. The first is this website, a catalogue and education site with no cart and no accounts. The second is the Nova tracker, a signed-in application where you can log doses, vials and progress. Everything above this heading is about the website. Everything below it is about the tracker."
+      },
+      {
+       "type": "callout",
+       "text": "You can use the whole website without a tracker account. Nothing on the public site creates one, and nothing you read here is logged against you."
+      }
+     ]
+    },
+    {
+     "id": "tracker-what",
+     "h2": "What a Nova tracker account holds",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "A tracker account exists to hold a record you build yourself. That record is health information, and under the Australian Privacy Act health information is sensitive information, which carries a higher standard than ordinary personal data. We treat it that way."
+      },
+      {
+       "type": "list",
+       "title": "What is stored",
+       "items": [
+        "Your email address, display name and time zone.",
+        "Cycles you set up: the compound, the dose, the schedule, the start and end dates.",
+        "Individual doses you log, including the date, the injection site and any note you write.",
+        "Vials you add, including quantity, reconstitution volume and run-out estimates.",
+        "Weekly check-in answers and any side-effect text you enter.",
+        "Weight and other measurements you choose to record.",
+        "Research articles you save, and your conversations with the Ask Nova assistant.",
+        "Reminders, achievements and your notification history.",
+        "Optional health questionnaire answers, if you choose to answer them. Every question can be skipped and any answer can be deleted on its own."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "None of it is required. The questionnaire is optional, notes are optional, measurements are optional. An account holding nothing but a dose log works exactly as well as a full one, and we would rather hold less."
+      },
+      {
+       "type": "callout",
+       "text": "Your health log is never sold, never used for advertising, and never used to train any AI model."
+      }
+     ]
+    },
+    {
+     "id": "tracker-cookies",
+     "h2": "What the tracker does not do",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The tracker sets two cookies and no others. One holds your session so you stay signed in, and one is a security token that stops another website submitting forms as you. Both are strictly necessary to sign in at all, so there is no consent banner and nothing to opt out of short of signing out."
+      },
+      {
+       "type": "p",
+       "text": "There is no Google Analytics in the tracker, no Meta Pixel, no advertising tag and no third-party script of any kind. The application is served under a Content Security Policy that only permits it to connect back to our own server, so a tracking script could not send anything anywhere even if one were added by mistake."
+      },
+      {
+       "type": "p",
+       "text": "A session lasts up to 30 days and expires after 14 days without use. You can see every device signed in to your account, and sign any of them out, on the Security screen in Settings."
+      }
+     ]
+    },
+    {
+     "id": "tracker-ai",
+     "h2": "Ask Nova and what leaves our server",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Ask Nova is a research assistant. Your question is sent to Anthropic, which provides the language model, along with the research sources we retrieved in order to answer it. Your health log is not sent with it."
+      },
+      {
+       "type": "p",
+       "text": "If a question genuinely needs your own data, you have to tick \"use my log\" on that individual message. Nothing is shared automatically, the setting does not persist to your next message, and the application shows you the exact list of what was included. Unticking it stops a new summary being sent. It does not unsend the conversation so far: everything already in that thread goes out again with your next question in the same thread, including an earlier reply that described your log back to you. Starting a new conversation leaves it behind."
+      },
+      {
+       "type": "list",
+       "title": "When you tick \"use my log\", only this is sent",
+       "items": [
+        "The names of your active cycles, and the compound in each.",
+        "How often each one is scheduled, and the date it started.",
+        "How many doses you have logged, and your adherence percentage."
+       ]
+      },
+      {
+       "type": "list",
+       "title": "These are never sent, at any setting",
+       "items": [
+        "Your notes.",
+        "Your weight and measurements.",
+        "Side-effect text.",
+        "Health questionnaire answers.",
+        "Your email address and your name."
+       ]
+      },
+      {
+       "type": "callout",
+       "text": "If we cannot retrieve real sources for a question, Ask Nova says so rather than answering. It does not invent studies, quotes, usernames or figures."
+      }
+     ]
+    },
+    {
+     "id": "tracker-research",
+     "h2": "Searching the literature",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "The research screen queries PubMed and ClinicalTrials.gov, both run by agencies of the United States government, and optionally Reddit for community discussion. Those services receive your search terms, as any search engine would. They do not receive your identity, your account, or anything from your log."
+      },
+      {
+       "type": "p",
+       "text": "Results you save are stored in your account and are visible only to you."
+      }
+     ]
+    },
+    {
+     "id": "tracker-staff",
+     "h2": "Who at Nova can see your log",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Nobody, by default. There is no screen anywhere in the staff interface that displays a member's doses, notes, measurements, check-in answers, questionnaire responses or assistant conversations. It is not a policy we ask staff to follow. It is an endpoint that does not exist."
+      },
+      {
+       "type": "p",
+       "text": "For support cases there is one narrow exception, and it was built to be uncomfortable to use. A staff member can request summary counts on an account: how many cycles, how many doses, the date of the most recent one. To do that they must type a written reason, the access is recorded permanently in an audit log, and you are told."
+      },
+      {
+       "type": "callout",
+       "text": "If a staff member ever looks at your account, a notification appears in your own notification feed naming the reason they gave. You find out without having to ask."
+      },
+      {
+       "type": "p",
+       "text": "Even then, cycle labels, compound names, doses, notes, measurements, check-in answers, side-effect text and conversations are all withheld. The counts are all they get."
+      }
+     ]
+    },
+    {
+     "id": "tracker-security",
+     "h2": "How it is protected",
+     "blocks": [
+      {
+       "type": "list",
+       "title": "The measures in place",
+       "items": [
+        "Everything travels over HTTPS.",
+        "Passwords are stored as scrypt hashes. We cannot read your password, and a copy of the database would not reveal it.",
+        "Session cookies are HttpOnly, so no script on the page can read them, and only a hash of the session token is stored on our side.",
+        "Every database query is scoped to your account by the code that runs it, and separately by database row level security, and separately again by delete rules that cascade. Any one of those three failing still leaves two.",
+        "Sign-in attempts are rate limited, and the audit log stores a one-way hash of the IP address rather than the address itself."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "No system is beyond compromise and we are not going to claim otherwise. What we can say is that this account was built to hold sensitive information from its first line of code, rather than having security added to it afterwards."
+      }
+     ]
+    },
+    {
+     "id": "tracker-rights",
+     "h2": "Getting your data out, and getting rid of it",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Australian Privacy Principle 12 gives you the right to the personal information an organisation holds about you. In the tracker that is a button, not a request form. Settings, then Your data, then Export gives you a single file containing every record in your account, immediately."
+      },
+      {
+       "type": "p",
+       "text": "Deleting your account is on the same screen. Type your email address to confirm, and everything is scheduled for permanent removal after 30 days, during which signing in again cancels it. If you would rather not wait, an immediate option on the same screen destroys every record at once and cannot be undone."
+      },
+      {
+       "type": "p",
+       "text": "After an immediate deletion the account row itself is kept in an anonymised form holding no name, no email address and no health data, purely so the record that an account was deleted on that date at its owner's request still exists."
+      },
+      {
+       "type": "callout",
+       "text": "If you would rather not do any of this yourself, contact us and we will handle the export or the deletion for you."
+      }
+     ]
+    },
+    {
+     "id": "retention-rights",
+     "h2": "Retention and your rights",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "For website enquiries, we keep conversations only as long as needed to help you and for our own records, and analytics data is retained according to the analytics provider settings. Under the Australian Privacy Act you can ask us what personal information we hold about you, ask us to correct it, or ask us to delete it. Contact us and we will help. For a Nova tracker account, export and deletion are self-service and are covered above."
+      },
+      {
+       "type": "callout",
+       "text": "Questions about your data? Message us on WhatsApp or use the contact page and we will respond personally."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "key": "wholesale",
+  "kind": "wholesale",
+  "data": {
+   "seo": {
+    "title": "Wholesale Research Peptides Australia | NovaPeptides",
+    "metaDescription": "Wholesale research peptides in Australia. Partner with NovaPeptides, Gold Coast based and trusted by Australian researchers for three years, with a verified Novagen Certificate of Analysis on every batch. Enquire on WhatsApp. Research use only.",
+    "keywords": [
+     "wholesale peptides australia",
+     "bulk research peptides",
+     "peptide wholesale supplier australia",
+     "research peptides wholesale",
+     "buy peptides in bulk australia",
+     "peptide stockist australia",
+     "novagen tested peptides wholesale"
+    ]
+   },
+   "hero": {
+    "eyebrow": "WHOLESALE AND BULK SUPPLY",
+    "h1": "Wholesale research peptides, Australian supply",
+    "dek": "Partner with a Gold Coast supplier that Australian researchers have trusted for three years. Every batch is third-party tested by Novagen, held in stock, and dispatched fast with tracked Australia Post."
+   },
+   "sections": [
+    {
+     "id": "why",
+     "h2": "Why partner with NovaPeptides",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "We have been supplying research peptides to Australians for three years, and wholesale partners get the same thing that built that reputation: verified quality, consistent stock and a real team on the other end of the message."
+      },
+      {
+       "type": "list",
+       "items": [
+        "A verified Novagen Certificate of Analysis on every batch, so your customers can check purity and identity themselves",
+        "Australian owned and Gold Coast based, with no overseas customs risk on domestic supply",
+        "Consistent stock across the full range, so you are not left waiting between batches",
+        "Fast, tracked dispatch with Australia Post",
+        "A direct line to our team for pricing, restocks and new products"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "who",
+     "h2": "Who we supply",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "We work with stockists, clinics-of-research, gyms and businesses that need dependable research-use-only supply at volume. Whether you are placing your first bulk order or moving regular volume, we will set pricing and terms that suit how you operate."
+      }
+     ]
+    },
+    {
+     "id": "how",
+     "h2": "How it works",
+     "blocks": [
+      {
+       "type": "list",
+       "items": [
+        "Send us your details below and we open WhatsApp with your enquiry ready to go",
+        "We come back with wholesale pricing, minimum order and terms",
+        "You place your order and we dispatch, tracked, from the Gold Coast"
+       ]
+      }
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Is there a minimum order for wholesale?",
+     "a": "Yes, wholesale pricing starts at a minimum order value that we will confirm when you enquire. Tell us the products and rough volume you are after and we will send the exact terms."
+    },
+    {
+     "q": "How do I pay for a wholesale order?",
+     "a": "Wholesale orders are paid by bank transfer or PayID. There are no card fees, which keeps your pricing sharper, and your order is dispatched once payment is confirmed."
+    },
+    {
+     "q": "Do wholesale orders still come with a Certificate of Analysis?",
+     "a": "Every batch we supply, wholesale included, carries a verified Novagen Certificate of Analysis. You and your customers can check the purity and identity of each batch on the lab's own register."
+    },
+    {
+     "q": "How fast do you dispatch wholesale orders?",
+     "a": "Stocked lines are dispatched fast from our Gold Coast base and sent tracked with Australia Post. For larger or recurring orders we will confirm lead times when we set your terms."
+    }
+   ]
+  }
+ },
+ {
+  "key": "blog",
+  "kind": "blog",
+  "data": {
+   "seo": {
+    "title": "Peptide Research Blog and Guides for Australia",
+    "metaDescription": "The NovaPeptides research library: in-depth, research-use-only guides to every peptide we supply, plus comparisons and how-tos. Australian owned, verified Novagen COA on every batch.",
+    "keywords": [
+     "peptide blog australia",
+     "peptide research guides",
+     "peptide library",
+     "research peptides australia",
+     "peptide comparisons",
+     "how to use research peptides"
+    ]
+   },
+   "hero": {
+    "eyebrow": "THE RESEARCH LIBRARY",
+    "h1": "Peptide research guides and blog",
+    "dek": "Deep, honest, research-use-only guides to every peptide in our range, plus comparisons and lab how-tos. Written for Australian researchers and backed by a verified Novagen Certificate of Analysis on every batch."
+   },
+   "sections": []
+  }
+ }
+]

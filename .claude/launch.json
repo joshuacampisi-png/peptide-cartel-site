@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cartel",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "NOVA_ALLOW_UNVERIFIED_DB=1 NOVA_DATA_DIR=/tmp/cartel-dev-data PORT=8142 node server.js"],
+      "port": 8142
+    }
+  ]
+}

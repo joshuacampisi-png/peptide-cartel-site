@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NovaPeptides Orders</title>
+<meta name="theme-color" content="#0c3b28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nova Orders">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root{
+    --navy:#0c3b28; --navy2:#082a1d; --green:#157a42; --green2:#0f6335;
+    --ink:#43564b; --muted:#6b8073; --line:#e4efe9; --line2:#d8e8df;
+    --bg:#f4f8f6; --card:#ffffff; --warn:#b4690e; --bad:#b4290e;
+    --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    --sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  a{ color:var(--green); }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 20px; }
+
+  /* login */
+  .login{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .login-card{ background:var(--card); border:1px solid var(--line2); border-radius:20px; padding:36px 30px; width:100%; max-width:400px; box-shadow:0 10px 34px rgba(12,59,40,.1); text-align:center; }
+  .login-card h1{ font-family:var(--sans); font-weight:800; font-size:22px; color:var(--navy); margin:0 0 6px; }
+  .login-card p{ font-size:14px; color:var(--muted); margin:0 0 20px; }
+  .login-card input{ width:100%; height:48px; border:1px solid var(--line2); border-radius:12px; padding:0 14px; font-size:15px; margin-bottom:12px; }
+  .login-card input:focus{ outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(21,122,66,.15); }
+  .login-card button{ width:100%; height:48px; background:var(--navy); color:#fff; border:0; border-radius:12px; font-weight:800; font-size:15px; cursor:pointer; }
+  .login-err{ color:var(--bad); font-size:13px; margin:0 0 12px; min-height:16px; }
+
+  /* app */
+  .top{ background:var(--navy); color:#fff; padding:16px 0; position:sticky; top:0; z-index:10; }
+  .top .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand{ font-family:var(--sans); font-weight:800; font-size:18px; display:flex; align-items:center; gap:9px; }
+  .brand .dot{ width:9px; height:9px; border-radius:50%; background:#46b37a; }
+  .top-actions{ display:flex; gap:8px; }
+  .btn-ghost{ background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:10px; padding:8px 14px; font-weight:700; font-size:13px; cursor:pointer; }
+  /* top-bar live indicators (live visitors + reviews to approve) */
+  .top-ind{ display:flex; align-items:center; gap:8px; flex:1; justify-content:flex-end; margin-right:2px; flex-wrap:wrap; }
+  .ti{ display:inline-flex; align-items:center; gap:6px; font-family:var(--sans); font-weight:700; font-size:12.5px; padding:7px 12px; border-radius:999px; border:0; background:rgba(255,255,255,.12); color:#fff; white-space:nowrap; }
+  .ti-live .ti-dot{ width:8px; height:8px; border-radius:50%; background:#46b37a; animation:tiPulse 1.8s infinite; }
+  @keyframes tiPulse{ 0%{box-shadow:0 0 0 0 rgba(70,179,122,.6)} 70%{box-shadow:0 0 0 7px rgba(70,179,122,0)} 100%{box-shadow:0 0 0 0 rgba(70,179,122,0)} }
+  .ti-rev{ cursor:pointer; }
+  .ti-rev:hover{ filter:brightness(1.08); }
+  .ti-rev.ti-alert{ background:#f5a623; color:#3a2400; }
+  @media (max-width:640px){ .top-ind{ order:3; flex-basis:100%; justify-content:flex-start; } .ti{ font-size:12px; padding:6px 10px; } }
+  .btn-ghost:hover{ background:rgba(255,255,255,.2); }
+
+  .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:24px 0; }
+  .stat{ background:var(--card); border:1px solid var(--line2); border-radius:16px; padding:18px; }
+  .stat-k{ font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+  .stat-v{ font-family:var(--sans); font-weight:800; font-size:28px; color:var(--navy); margin-top:4px; }
+
+  /* ---- clean KPI hero (the featured tiles) ---- */
+  .kpi-card{ margin:22px 0 6px; }
+  .kpi-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+  .kpi-head b{ font-family:var(--sans); font-weight:800; font-size:16px; color:var(--navy); }
+  .kpi-head .an-tz{ font-family:var(--mono); font-size:11px; color:var(--muted); }
+  .kpi-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .kpi{ display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line2); border-radius:16px; padding:15px 16px; box-shadow:0 1px 2px rgba(12,59,40,.04); }
+  .kpi.accent{ background:#f2fbf6; border-color:#bfe3ce; }
+  .kpi-label{ font-family:var(--sans); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.045em; color:var(--muted); }
+  .kpi.accent .kpi-label{ color:#2f7d54; }
+  .kpi-row{ display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 8px; margin-top:6px; }
+  .kpi-val{ font-family:var(--mono); font-weight:600; font-size:28px; line-height:1; color:var(--navy); font-variant-numeric:tabular-nums; }
+  .kpi.accent .kpi-val{ color:var(--green2); }
+  .kpi-val.wordy{ font-size:15px; line-height:1.3; }
+  .kpi-delta{ display:inline-flex; align-items:center; gap:2px; font-family:var(--mono); font-size:11px; font-weight:700; border-radius:6px; padding:2px 6px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .kpi-delta.up{ background:#e7f6ee; color:#157a42; }
+  .kpi-delta.down{ background:#fdecea; color:var(--bad); }
+  .kpi-delta.flat{ background:#eef2f0; color:var(--muted); }
+  .kpi-sub{ margin-top:auto; padding-top:9px; font-size:12px; line-height:1.35; color:var(--muted); }
+  .kpi-foot{ font-size:11.5px; color:var(--muted); margin:10px 2px 4px; line-height:1.4; }
+  @media(max-width:640px){ .kpi-grid{ grid-template-columns:repeat(2,1fr); } .kpi-val{ font-size:24px; } }
+
+  /* ---- traffic avenues (where sessions come from) ---- */
+  .av-card{ background:var(--card); border:1px solid var(--line2); border-radius:16px; padding:16px 18px; margin-bottom:14px; }
+  .av-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px; }
+  .av-head b{ font-family:var(--sans); font-weight:800; font-size:16px; color:var(--navy); }
+  .av-head span{ font-family:var(--mono); font-size:11px; color:var(--muted); }
+  .av-row{ display:grid; grid-template-columns:150px 1fr auto; align-items:center; gap:12px; padding:7px 0; }
+  .av-label{ font-size:13px; font-weight:600; color:var(--navy); display:flex; align-items:center; gap:8px; }
+  .av-dot{ width:10px; height:10px; border-radius:3px; flex:none; }
+  .av-bar{ height:9px; background:#eef2f0; border-radius:6px; overflow:hidden; }
+  .av-bar i{ display:block; height:100%; border-radius:6px; }
+  .av-val{ font-family:var(--mono); font-size:13px; font-weight:700; color:var(--navy); white-space:nowrap; }
+  .av-val small{ color:var(--muted); font-weight:500; margin-left:5px; }
+  .av-note{ font-size:12px; color:var(--muted); margin-top:12px; line-height:1.45; }
+  .gsc-range{ font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .gsc-note{ font-size:13px; color:var(--muted); line-height:1.5; }
+  .gsc-note code{ background:var(--line2); padding:1px 6px; border-radius:5px; font-size:12px; }
+  .gsc-tbl{ width:100%; border-collapse:collapse; font-size:13px; }
+  .gsc-tbl th{ text-align:right; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); font-weight:700; padding:6px 8px; border-bottom:1px solid var(--line2); }
+  .gsc-tbl th:first-child{ text-align:left; }
+  .gsc-tbl td{ text-align:right; padding:7px 8px; border-bottom:1px solid var(--line2); font-variant-numeric:tabular-nums; }
+  .gsc-tbl td.gsc-q{ text-align:left; font-weight:600; color:var(--ink); word-break:break-word; }
+  .gsc-tbl tr:last-child td{ border-bottom:0; }
+  @media(max-width:640px){ .av-row{ grid-template-columns:120px 1fr auto; } }
+
+  .tabs{ display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
+  .tab{ background:var(--card); border:1px solid var(--line2); border-radius:999px; padding:8px 16px; font-size:13px; font-weight:700; color:var(--ink); cursor:pointer; }
+  .tab.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .tab .badge{ background:var(--bad); color:#fff; border-radius:999px; padding:0 6px; font-size:11px; margin-left:6px; }
+
+  .order{ background:var(--card); border:1px solid var(--line2); border-radius:18px; padding:20px; margin-bottom:16px; }
+  .order-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .order-ref{ font-family:var(--mono); font-weight:600; color:var(--navy); font-size:15px; }
+  .order-when{ font-size:12px; color:var(--muted); margin-top:2px; }
+  .order-total{ font-family:var(--sans); font-weight:800; font-size:22px; color:var(--navy); }
+  .pill{ display:inline-block; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; border-radius:999px; padding:3px 10px; }
+  .pill-placed{ background:#eef3f7; color:#4a6076; } .pill-paid{ background:#fef3e2; color:#9a5b00; }
+  .pill-confirmed{ background:#e7f6ee; color:#0f6335; } .pill-dispatched{ background:#e6eefc; color:#2a52a5; }
+  .pill-delivered{ background:#e7f6ee; color:#0f6335; }
+
+  .cust{ display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; margin:14px 0; padding:14px; background:#f7fbf9; border-radius:12px; font-size:13.5px; }
+  .cust .k{ color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  .cust .v{ color:var(--navy); font-weight:600; word-break:break-word; }
+  .cust a{ color:var(--green); }
+
+  .lines{ list-style:none; margin:0 0 14px; padding:0; }
+  .lines li{ display:flex; justify-content:space-between; gap:12px; font-size:14px; padding:6px 0; border-bottom:1px dashed var(--line); }
+  .lines .kit{ font-size:10.5px; font-weight:700; color:var(--green); background:#e7f6ee; border-radius:6px; padding:1px 6px; margin-left:5px; }
+  .totals{ font-size:13px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap; margin-bottom:14px; }
+  .totals b{ color:var(--navy); }
+
+  .exc{ border-radius:10px; padding:10px 12px; font-size:13px; margin-bottom:8px; }
+  .exc-bad{ background:#fdecea; color:var(--bad); border:1px solid #f6cfc9; }
+  .exc-warn{ background:#fef6e9; color:var(--warn); border:1px solid #f3e2c0; }
+  .exc strong{ display:block; }
+  .dup{ background:#fef6e9; color:var(--warn); border:1px solid #f3e2c0; border-radius:10px; padding:8px 12px; font-size:12.5px; margin-bottom:8px; }
+
+  .stages{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
+  .stage{ display:block; flex:1; min-width:92px; text-align:center; background:#f7fbf9; border:1.5px solid var(--line2); border-radius:12px; padding:9px 8px; font-size:12px; font-weight:700; color:var(--muted); cursor:pointer; text-decoration:none; transition:all .15s; }
+  .stage:hover{ border-color:var(--green); color:var(--navy); }
+  .stage.done{ background:var(--green); border-color:var(--green); color:#fff; }
+  .stage.done:hover{ color:#fff; filter:brightness(.96); }
+  .stage.current{ box-shadow:0 0 0 3px rgba(21,122,66,.2); }
+  .stage-hint{ font-size:12px; color:var(--muted); line-height:1.45; margin:2px 0 12px; }
+  .stage-hint b{ color:var(--navy); }
+  .stage:hover{ border-color:var(--green); }
+
+  .actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:6px; }
+  .act{ display:inline-flex; align-items:center; gap:7px; border-radius:11px; padding:11px 16px; font-weight:700; font-size:13.5px; text-decoration:none; cursor:pointer; border:0; }
+  .act-wa{ background:#25D366; color:#073b1e; }
+  .act-mail{ background:#eef3f7; color:#33475a; }
+  .act-warn{ background:#fdf0e3; color:#9a5b00; }
+  .act-undo{ background:none; color:var(--muted); text-decoration:underline; font-size:12px; cursor:pointer; }
+  .act-del{ background:none; color:var(--muted); text-decoration:underline; font-size:12px; margin-left:auto; }
+  .act[disabled]{ opacity:.4; cursor:not-allowed; }
+  .track{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .track input{ flex:1; min-width:140px; height:40px; border:1px solid var(--line2); border-radius:10px; padding:0 12px; font-size:13px; }
+  .track button{ background:var(--navy); color:#fff; border:0; border-radius:10px; padding:0 16px; font-weight:700; font-size:13px; cursor:pointer; }
+  .notebox{ display:flex; gap:8px; margin-top:8px; align-items:flex-start; }
+  .notebox textarea{ flex:1; min-width:140px; border:1px solid var(--line2); border-radius:10px; padding:9px 12px; font-size:13px; font-family:inherit; line-height:1.4; resize:vertical; }
+  .notebox button{ background:#eef1f6; color:var(--navy); border:1px solid var(--line2); border-radius:10px; padding:0 16px; height:40px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap; }
+
+  /* live sessions */
+  #live{ margin:24px 0 0; }
+  .live-card{ background:var(--card); border:1px solid var(--line2); border-radius:16px; padding:18px 20px; }
+  .live-head{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+  .live-badge{ display:inline-flex; align-items:center; gap:8px; font-family:var(--sans); font-weight:800; font-size:16px; color:var(--navy); }
+  .live-badge::before{ content:''; width:10px; height:10px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 0 rgba(34,197,94,.5); animation:livePulse 1.8s infinite; }
+  @keyframes livePulse{ 0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)} 70%{box-shadow:0 0 0 8px rgba(34,197,94,0)} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0)} }
+  .live-recent{ font-size:13px; color:var(--muted); }
+  .live-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .live-list li{ display:flex; align-items:center; gap:10px; font-size:13.5px; padding:8px 10px; background:#f7fbf9; border-radius:10px; }
+  .live-dot{ width:8px; height:8px; border-radius:50%; background:#22c55e; flex:none; }
+  .live-page{ font-family:var(--mono); color:var(--navy); font-weight:600; }
+  .live-meta{ color:var(--muted); font-size:12.5px; margin-left:auto; }
+  .live-empty{ font-size:13.5px; color:var(--muted); margin:0; }
+  /* store analytics panel */
+  .an-card{ background:var(--card); border:1px solid var(--line2); border-radius:16px; padding:16px 18px; margin-bottom:14px; }
+  .an-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px; }
+  .an-head b{ font-family:var(--sans); font-weight:800; font-size:16px; color:var(--navy); }
+  .an-tz{ font-family:var(--mono); font-size:11px; color:var(--muted); }
+  .an-tabs{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .an-tab{ font-family:var(--mono); font-size:12px; font-weight:600; color:var(--navy); background:#fff; border:1px solid var(--line2); border-radius:999px; padding:7px 13px; cursor:pointer; }
+  .an-tab.is-on{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .an-metrics{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .an-metric{ background:#f7fbf9; border:1px solid var(--line2); border-radius:12px; padding:12px 10px; display:flex; flex-direction:column; gap:5px; }
+  .an-metric-n{ font-family:var(--sans); font-weight:800; font-size:23px; line-height:1; color:var(--navy); }
+  .an-metric-l{ font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .an-two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .an-col-h{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:8px; }
+  .an-row{ display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .an-row:last-child{ border-bottom:0; }
+  .an-row-k{ color:var(--navy); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .an-row-v{ font-family:var(--mono); font-weight:700; color:var(--green,#157a42); flex:none; }
+  .an-empty{ font-size:12.5px; color:var(--muted); padding:8px 0; }
+  .an-feed-row{ display:flex; gap:12px; padding:7px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .an-feed-row:last-child{ border-bottom:0; }
+  .an-feed-t{ font-family:var(--mono); font-size:11px; color:var(--muted); flex:none; min-width:60px; }
+  .an-feed-x{ color:var(--ink,#333); }
+  .an-feed-x b, .live-act b{ color:var(--navy); font-weight:700; }
+  /* per-session action timeline in the online list */
+  .live-li{ display:block; padding:9px 10px; background:#f7fbf9; border-radius:10px; }
+  .live-li-top{ display:flex; align-items:center; gap:10px; font-size:13.5px; }
+  .live-acts{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0 18px; }
+  .live-act{ font-size:11.5px; color:var(--ink,#444); background:#fff; border:1px solid var(--line2); border-radius:7px; padding:3px 8px; }
+  .live-act i{ font-style:normal; color:var(--muted); margin-left:5px; font-family:var(--mono); font-size:10px; }
+  @media (max-width:640px){ .an-metrics{ grid-template-columns:repeat(2,1fr); } .an-two{ grid-template-columns:1fr; } }
+  /* ---- Meta ads panel ---- */
+  .mt-card{ background:var(--card); border:1px solid var(--line2); border-radius:16px; padding:16px 18px; margin-bottom:14px; }
+  .mt-card.is-down{ border-color:#f6cfc9; }
+  .mt-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+  .mt-head b{ font-family:var(--sans); font-weight:800; font-size:16px; color:var(--navy); }
+  .mt-acct{ font-family:var(--mono); font-size:11px; color:var(--muted); }
+  .mt-chip{ display:inline-block; font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; border-radius:999px; padding:2px 8px; margin-left:6px; }
+  .mt-chip.ok{ background:#e7f6ee; color:#157a42; }
+  .mt-chip.bad{ background:#fdecea; color:var(--bad); }
+  .mt-chip.warn{ background:#fef6e9; color:var(--warn); }
+  .mt-banner{ border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.5; margin-bottom:12px; }
+  .mt-banner.bad{ background:#fdecea; color:var(--bad); border:1px solid #f6cfc9; }
+  .mt-banner.warn{ background:#fef6e9; color:var(--warn); border:1px solid #f3e2c0; }
+  .mt-banner b{ display:block; font-size:13.5px; margin-bottom:3px; }
+  .mt-banner code{ font-family:var(--mono); font-size:11.5px; background:rgba(0,0,0,.05); border-radius:5px; padding:1px 5px; }
+  .mt-metrics{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .mt-metric{ background:#f7fbf9; border:1px solid var(--line2); border-radius:12px; padding:12px 10px; display:flex; flex-direction:column; gap:5px; }
+  .mt-metric.lead{ background:var(--navy); border-color:var(--navy); }
+  .mt-metric.lead .mt-metric-n{ color:#fff; }
+  .mt-metric.lead .mt-metric-l{ color:rgba(255,255,255,.72); }
+  .mt-metric-n{ font-family:var(--sans); font-weight:800; font-size:23px; line-height:1; color:var(--navy); }
+  .mt-metric-n.unknown{ color:var(--bad); font-size:19px; }
+  .mt-metric-l{ font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .mt-sub{ font-family:var(--mono); font-size:10.5px; color:var(--muted); }
+  .mt-funnel{ display:flex; gap:8px; align-items:stretch; margin-top:14px; flex-wrap:wrap; }
+  .mt-step{ flex:1; min-width:104px; background:#f7fbf9; border:1px solid var(--line2); border-radius:12px; padding:11px 10px; }
+  .mt-step-n{ font-family:var(--sans); font-weight:800; font-size:19px; color:var(--navy); line-height:1; }
+  .mt-step-l{ font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:5px; }
+  .mt-step-d{ font-family:var(--mono); font-size:10.5px; color:var(--green); margin-top:4px; }
+  .mt-step-d.drop{ color:var(--warn); }
+  .mt-step.live{ background:#e7f6ee; border-color:#bfe3ce; }
+  .mt-camp{ margin-top:14px; }
+  .mt-camp-h{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:8px; }
+  .mt-camp-wrap{ overflow-x:auto; }
+  .mt-table{ width:100%; border-collapse:collapse; font-size:12.5px; min-width:560px; }
+  .mt-table th{ text-align:right; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700; padding:0 0 7px; border-bottom:1px solid var(--line); }
+  .mt-table th:first-child, .mt-table td:first-child{ text-align:left; }
+  .mt-table td{ padding:8px 0; border-bottom:1px solid var(--line); text-align:right; font-family:var(--mono); color:var(--navy); }
+  .mt-table td:first-child{ font-family:inherit; max-width:230px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .mt-table tr:last-child td{ border-bottom:0; }
+  .mt-table td.hi{ font-weight:700; }
+  .mt-foot{ font-family:var(--mono); font-size:10.5px; color:var(--muted); margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; }
+  @media (max-width:640px){ .mt-metrics{ grid-template-columns:repeat(2,1fr); } }
+  .empty{ text-align:center; padding:60px 20px; color:var(--muted); }
+  .loading{ text-align:center; padding:40px; color:var(--muted); }
+  @media (max-width:640px){ .stats{ grid-template-columns:1fr; } .cust{ grid-template-columns:1fr; } }
+  /* ---- reviews panel ---- */
+  .rv-head{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:6px; }
+  .rv-head .stat{ padding:12px; }
+  @media (max-width:760px){ .rv-head{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:440px){ .rv-head{ grid-template-columns:repeat(2,1fr); } }
+  .rv-h{ font-size:15px; color:var(--ink,#12241c); margin:22px 0 10px; }
+  .rv-card{ background:var(--card,#fff); border:1px solid var(--line2); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+  .rv-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .rv-acts{ display:flex; gap:7px; flex-wrap:wrap; }
+  .rv-acts .act{ padding:8px 12px; font-size:12.5px; background:#eef4f1; }
+  .rv-title{ margin-top:8px; font-size:14px; }
+  .rv-sub{ margin-top:6px; font-size:13.5px; color:var(--muted); line-height:1.55; }
+  /* ---- win-back (retention) ---- */
+  .wb-warn{ background:#fff7ed; border:1px solid #f4d9b0; color:#8a5a12; border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.5; margin-bottom:14px; }
+  .wb-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .wb-head b{ color:var(--navy); }
+  .wb-all{ background:var(--navy); color:#fff; border:0; border-radius:10px; padding:10px 18px; font-weight:800; font-size:13px; cursor:pointer; }
+  .wb-all:hover{ background:var(--navy2); }
+  .wb-card{ background:var(--card); border:1px solid var(--line2); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+  .wb-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .wb-name{ font-weight:800; color:var(--navy); font-size:15px; }
+  .wb-email{ font-size:13px; color:var(--muted); word-break:break-all; }
+  .wb-badge{ font-size:11px; font-weight:800; border-radius:999px; padding:3px 9px; white-space:nowrap; }
+  .wb-due{ background:#fde8e8; color:#b91c1c; }
+  .wb-done{ background:#e6f2ea; color:#157a42; }
+  .wb-unsub{ background:#eee; color:#777; }
+  .wb-ok{ background:#eef2f7; color:#3a566e; }
+  .wb-meta{ display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; font-size:13px; color:var(--muted); }
+  .wb-meta b{ color:var(--navy); }
+  .wb-actions{ margin-top:12px; }
+  .wb-btn{ background:#fff; border:1px solid var(--navy); color:var(--navy); border-radius:10px; padding:8px 16px; font-weight:700; font-size:13px; cursor:pointer; }
+  .wb-btn:hover{ background:var(--navy); color:#fff; }
+  .wb-others{ margin-top:18px; }
+  .wb-others summary{ cursor:pointer; font-weight:700; color:var(--muted); font-size:13px; padding:8px 0; }
+  /* modal */
+  .wb-modal{ position:fixed; inset:0; background:rgba(8,26,18,.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:100; }
+  .wb-modal-card{ background:#fff; border-radius:16px; width:100%; max-width:520px; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.3); }
+  .wb-modal-h{ display:flex; align-items:flex-start; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--line2); }
+  .wb-modal-t{ font-weight:800; color:var(--navy); font-size:16px; }
+  .wb-modal-s{ font-size:13px; color:var(--muted); }
+  .wb-x{ background:none; border:0; font-size:24px; line-height:1; color:var(--muted); cursor:pointer; padding:0 4px; }
+  .wb-modal-sub{ padding:12px 18px 0; font-size:13px; color:var(--muted); }
+  .wb-modal-sub b{ color:var(--navy); }
+  .wb-frame{ width:100%; flex:1; min-height:320px; border:0; margin-top:12px; background:#f4f6f5; }
+  .wb-modal-f{ display:flex; align-items:center; justify-content:flex-end; gap:10px; padding:14px 18px; border-top:1px solid var(--line2); flex-wrap:wrap; }
+  .wb-warn-inline{ font-size:12px; color:#8a5a12; margin-right:auto; }
+  .wb-cancel{ background:#fff; border:1px solid var(--line2); color:var(--ink); border-radius:10px; padding:9px 16px; font-weight:700; font-size:13px; cursor:pointer; }
+  .wb-send{ background:var(--green); color:#fff; border:0; border-radius:10px; padding:9px 20px; font-weight:800; font-size:13px; cursor:pointer; }
+  .wb-send:disabled{ background:#b7c6bd; cursor:not-allowed; }
+  .del-body{ padding:16px 18px; }
+  .del-row{ display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--line2); font-size:13px; color:var(--muted); }
+  .del-row b{ color:var(--navy); }
+  .del-hint{ margin:12px 0 10px; font-size:12.5px; color:var(--muted); line-height:1.45; }
+  .del-hint b{ color:var(--navy); }
+  #delConfirmInput{ width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--line2); border-radius:10px; font-size:14px; letter-spacing:.08em; text-transform:uppercase; }
+  #delConfirmInput:focus{ outline:none; border-color:#b0261a; box-shadow:0 0 0 3px rgba(176,38,26,.12); }
+  .del-shake{ animation:delShake .4s; }
+  @keyframes delShake{ 0%,100%{ transform:translateX(0); } 25%{ transform:translateX(-5px); } 75%{ transform:translateX(5px); } }
+  .del-go{ background:#b0261a; color:#fff; border:0; border-radius:10px; padding:9px 20px; font-weight:800; font-size:13px; cursor:pointer; }
+  .del-go:hover{ filter:brightness(1.08); }
+  .del-go:disabled{ background:#d8a39d; cursor:not-allowed; }
+  /* ---- copy buttons + archive ---- */
+  .copy-btn{ font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--green); background:#e7f6ee; border:1px solid #cdeadb; border-radius:6px; padding:1px 6px; margin-left:6px; cursor:pointer; vertical-align:middle; }
+  .copy-btn:hover{ background:#d7f0e3; }
+  .copy-btn.copied{ background:var(--green); color:#fff; border-color:var(--green); }
+  .cust-copyall{ margin:-4px 0 12px; }
+  .copy-all{ font-size:12.5px; font-weight:700; color:#33475a; background:#eef3f7; border:1px solid var(--line2); border-radius:10px; padding:8px 14px; cursor:pointer; }
+  .copy-all:hover{ background:#e3ebf2; }
+  .copy-all.copied{ background:var(--green); color:#fff; border-color:var(--green); }
+  .act-archive{ background:#0b3b3f; color:#fff; }
+  .act-archive:hover{ filter:brightness(1.1); }
+  /* ---- archived orders view ---- */
+  .arch-intro{ color:var(--muted); font-size:13.5px; margin:0 0 14px; }
+  .arch-cust{ background:var(--card); border:1px solid var(--line2); border-radius:16px; margin-bottom:12px; overflow:hidden; }
+  .arch-sum{ display:flex; align-items:center; gap:12px; padding:16px 18px; cursor:pointer; list-style:none; font-size:15px; }
+  .arch-sum::-webkit-details-marker{ display:none; }
+  .arch-sum::before{ content:'\25B8'; color:var(--muted); font-size:12px; transition:transform .15s; }
+  details[open] > .arch-sum::before{ transform:rotate(90deg); }
+  .arch-name{ font-weight:800; color:var(--navy); }
+  .arch-count{ font-weight:700; color:var(--green); background:#e7f6ee; border-radius:999px; padding:2px 10px; font-size:12px; }
+  .arch-spent{ margin-left:auto; color:var(--muted); font-size:13px; font-weight:700; }
+  .arch-cust-detail{ padding:2px 18px 4px; }
+  .arch-cust-detail .cust{ margin-top:0; }
+  .arch-order{ border-top:1px solid var(--line); padding:14px 18px; }
+  .arch-order-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .arch-when{ color:var(--muted); font-size:12px; font-weight:500; }
+  .arch-order-total{ font-weight:800; color:var(--navy); }
+  .arch-order-foot{ display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:12px; color:var(--muted); margin-top:6px; }
+</style>
+</head>
+<body>
+<div id="login" class="login" style="display:none">
+  <form class="login-card" id="loginForm">
+    <h1>NovaPeptides Orders</h1>
+    <p>Enter your dashboard key to view orders.</p>
+    <p class="login-err" id="loginErr"></p>
+    <input type="password" id="keyInput" placeholder="Dashboard key" autocomplete="off" autofocus>
+    <button type="submit">Open dashboard</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <div class="top"><div class="wrap">
+    <div class="brand"><span class="dot"></span> NovaPeptides Orders</div>
+    <div class="top-ind" id="topInd"></div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="refreshBtn">Refresh</button>
+      <button class="btn-ghost" id="logoutBtn">Log out</button>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div id="live"></div>
+    <div class="stats" id="stats"></div>
+    <input id="orderSearch" type="search" placeholder="Search orders by name, reference, email or suburb" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;margin:4px 0 14px;padding:12px 16px;border:1px solid var(--line2);border-radius:12px;font-size:14px;font-family:inherit;background:var(--card);color:var(--ink)">
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.NPFlow;
+  var KEY_STORE = 'np_dash_key';
+  // Embedded dashboard key so the app opens straight in on the phone with no
+  // password prompt. The order API stays key-gated server-side (defence in
+  // depth); this just supplies the key silently. The login form below only
+  // appears as a fallback if this key is ever rotated.
+  var EMBEDDED_KEY = 'npd_b5381ce96a49701a87337d9d';
+  // API base. Same-origin when served by the Nova server (localhost or the Nova
+  // domain); otherwise (e.g. hosted on Vercel) it targets the Nova production
+  // API. Override with ?api=https://... or localStorage np_dash_api.
+  var API = (function () {
+    var h = location.hostname;
+    // On the Nova domain (or localhost) ALWAYS use the same-origin API and wipe any
+    // stale saved override, so the dashboard can never point at a dead endpoint and
+    // fall back to the password screen. This is the instant-access guarantee.
+    if (h === 'localhost' || h === '127.0.0.1' || h.indexOf('novapeptidesaustralia') >= 0) {
+      try { localStorage.removeItem('np_dash_api'); } catch (e) {}
+      return '';
+    }
+    try { var saved = localStorage.getItem('np_dash_api'); if (saved) return saved; } catch (e) {}
+    try { var q = new URLSearchParams(location.search).get('api'); if (q) { try { localStorage.setItem('np_dash_api', q); } catch (e) {} return q.replace(/\/$/, ''); } } catch (e) {}
+    return 'https://www.novapeptidesaustralia.com';
+  })();
+  var key = null, data = null, filter = 'all', retention = null, orderSearch = '';
+
+  var loginEl = document.getElementById('login');
+  var appEl = document.getElementById('app');
+  var loginErr = document.getElementById('loginErr');
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function money(c){ return '$' + ((Number(c)||0)/100).toFixed(2); }
+  function fmtDate(iso){ if(!iso) return ''; try{ var d=new Date(iso); return d.toLocaleString('en-AU',{ day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }); }catch(e){ return iso; } }
+  function lineText(l){ return l.quantity+'x '+l.name+(l.strength?' '+l.strength:'')+(l.isKit?' (Full Kit)':''); }
+
+  function api(method, body){
+    var url = API + '/api/orders';
+    var opts = { method: method, headers: { 'x-orders-key': key } };
+    if (method === 'GET') url += '?key=' + encodeURIComponent(key);
+    else { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body || {}); }
+    return fetch(url, opts).then(function(r){ return r.json().then(function(j){ return { ok:r.ok, status:r.status, j:j }; }); });
+  }
+
+  /* ---- retention / win-back ---- */
+  function retApi(method, body){
+    var url = API + '/api/retention';
+    var opts = { method: method, headers: { 'x-orders-key': key } };
+    if (method === 'GET') url += '?key=' + encodeURIComponent(key);
+    else { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body || {}); }
+    return fetch(url, opts).then(function(r){ return r.json().then(function(j){ return { ok:r.ok, status:r.status, j:j }; }); });
+  }
+  function loadRetention(){
+    return retApi('GET').then(function(res){
+      if(res.ok){ retention = res.j; if(data) render(); }
+    }).catch(function(){});
+  }
+
+  /* ---- reviews (verified-customer review platform) ---- */
+  var reviews = null;
+  function revApi(method, body){
+    var url = API + '/api/reviews';
+    var opts = { method: method, headers: { 'x-orders-key': key } };
+    if (method === 'GET') url += '?key=' + encodeURIComponent(key);
+    else { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body || {}); }
+    return fetch(url, opts).then(function(r){ return r.json().then(function(j){ return { ok:r.ok, status:r.status, j:j }; }); });
+  }
+  function loadReviews(){
+    return revApi('GET').then(function(res){
+      if(res.ok){ reviews = res.j; renderTopIndicators(); if(data) render(); }
+    }).catch(function(){});
+  }
+
+  /* ---- login ---- */
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = document.getElementById('keyInput').value.trim();
+    if(!v){ return; }
+    key = v;
+    loginErr.textContent = 'Checking...';
+    load().then(function(ok){
+      if(ok){ try{ localStorage.setItem(KEY_STORE, key); }catch(e){} loginErr.textContent=''; }
+      else { loginErr.textContent = 'That key was not accepted.'; key=null; }
+    });
+  });
+  document.getElementById('logoutBtn').addEventListener('click', function(){
+    try{ localStorage.removeItem(KEY_STORE); }catch(e){}
+    stopPolling(); key=null; data=null; appEl.hidden=true; loginEl.style.display='flex'; document.getElementById('keyInput').value='';
+  });
+  document.getElementById('refreshBtn').addEventListener('click', function(){ load(); loadSessions(); loadMeta(true); loadRetention(); loadReviews(); });
+
+  function load(){
+    return api('GET').then(function(res){
+      if(!res.ok){ return false; }
+      data = res.j; loginEl.style.display='none'; appEl.hidden=false; render(); renderTopIndicators(); startPolling(); loadRetention(); loadReviews(); return true;
+    }).catch(function(){ return false; });
+  }
+
+  /* ---- live sessions (who's online) ---- */
+  var poller = null;
+  function fmtDur(sec){ sec=Math.max(0,Math.round(sec)); if(sec<60) return sec+'s'; var m=Math.floor(sec/60), s=sec%60; if(m<60) return m+'m'+(s?(' '+s+'s'):''); var h=Math.floor(m/60); return h+'h '+(m%60)+'m'; }
+  var anRange='d7', liveData=null;
+  var RANGE_LABEL={today:'Today',yesterday:'Yesterday',d7:'Last 7 days',d30:'Last 30 days'};
+  function loadSessions(){
+    fetch(API + '/api/sessions?key=' + encodeURIComponent(key), { headers: { 'x-orders-key': key } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ if(j){ liveData=j; renderLive(j); renderTopIndicators(); } }).catch(function(){});
+  }
+  // Top-bar at-a-glance indicators: live visitors + reviews waiting to approve.
+  function renderTopIndicators(){
+    var el=document.getElementById('topInd'); if(!el) return;
+    var online=(liveData && liveData.onlineCount)||0;
+    var pending=(reviews && reviews.pendingCount)||0;
+    var due=(reviews && reviews.dueCount)||0;
+    var cls='ti ti-rev', txt;
+    if(pending>0){ cls+=' ti-alert'; txt='&#9733; '+pending+' review'+(pending===1?'':'s')+' to approve'; }
+    else { txt='&#9733; Reviews'+(due>0?(' &middot; '+due+' due'):''); }
+    el.innerHTML='<span class="ti ti-live" title="Visitors on the site right now"><span class="ti-dot"></span>'+online+' live now</span>'+
+      '<button type="button" class="'+cls+'" data-tab="reviews" title="Open the Reviews tab to approve">'+txt+'</button>';
+  }
+  function shortPath(p){ p=String(p||'/'); if(p==='/'||p==='') return 'home'; return p.replace(/^\//,'').replace(/\.html$/,'').replace(/^shop-/,''); }
+  function fmtAgo(ts){ var s=Math.max(0,Math.round((Date.now()-ts)/1000)); if(s<60) return s+'s'; var m=Math.floor(s/60); if(m<60) return m+'m'; var h=Math.floor(m/60); if(h<24) return h+'h'; return Math.floor(h/24)+'d'; }
+  function actLabel(a){
+    var d=a.detail||{};
+    if(a.type==='page_view') return 'viewed <b>'+esc(shortPath(d.path||a.page))+'</b>';
+    if(a.type==='search') return 'searched <b>"'+esc(d.q||'')+'"</b>';
+    if(a.type==='search_click') return 'opened <b>'+esc(shortPath(d.slug))+'</b> from search';
+    if(a.type==='add_to_cart') return 'added <b>'+esc(d.name||d.id||'item')+'</b> to cart';
+    if(a.type==='begin_checkout') return 'started <b>checkout</b>';
+    if(a.type==='purchase') return 'placed an <b>order</b>'+(d.valueCents?' ('+money(d.valueCents)+')':'');
+    return esc(a.type);
+  }
+  function renderAnalytics(j){
+    var R=j.ranges||{}; var cur=R[anRange]||{};
+    var tabs=['today','yesterday','d7','d30'].map(function(k){ return '<button type="button" class="an-tab'+(anRange===k?' is-on':'')+'" data-an="'+k+'">'+RANGE_LABEL[k]+'</button>'; }).join('');
+    var conv=cur.visitors?(cur.orders/cur.visitors*100):0;
+    var metrics=[
+      ['Visitors',(cur.visitors||0)],['Page views',(cur.pageviews||0)],['Searches',(cur.searches||0)],['Add to cart',(cur.atc||0)],
+      ['Checkouts',(cur.checkouts||0)],['Orders',(cur.orders||0)],['Revenue',money(cur.revenue||0)],['Conversion',(conv<10?conv.toFixed(1):Math.round(conv))+'%']
+    ];
+    var mHtml=metrics.map(function(m){ return '<div class="an-metric"><span class="an-metric-n">'+m[1]+'</span><span class="an-metric-l">'+m[0]+'</span></div>'; }).join('');
+    var ts=(cur.topSearches||[]), tp=(cur.topPages||[]);
+    var tsHtml=ts.length?ts.map(function(x){ return '<div class="an-row"><span class="an-row-k">'+esc(x.term)+'</span><span class="an-row-v">'+x.count+'</span></div>'; }).join(''):'<div class="an-empty">No searches in this range</div>';
+    var tpHtml=tp.length?tp.map(function(x){ return '<div class="an-row"><span class="an-row-k">'+esc(shortPath(x.path))+'</span><span class="an-row-v">'+x.count+'</span></div>'; }).join(''):'<div class="an-empty">No page views in this range</div>';
+    return '<div class="an-card">'+
+      '<div class="an-head"><b>Store detail</b><span class="an-tz">Top searches &amp; pages</span></div>'+
+      '<div class="an-two">'+
+        '<div class="an-col"><div class="an-col-h">Top searches</div>'+tsHtml+'</div>'+
+        '<div class="an-col"><div class="an-col-h">Top pages</div>'+tpHtml+'</div>'+
+      '</div>'+
+    '</div>';
+  }
+  function renderOnline(j){
+    var rows=(j.online||[]).map(function(s){
+      var acts=(s.actions||[]).slice(0,6).map(function(a){ return '<span class="live-act">'+actLabel(a)+'<i>'+fmtAgo(a.ts)+'</i></span>'; }).join('');
+      return '<li class="live-li"><div class="live-li-top"><span class="live-dot"></span><span class="live-page">'+esc(shortPath(s.page))+'</span>'+
+        '<span class="live-meta">'+fmtDur(s.durationSec)+' on site'+(s.ref?' &middot; from '+esc(s.ref):'')+'</span></div>'+
+        (acts?'<div class="live-acts">'+acts+'</div>':'')+'</li>';
+    }).join('');
+    return '<div class="live-card"><div class="live-head">'+
+      '<span class="live-badge">'+(j.onlineCount||0)+' online now</span>'+
+      '<span class="live-recent">'+(j.recentCount||0)+' in the last 30 min</span></div>'+
+      (rows?'<ul class="live-list">'+rows+'</ul>':'<p class="live-empty">No one browsing right now.</p>')+'</div>';
+  }
+  function renderFeed(j){
+    var evs=(j.events||[]).slice(0,30);
+    var rows=evs.map(function(e){ return '<div class="an-feed-row"><span class="an-feed-t">'+fmtAgo(e.ts)+' ago</span><span class="an-feed-x">'+actLabel(e)+'</span></div>'; }).join('');
+    return '<div class="an-card"><div class="an-head"><b>Live activity</b><span class="an-tz">what people are doing</span></div>'+
+      (rows||'<div class="an-empty">No activity yet</div>')+'</div>';
+  }
+  /* ---- Meta ads -------------------------------------------------------
+     Spend/CTR/landing page views come from the Meta Marketing API via the
+     key-gated /api/meta route (the token never leaves the server). Sessions
+     and live store views come from /api/sessions. When Meta cannot be read
+     the ad numbers show UNKNOWN, never zero, so a dead token can never read
+     as "the ads are off". */
+  var metaData=null, metaPoller=null, metaErrShown=false;
+  function loadMeta(force){
+    var url = API + '/api/meta?key=' + encodeURIComponent(key) + (force?'&force=1':'');
+    return fetch(url, { headers: { 'x-orders-key': key } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ if(j){ metaData=j; if(liveData) renderLive(liveData); } })
+      .catch(function(){});
+  }
+  function metaCur(){ return (metaData && metaData.account && metaData.account.currency) || 'AUD'; }
+  function fmtCur(n){
+    n = Number(n)||0;
+    var sym = metaCur()==='AUD' ? 'A$' : (metaCur()==='USD' ? 'US$' : metaCur()+' ');
+    return sym + n.toLocaleString('en-AU',{ minimumFractionDigits: n>=1000?0:2, maximumFractionDigits: n>=1000?0:2 });
+  }
+  function fmtNum(n){ return (Number(n)||0).toLocaleString('en-AU'); }
+  function pct(n){ n=Number(n)||0; return (n<10?n.toFixed(2):n.toFixed(1))+'%'; }
+  function metaTile(label,value,opts){
+    opts=opts||{};
+    return '<div class="'+(opts.lead?'mt-metric lead':'mt-metric')+'">'+
+      '<span class="mt-metric-n'+(opts.unknown?' unknown':'')+'">'+value+'</span>'+
+      '<span class="mt-metric-l">'+label+'</span>'+
+      (opts.sub?'<span class="mt-sub">'+opts.sub+'</span>':'')+'</div>';
+  }
+  function metaStep(label,value,prev,liveTile){
+    /* value and prev are raw numbers, or value is a string such as 'n/a' when
+       the step is not measured. Formatting happens here so a thousands
+       separator can never leak into the ratio maths. */
+    var d='', shown;
+    if(typeof value==='number' && isFinite(value)){
+      shown=fmtNum(value);
+      if(typeof prev==='number' && isFinite(prev) && prev>0){
+        var r=(value/prev)*100;
+        d='<div class="mt-step-d'+(r<70?' drop':'')+'">'+(r<10?r.toFixed(1):Math.round(r))+'% of previous</div>';
+      }
+    } else { shown=String(value==null?'n/a':value); }
+    return '<div class="mt-step'+(liveTile?' live':'')+'"><div class="mt-step-n">'+shown+'</div>'+
+      '<div class="mt-step-l">'+label+'</div>'+d+'</div>';
+  }
+  function metaBanner(j){
+    if(j.status==='not_configured'){
+      return '<div class="mt-banner warn"><b>Meta ad account not connected yet</b>'+
+        'Ad spend, CTR and landing page views stay blank until these Railway variables are set: <code>'+
+        (j.missing||[]).join('</code> <code>')+'</code>. Everything else on this page is live.</div>';
+    }
+    if(j.status==='error'){
+      var e=j.error||{};
+      return '<div class="mt-banner bad"><b>Meta reporting is down, so ad spend is UNKNOWN (not zero)</b>'+
+        esc(e.message||'')+(e.code!=null?' (code '+esc(String(e.code))+(e.subcode!=null?'/'+esc(String(e.subcode)):'')+')':'')+
+        (e.hint?'<br>'+esc(e.hint):'')+'</div>';
+    }
+    if(j.account && j.account.statusCode!==1){
+      return '<div class="mt-banner bad"><b>This ad account is '+esc(j.account.statusLabel)+'</b>'+
+        'Delivery is stopped at Meta. The numbers below are history, not live spend.</div>';
+    }
+    return '';
+  }
+  /* A plain-English performance read for one ad, from its real metrics in the
+     selected range. Heuristic, not a guarantee: a quick "is this ad working"
+     call on link CTR + frequency, with the obvious next step. */
+  function adRead(a){
+    var impr=a.impressions||0, freq=a.frequency||0;
+    var clicks=a.linkClicks||a.clicks||0;
+    var ctr=a.linkCtr || (impr? clicks/impr*100 : 0);
+    if(impr<400) return {t:'Warming up', n:'too little delivery to judge yet', col:'#6b7280'};
+    if(freq>=2.5) return {t:'Fatiguing', n:'seen '+freq.toFixed(1)+'x per person, refresh the creative soon', col:'#b45309'};
+    if(ctr>=3 && freq<2) return {t:'Gaining traction', n:'strong '+ctr.toFixed(1)+'% link CTR on a fresh audience, worth duplicating into a similar ad', col:'#15803d'};
+    if(ctr>=1.5) return {t:'Solid', n:ctr.toFixed(1)+'% link CTR, steady', col:'#2563eb'};
+    return {t:'Weak', n:'low '+ctr.toFixed(1)+'% link CTR, rework or pause', col:'#dc2626'};
+  }
+  function renderMeta(sessions){
+    var j=metaData;
+    if(!j) return '<div class="mt-card"><div class="mt-head"><b>Meta ads</b>'+
+      '<span class="mt-acct">reading the ad account</span></div>'+
+      '<div class="an-empty">Loading spend, CTR and landing page views.</div></div>';
+    var ok=j.status==='ok' && j.ranges && j.ranges[anRange];
+    var t=ok?j.ranges[anRange].totals:null;
+    var r=ok?j.ranges[anRange]:null;
+    var sr=(sessions && sessions.ranges && sessions.ranges[anRange])||{};
+    var onlineNow=(sessions && sessions.onlineCount)||0;
+    var UNK='Unknown';
+    var tabs=['today','yesterday','d7','d30'].map(function(k){
+      return '<button type="button" class="an-tab'+(anRange===k?' is-on':'')+'" data-an="'+k+'">'+RANGE_LABEL[k]+'</button>';
+    }).join('');
+
+    var chip = j.status==='ok'
+      ? '<span class="mt-chip '+(j.account.statusCode===1?'ok':'bad')+'">'+esc(j.account.statusLabel)+'</span>'
+      : '<span class="mt-chip '+(j.status==='error'?'bad':'warn')+'">'+(j.status==='error'?'Not reporting':'Not connected')+'</span>';
+
+    var acct = j.status==='ok'
+      ? esc(j.account.name)+' &middot; '+esc(j.account.id)
+      : (j.accountId?esc(j.accountId):'no account set');
+
+    var tiles=[
+      metaTile('Ad spend', ok?fmtCur(t.spend):UNK, { unknown:!ok }),
+      metaTile('Impressions', ok?fmtNum(t.impressions):UNK, { unknown:!ok, sub: ok&&t.reach?('reach '+fmtNum(t.reach)):'' }),
+      metaTile('Link clicks', ok?fmtNum(t.linkClicks||t.clicks):UNK, { unknown:!ok, sub: ok?('all clicks '+fmtNum(t.clicks)):'' }),
+      metaTile('CTR (link)', ok?pct(t.linkCtr||t.ctr):UNK, { unknown:!ok, sub: ok?('all '+pct(t.ctr)+(t.cpc?(' | CPC '+fmtCur(t.cpc)):'')):'' }),
+      metaTile('Landing page views', ok?(t.noPixelSignal?'Not measured':fmtNum(t.landingPageViews)):UNK,
+        { unknown:!ok, sub: ok?(t.noPixelSignal?'no pixel on the store':(Math.round(t.lpvRate)+'% of link clicks')):'' }),
+      metaTile('Cost per landing page view', ok?(t.landingPageViews?fmtCur(t.costPerLandingPageView):'n/a'):UNK, { unknown:!ok }),
+      metaTile('Store sessions', fmtNum(sr.visitors||0), { sub:'all traffic, not ads only' }),
+      metaTile('Bridged from the lander', fmtNum(sr.advertorialArrivals||0),
+        { sub: (ok && t.landingPageViews && !t.noPixelSignal)
+            ? (Math.round((sr.advertorialArrivals||0)/t.landingPageViews*100)+'% of landing page views')
+            : 'arrivals referred by an advertorial' }),
+      metaTile('Live on site now', String(onlineNow), { lead:true, sub:(sessions&&sessions.recentCount||0)+' in last 30 min' })
+    ].join('');
+
+    var steps='';
+    if(ok){
+      var clicksN=t.linkClicks||t.clicks;
+      steps='<div class="mt-funnel">'+
+        metaStep('Impressions', t.impressions, null)+
+        metaStep('Link clicks', clicksN, t.impressions)+
+        metaStep('Landing page views', t.noPixelSignal?'n/a':t.landingPageViews, clicksN)+
+        metaStep('Bridged to store', (sr.advertorialArrivals||0), t.noPixelSignal?null:t.landingPageViews)+
+        metaStep('Store sessions', (sr.visitors||0), null, true)+
+        metaStep('Add to cart', (sr.atc||0), (sr.visitors||0))+
+        metaStep('Orders', (sr.orders||0), (sr.atc||0))+
+      '</div>';
+    }
+
+    var camps='';
+    if(ok && r.campaigns && r.campaigns.length){
+      var rows=r.campaigns.slice(0,12).map(function(c){
+        return '<tr><td title="'+esc(c.name)+'">'+esc(c.name)+'</td>'+
+          '<td class="hi">'+fmtCur(c.spend)+'</td>'+
+          '<td>'+fmtNum(c.impressions)+'</td>'+
+          '<td>'+fmtNum(c.linkClicks||c.clicks)+'</td>'+
+          '<td>'+pct(c.linkCtr||c.ctr)+'</td>'+
+          '<td>'+(c.noPixelSignal?'n/a':fmtNum(c.landingPageViews))+'</td>'+
+          '<td>'+(c.landingPageViews?fmtCur(c.costPerLandingPageView):'n/a')+'</td>'+
+          '<td>'+(c.noPixelSignal?'n/a':fmtNum(c.purchases))+'</td>'+
+          '<td class="hi">'+(c.noPixelSignal?'n/a':c.roas.toFixed(2)+'x')+'</td></tr>';
+      }).join('');
+      camps='<div class="mt-camp"><div class="mt-camp-h">By campaign, '+RANGE_LABEL[anRange].toLowerCase()+'</div>'+
+        '<div class="mt-camp-wrap"><table class="mt-table"><thead><tr>'+
+        '<th>Campaign</th><th>Spend</th><th>Impr</th><th>Clicks</th><th>CTR</th><th>LPV</th><th>Cost/LPV</th><th>Purch</th><th>ROAS</th>'+
+        '</tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+    } else if (ok) {
+      camps='<div class="mt-camp"><div class="an-empty">No campaign delivery in this range.</div></div>';
+    }
+
+    // Per-ad breakdown: every ad by name with its clicks AND a live performance
+    // read (frequency + a plain-English verdict + a next step), computed from the
+    // real metrics of the selected range, so it updates as the data does.
+    var adsTbl='';
+    if(ok && r.ads && r.ads.length){
+      var adrows=r.ads.slice(0,40).map(function(a){
+        var v=adRead(a);
+        return '<tr><td title="'+esc(a.name||'')+'"><div style="font-weight:600">'+esc(a.name||'(unnamed ad)')+'</div>'+
+            '<div style="font-size:11px;margin-top:2px;color:'+v.col+'">'+v.t+' &middot; '+esc(v.n)+'</div></td>'+
+          '<td class="hi">'+fmtCur(a.spend)+'</td>'+
+          '<td>'+fmtNum(a.impressions)+'</td>'+
+          '<td class="hi">'+fmtNum(a.linkClicks||a.clicks)+'</td>'+
+          '<td>'+pct(a.linkCtr||a.ctr)+'</td>'+
+          '<td>'+(a.frequency?a.frequency.toFixed(1)+'x':'-')+'</td>'+
+          '<td>'+(a.noPixelSignal?'n/a':fmtNum(a.landingPageViews))+'</td></tr>';
+      }).join('');
+      adsTbl='<div class="mt-camp"><div class="mt-camp-h">By ad, '+RANGE_LABEL[anRange].toLowerCase()+'</div>'+
+        '<div class="mt-camp-wrap"><table class="mt-table"><thead><tr>'+
+        '<th>Ad</th><th>Spend</th><th>Impr</th><th>Clicks</th><th>CTR</th><th>Freq</th><th>LPV</th>'+
+        '</tr></thead><tbody>'+adrows+'</tbody></table></div></div>';
+    }
+
+    var foot=[];
+    if(ok){
+      foot.push(esc(j.account.timezone||'')+' account time');
+      if(r) foot.push(r.since+' to '+r.until);
+      if(t.noPixelSignal && (t.linkClicks||t.clicks)) foot.push('Landing page views, purchases and ROAS read n/a because no Meta pixel is firing on the store.');
+    }
+    if(j.dataFetchedAt) foot.push('fetched '+fmtDate(j.dataFetchedAt)+(j.cached?(' (cached '+j.cacheAgeSec+'s)'):''));
+
+    return '<div class="mt-card'+(j.status==='ok'?'':' is-down')+'">'+
+      '<div class="mt-head"><b>Meta ads'+chip+'</b><span class="mt-acct">'+acct+'</span></div>'+
+      metaBanner(j)+
+      steps+camps+adsTbl+
+      (foot.length?'<div class="mt-foot"><span>'+foot.join('</span><span>&middot;</span><span>')+'</span></div>':'')+
+    '</div>';
+  }
+  /* ---- clean KPI hero: the featured tiles, one number per tile with a
+     previous-window delta chip, matching the Pepology board layout. ---- */
+  function heroDelta(now, prev){
+    if(prev==null || !isFinite(Number(prev))) return '';
+    var a=Number(now)||0, b=Number(prev)||0;
+    if(a===0 && b===0) return '';
+    var isNew=(b===0), p=isNew?null:((a-b)/b*100);
+    var up=isNew?true:(a>b), flat=(!isNew && Math.abs(p)<0.5);
+    var cls=flat?'flat':(up?'up':'down');
+    var arrow=(!isNew && !flat)?(up?'▲ ':'▼ '):'';
+    var txt=isNew?'new':(flat?'flat':((up?'+':'')+((p>=100||p<=-100)?Math.round(p):p.toFixed(1))+'%'));
+    return '<span class="kpi-delta '+cls+'">'+arrow+txt+'</span>';
+  }
+  function hPct(n,dec){ n=Number(n)||0; return (n>=100?Math.round(n):n.toFixed(dec==null?1:dec))+'%'; }
+  function heroTile(label,val,o){
+    o=o||{};
+    return '<div class="kpi'+(o.accent?' accent':'')+'">'+
+      '<div class="kpi-label">'+label+'</div>'+
+      '<div class="kpi-row"><span class="kpi-val'+(o.wordy?' wordy':'')+'">'+val+'</span>'+(o.delta||'')+'</div>'+
+      (o.sub?'<div class="kpi-sub">'+o.sub+'</div>':'')+'</div>';
+  }
+  function renderHero(sessions){
+    var range=anRange;
+    var S=(sessions && sessions.ranges)||{}, s=S[range]||{};
+    var prev=(S.prev && S.prev[range])||null;
+    var frac=(typeof S.dayElapsedFrac==='number')?S.dayElapsedFrac:1;
+    function pv(f){ if(!prev) return null; var v=prev[f]; if(v==null) return null; return (range==='today'? v*frac : v); }
+    var visits=Number(s.visitors)||0;
+    var mj=metaData, mok=mj && mj.status==='ok' && mj.ranges && mj.ranges[range] && mj.ranges[range].totals;
+    var spend=mok?mj.ranges[range].totals.spend:null;
+    var mPrev=(mj && mj.status==='ok' && mj.ranges && mj.ranges.yesterday && range==='today')?mj.ranges.yesterday.totals.spend:null;
+    if(range==='today' && mPrev!=null) mPrev=mPrev*frac;
+    var metaVisits=Number(s.advertorialArrivals)||0;
+    var spendSub=(spend==null)?'Meta account not readable yet':(metaVisits?(fmtCur(spend/metaVisits)+' per Meta visit'):'No Meta visits recorded in this range');
+    var tabs=['today','yesterday','d7','d30'].map(function(k){
+      return '<button type="button" class="an-tab'+(range===k?' is-on':'')+'" data-an="'+k+'">'+RANGE_LABEL[k]+'</button>'; }).join('');
+    var tiles=[
+      heroTile('Ad spend', spend==null?'Not connected':fmtCur(spend), { accent:true, wordy:(spend==null), delta: spend==null?'':heroDelta(spend,mPrev), sub:spendSub }),
+      heroTile('Visits from landing pages (blended)', fmtNum(metaVisits), { delta:heroDelta(metaVisits,pv('advertorialArrivals')), sub: visits?(hPct(metaVisits/visits*100,0)+' of all visits, every advertorial'):'arrivals from an advertorial' }),
+      heroTile('Website visitors', fmtNum(s.uniqueVisitors||0), { delta:heroDelta(s.uniqueVisitors,pv('uniqueVisitors')), sub:(fmtNum(s.newVisitors||0)+' new, '+fmtNum(s.returning||0)+' returning') }),
+      heroTile('Visits', fmtNum(visits), { delta:heroDelta(visits,pv('visitors')), sub:(fmtNum(s.pageviews||0)+' page views') }),
+      heroTile('Added to cart', fmtNum(s.atc||0), { delta:heroDelta(s.atc,pv('atc')), sub: visits?(hPct((s.atc||0)/visits*100)+' of visits'):'add to cart taps' }),
+      heroTile('Opened WhatsApp', fmtNum(s.whatsapp||0), { delta:heroDelta(s.whatsapp,pv('whatsapp')), sub: visits?(hPct((s.whatsapp||0)/visits*100)+' of visits'):'taps on a WhatsApp button' }),
+      heroTile('Sales', fmtNum(s.orders||0), { accent:true, delta:heroDelta(s.orders,pv('orders')), sub: visits?(hPct((s.orders||0)/visits*100)+' of visits'):'orders placed' }),
+      heroTile('Revenue', money(s.revenue||0), { accent:true, delta:heroDelta(s.revenue,pv('revenue')), sub:(s.orders?(money((s.revenue||0)/s.orders)+' avg order'):'from placed orders') })
+    ].join('');
+    var foot=(range==='today')
+      ? 'Green and red compare with yesterday, cut to the same point in the day so a part day is never measured against a whole one.'
+      : 'Green and red compare with the previous '+RANGE_LABEL[range].toLowerCase()+'.';
+    return '<div class="kpi-card">'+
+      '<div class="kpi-head"><b>Overview</b><span class="an-tz">Brisbane time</span></div>'+
+      '<div class="an-tabs">'+tabs+'</div>'+
+      '<div class="kpi-grid">'+tiles+'</div>'+
+      '<div class="kpi-foot">'+foot+'</div></div>';
+  }
+  /* ---- traffic avenues: where sessions actually come from, split out of the
+     headline so the main tiles stay clean. Landing pages + Facebook/Instagram +
+     Direct are the Meta funnel; Google + ChatGPT are the only organic sources. ---- */
+  function renderChannels(sessions){
+    var s=(sessions && sessions.ranges && sessions.ranges[anRange])||{};
+    var ch=s.channels||{};
+    var visits=Number(s.visitors)||0;
+    var DEFS=[
+      { k:'landingPage', label:'Landing pages', color:'#157a42' },
+      { k:'meta', label:'Facebook / Instagram', color:'#3b5bb5' },
+      { k:'direct', label:'Direct', color:'#7f9488' },
+      { k:'google', label:'Google', color:'#c79a1e' },
+      { k:'chatgpt', label:'ChatGPT', color:'#10a37f' },
+      { k:'other', label:'Other', color:'#aebbb2' }
+    ];
+    var rows=DEFS.map(function(d){ return { d:d, n:Number(ch[d.k])||0 }; }).filter(function(r){ return r.n>0; }).sort(function(a,b){ return b.n-a.n; });
+    var max=rows.reduce(function(m,r){ return Math.max(m,r.n); },0)||1;
+    var body=rows.length? rows.map(function(r){
+      var pct=visits?(r.n/visits*100):0;
+      return '<div class="av-row"><div class="av-label"><span class="av-dot" style="background:'+r.d.color+'"></span>'+r.d.label+'</div>'+
+        '<div class="av-bar"><i style="width:'+Math.max(3,Math.round(r.n/max*100))+'%;background:'+r.d.color+'"></i></div>'+
+        '<div class="av-val">'+fmtNum(r.n)+'<small>'+(pct<10?pct.toFixed(1):Math.round(pct))+'% of visits</small></div></div>';
+    }).join('') : '<div class="an-empty">No sessions in this range yet.</div>';
+    return '<div class="av-card"><div class="av-head"><b>Traffic avenues</b><span>where sessions come from &middot; '+RANGE_LABEL[anRange].toLowerCase()+'</span></div>'+
+      body+
+      '<div class="av-note">Landing pages, Facebook / Instagram and Direct are all your Meta funnel (Direct is an ad click whose referrer was stripped in transit), which is why the headline tile counts them together as landing-page traffic. Google and ChatGPT are the only genuinely organic visits.</div></div>';
+  }
+  /* ---- Google searches: the ACTUAL terms people typed to find the store, from
+     Search Console (Google hides them from the organic referrer, so this is the
+     only real source). Aggregated, never per-visitor. ---- */
+  var gscData=null, gscLoaded=false;
+  function loadSearchConsole(){
+    fetch(API + '/api/search-console?key=' + encodeURIComponent(key), { headers: { 'x-orders-key': key } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ gscData=j; gscLoaded=true; if(liveData) renderLive(liveData); })
+      .catch(function(){ gscLoaded=true; });
+  }
+  function renderSearchTerms(){
+    var head='<div class="av-card"><div class="av-head"><b>Google searches</b><span>what people typed to find you &middot; Search Console</span></div>';
+    if(!gscLoaded) return head+'<div class="an-empty">Loading search terms&hellip;</div></div>';
+    var g=gscData||{};
+    if(g.configured===false){
+      return head+'<div class="gsc-note">Not connected yet. Google hides the search term from organic visits, so Search Console is the only place to get it. Once a service account is added to the property and its key is set on the server, the exact terms appear here.</div></div>';
+    }
+    if(g.error){
+      return head+'<div class="gsc-note">Connected, but Google returned: <code>'+esc(g.error)+'</code><br><small>If the service account was just added to '+esc(g.property||'the property')+', give it a few minutes and refresh.</small></div></div>';
+    }
+    var rows=(g.queries||[]);
+    if(!rows.length) return head+'<div class="an-empty">No search clicks recorded for '+esc(g.startDate||'')+' to '+esc(g.endDate||'')+' yet.</div></div>';
+    var tot=g.totals||{clicks:0,impressions:0};
+    return head+
+      '<div class="gsc-range">'+esc(g.startDate||'')+' &rarr; '+esc(g.endDate||'')+' &middot; '+fmtNum(tot.clicks)+' clicks &middot; '+fmtNum(tot.impressions)+' impressions</div>'+
+      '<table class="gsc-tbl"><thead><tr><th>Search term</th><th>Clicks</th><th>Impr.</th><th>Pos.</th></tr></thead><tbody>'+
+      rows.slice(0,25).map(function(r){
+        return '<tr><td class="gsc-q">'+esc(r.query)+'</td><td>'+fmtNum(r.clicks)+'</td><td>'+fmtNum(r.impressions)+'</td><td>'+(r.position?r.position.toFixed(1):'&ndash;')+'</td></tr>';
+      }).join('')+'</tbody></table>'+
+      '<div class="av-note">These are aggregated by Google &middot; a term is tied to a day, not an individual session. Very rare queries are hidden by Google for privacy, and data lags about 2 days.</div></div>';
+  }
+  function renderLive(j){
+    var el=document.getElementById('live'); if(!el) return;
+    el.innerHTML=renderHero(j)+renderMeta(j)+renderChannels(j)+renderSearchTerms()+renderAnalytics(j)+renderOnline(j)+renderFeed(j);
+    [].forEach.call(el.querySelectorAll('.an-tab'), function(b){ b.onclick=function(){ anRange=b.getAttribute('data-an'); if(liveData) renderLive(liveData); }; });
+  }
+  function startPolling(){
+    loadSessions(); loadMeta(false); loadSearchConsole();
+    if(poller) clearInterval(poller); poller=setInterval(loadSessions, 10000);
+    /* Meta insights move slowly and the server caches for 5 minutes, so there
+       is nothing to gain from polling the ad account faster than that. */
+    if(metaPoller) clearInterval(metaPoller); metaPoller=setInterval(function(){ loadMeta(false); }, 300000);
+  }
+  function stopPolling(){
+    if(poller){ clearInterval(poller); poller=null; }
+    if(metaPoller){ clearInterval(metaPoller); metaPoller=null; }
+    metaData=null;
+    var el=document.getElementById('live'); if(el) el.innerHTML='';
+  }
+
+  /* ---- render ---- */
+  function render(){
+    if(!data){ return; }
+    // NICKCEO code tracking: every order placed with the code + its revenue.
+    var nickOrders = (data.orders || []).filter(function(o){ return String((o.order && o.order.code) || '').toUpperCase() === 'NICKCEO'; });
+    var nickRev = nickOrders.reduce(function(s,o){ return s + (Number(o.order.totalCents) || 0); }, 0);
+    var stats = document.getElementById('stats');
+    stats.innerHTML =
+      statCard('Orders', data.count) +
+      statCard('Open', data.openCount) +
+      statCard('Revenue placed', money(data.revenueCents)) +
+      statCard('NICKCEO · ' + money(nickRev) + ' rev', nickOrders.length);
+
+    var isArch = function(o){ return !!(o.flow && o.flow.archived); };
+    var active = data.orders.filter(function(o){ return !isArch(o); });
+    var archived = data.orders.filter(isArch);
+    var needsAttn = active.filter(function(o){ return o.exceptions && o.exceptions.length; }).length;
+    var shippedN = active.filter(function(o){ return o.stage==='dispatched'; }).length;
+    var deliveredN = active.filter(function(o){ return o.stage==='delivered'; }).length;
+    var tabs = [
+      { k:'all', label:'All ('+active.length+')' },
+      { k:'attention', label:'Needs attention', badge: needsAttn },
+      { k:'open', label:'Open' },
+      { k:'shipped', label:'Shipped ('+shippedN+')' },
+      { k:'delivered', label:'Delivered ('+deliveredN+')' },
+      { k:'nickceo', label:'NICKCEO ('+nickOrders.length+')' },
+      { k:'archived', label:'Archived orders ('+archived.length+')' },
+      { k:'winback', label:'Win-back', badge: (retention ? retention.dueCount : 0) },
+      { k:'reviews', label:'Reviews', badge: (reviews ? (reviews.pendingCount + reviews.dueCount) : 0) },
+    ];
+    document.getElementById('tabs').innerHTML = tabs.map(function(t){
+      return '<button class="tab'+(filter===t.k?' active':'')+'" data-tab="'+t.k+'">'+esc(t.label)+(t.badge?'<span class="badge">'+t.badge+'</span>':'')+'</button>';
+    }).join('') +
+      '<button class="tab" data-sync title="Check Starshippit now and auto-mark delivered orders" style="margin-left:auto;background:#0b3b3f;color:#fff;border-color:#0b3b3f">↻ Sync deliveries</button>' +
+      '<span id="syncNote" style="font-size:12px;color:#5b7167;align-self:center;margin-left:8px"></span>';
+
+    var list = document.getElementById('list');
+
+    // A search query overrides the tabs and looks across EVERY order (active AND
+    // archived/delivered) by name, reference, email, phone or suburb, so any order
+    // is findable, even once it has been delivered and auto-archived.
+    var q = (orderSearch || '').trim().toLowerCase();
+    if(q){
+      var srows = (data.orders || []).filter(function(o){
+        var c = o.order.customer || {};
+        var hay = [c.name, o.order.reference, c.email, c.phone, c.suburb, c.state, c.postcode, (o.order.code||'')].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      list.innerHTML = srows.length ? srows.map(orderCard).join('') : '<div class="empty">No orders match "'+esc(q)+'".</div>';
+      return;
+    }
+
+    if(filter==='winback'){ renderWinback(); return; }
+    if(filter==='reviews'){ renderReviews(); return; }
+    if(filter==='archived'){ renderArchived(archived); return; }
+
+    var rows = active.filter(function(o){
+      if(filter==='attention') return o.exceptions && o.exceptions.length;
+      if(filter==='open') return o.stage!=='dispatched' && o.stage!=='delivered';
+      if(filter==='shipped') return o.stage==='dispatched';
+      if(filter==='delivered') return o.stage==='delivered';
+      if(filter==='nickceo') return String((o.order && o.order.code) || '').toUpperCase() === 'NICKCEO';
+      return true;
+    });
+    if(!rows.length){ list.innerHTML = '<div class="empty">No orders'+(q?' match "'+esc(q)+'".':(filter==='all'?' yet. Place a test order from the shop to see it here.':' in this view.'))+'</div>'; return; }
+    list.innerHTML = rows.map(orderCard).join('');
+  }
+  // Live order search: re-render the board as they type. The input is static
+  // markup (never re-rendered), so focus and the typed value are preserved.
+  (function(){
+    var el = document.getElementById('orderSearch');
+    if(el){ el.addEventListener('input', function(){ orderSearch = el.value || ''; if(data) render(); }); }
+  })();
+  function statCard(k,v){ return '<div class="stat"><div class="stat-k">'+esc(k)+'</div><div class="stat-v">'+esc(v)+'</div></div>'; }
+
+  /* ---- reviews: invites, moderation, published ---- */
+  function revStars(n){ n=Math.max(0,Math.min(5,Math.round(n||0))); var s=''; for(var i=1;i<=5;i++){ s+='<span style="color:'+(i<=n?'#f5a623':'#d0d7d3')+'">★</span>'; } return '<span style="font-size:15px;letter-spacing:1px">'+s+'</span>'; }
+  function reviewLink(token){ return API + '/api/review?t=' + token; }
+  function renderReviews(){
+    var list = document.getElementById('list');
+    if(!reviews){ list.innerHTML = '<div class="empty">Loading reviews…</div>'; loadReviews(); return; }
+    var eligible = reviews.eligible || [];
+    var due = eligible.filter(function(x){ return x.due; });
+    var awaiting = eligible.filter(function(x){ return x.invitedAt && !x.reviewedAt; });
+    var all = reviews.reviews || [];
+    var pending = all.filter(function(r){ return r.status==='pending'; });
+    var published = all.filter(function(r){ return r.status==='approved'; });
+    var cs = reviews.codeStats || {};
+
+    var head = '<div class="rv-head">'+
+      statCard('Invites due', due.length) +
+      statCard('Awaiting review', awaiting.length) +
+      statCard('Pending approval', pending.length) +
+      statCard('Published', published.length) +
+      statCard('Codes issued', (cs.issued||0)) +
+      statCard('Codes redeemed', (cs.redeemed||0)) +
+      '</div>';
+    if(!reviews.emailConfigured){
+      head += '<div class="wb-warn"><b>Email isn\'t wired up yet.</b> Add <code>RESEND_API_KEY</code> and <code>RESEND_FROM</code> (e.g. reviews@novapeptidesaustralia.com) on the server to auto-send invites. You can still copy a review link below and send it yourself.</div>';
+    }
+    head += '<div style="margin:10px 0 4px"><button class="tab" data-rv-sendall style="background:#0b3b3f;color:#fff;border-color:#0b3b3f">Send all '+due.length+' due invite'+(due.length===1?'':'s')+' now</button>'+
+      ' <span style="font-size:12px;color:#5b7167">Invites auto-send '+(reviews.inviteDelayDays)+' days after delivery. '+(reviews.codePercent)+'% single-use code issued on submit.</span></div>';
+
+    // One-time back-fill: invite EVERY past customer now (ignores the 14-day gate).
+    var backfill = eligible.filter(function(x){ return x.email && !x.invitedAt && !x.reviewedAt && !x.unsubscribed; }).length;
+    if(backfill>0){
+      head += '<div style="margin:8px 0 4px;padding:12px 14px;border:1px solid #bfe6cd;background:#f6fbf8;border-radius:12px">'+
+        '<button class="tab" data-rv-sendallnow style="background:#127a3f;color:#fff;border-color:#127a3f">Send review invites to all '+backfill+' past customers now</button>'+
+        ' <span style="font-size:12px;color:#5b7167">One time. Emails every past customer straight away (skips the 14-day wait); the flywheel then handles fresh orders. Needs the sending domain verified first, or they will bounce.</span></div>';
+    }
+
+    head += requestReviewBlock();
+
+    var dueHtml = '<h3 class="rv-h">Invites due ('+due.length+')</h3>';
+    if(!due.length){ dueHtml += '<div class="empty" style="padding:14px">No invites due. Delivered orders appear here '+(reviews.inviteDelayDays)+' days after delivery.</div>'; }
+    else dueHtml += due.map(function(x){
+      var prods = (x.products||[]).map(function(p){ return esc(p.name); }).join(', ');
+      return '<div class="rv-card"><div class="rv-row"><div><b>'+esc(x.reference)+'</b> · '+esc(x.name||'(no name)')+' · delivered '+x.daysSinceDelivered+'d ago</div>'+
+        '<div class="rv-acts"><button class="act" data-rv-send="'+esc(x.reference)+'">Send invite</button>'+
+        '<button class="act" data-copy="'+esc(reviewLink(x.token))+'">Copy link</button></div></div>'+
+        '<div class="rv-sub">'+esc(prods)+'</div></div>';
+    }).join('');
+
+    var pendHtml = '<h3 class="rv-h">Pending approval ('+pending.length+')</h3>';
+    if(!pending.length){ pendHtml += '<div class="empty" style="padding:14px">Nothing waiting. Submitted reviews land here for a quick check before they publish.</div>'; }
+    else pendHtml += pending.map(reviewCard).join('');
+
+    var pubHtml = '<h3 class="rv-h">Published ('+published.length+')</h3>';
+    if(!published.length){ pubHtml += '<div class="empty" style="padding:14px">No published reviews yet.</div>'; }
+    else pubHtml += published.map(reviewCard).join('');
+
+    list.innerHTML = head + dueHtml + pendHtml + pubHtml;
+  }
+  function reviewCard(r){
+    var who = r.anonymous ? 'Anonymous' : (r.displayName || 'Anonymous');
+    var photo = r.photo ? '<a href="'+API+'/api/review/photo?id='+encodeURIComponent(r.photo)+'" target="_blank"><img src="'+API+'/api/review/photo?id='+encodeURIComponent(r.photo)+'" alt="photo" style="max-width:90px;max-height:90px;border-radius:8px;border:1px solid #dfe6e2;margin-top:8px"></a>' : '';
+    var acts = r.status==='pending'
+      ? '<button class="act act-approve" data-rv-approve="'+esc(r.id)+'" style="background:#127a3f;color:#fff;border-color:#127a3f">Approve</button>'+
+        '<button class="act" data-rv-reject="'+esc(r.id)+'">Reject</button>'
+      : '<button class="act" data-rv-unpublish="'+esc(r.id)+'">Unpublish</button>';
+    acts += '<button class="act" data-rv-delete="'+esc(r.id)+'" title="Delete permanently" style="color:#b0261a">Delete</button>';
+    return '<div class="rv-card"><div class="rv-row"><div>'+revStars(r.rating)+' <b>'+esc(who)+'</b> · <span style="color:#5b7167">'+esc(r.productName||'')+'</span> · '+esc(fmtDate(r.createdAt))+'</div>'+
+      '<div class="rv-acts">'+acts+'</div></div>'+
+      (r.title?'<div class="rv-title"><b>'+esc(r.title)+'</b></div>':'')+
+      (r.body?'<div class="rv-sub">'+esc(r.body)+'</div>':'')+ photo +
+      '</div>';
+  }
+  function rvAction(action, extra, el){
+    if(el){ el.disabled=true; }
+    return revApi('POST', Object.assign({ action: action }, extra||{})).then(function(res){
+      loadReviews();
+      return res;
+    }).catch(function(){ if(el) el.disabled=false; });
+  }
+
+  /* ---- "Request a review" tool: email + product -> a real review link ---- */
+  function requestReviewBlock(){
+    var products = (reviews && reviews.products) || [];
+    var manual = (reviews && reviews.manual) || [];
+    var emailOn = reviews && reviews.emailConfigured;
+    var opts = products.map(function(p){ return '<option value="'+esc(p.slug)+'">'+esc(p.name)+'</option>'; }).join('');
+    var help = emailOn
+      ? 'We email them the review form. The link also appears below so you can send it yourself (WhatsApp, SMS, DM) if you prefer.'
+      : 'Email isn\'t wired up yet, so we generate the review link for you to send yourself (WhatsApp, SMS, DM). Once a domain is verified it will also email automatically.';
+    var form = '<div class="rv-card" style="border-color:#bfe6cd;background:#f6fbf8">'+
+      '<h3 class="rv-h" style="margin-top:0">Request a review</h3>'+
+      '<div class="rv-sub" style="margin-bottom:12px">Retarget a past customer (including everyone from the old ordering system). Enter their email, pick what they bought, and we mint a genuine, single-use review link that bakes straight into the website once you approve it. '+esc(help)+'</div>'+
+      '<div class="rvreq-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+
+        '<label style="font-size:12px;font-weight:700;color:#0b3b3f">Customer email<input id="rvReqEmail" type="email" placeholder="name@email.com" style="width:100%;margin-top:4px;padding:9px 10px;border:1.5px solid #cfe0d8;border-radius:9px;font-size:14px"></label>'+
+        '<label style="font-size:12px;font-weight:700;color:#0b3b3f">First name (optional)<input id="rvReqName" type="text" placeholder="Sarah" style="width:100%;margin-top:4px;padding:9px 10px;border:1.5px solid #cfe0d8;border-radius:9px;font-size:14px"></label>'+
+        '<label style="font-size:12px;font-weight:700;color:#0b3b3f;grid-column:1/3">Product they bought<select id="rvReqProduct" style="width:100%;margin-top:4px;padding:9px 10px;border:1.5px solid #cfe0d8;border-radius:9px;font-size:14px;background:#fff">'+opts+'</select></label>'+
+      '</div>'+
+      '<button class="tab" data-rv-request style="margin-top:12px;background:#127a3f;color:#fff;border-color:#127a3f">'+(emailOn?'Send review request':'Create review link')+'</button>'+
+      '<div id="rvReqResult" style="margin-top:12px"></div>';
+    var log = '';
+    if(manual.length){
+      log = '<div style="margin-top:16px"><div style="font-size:12px;font-weight:800;letter-spacing:.03em;color:#5b7167;text-transform:uppercase;margin-bottom:8px">Review requests sent ('+manual.length+')</div>'+
+        manual.map(function(m){
+          var status = m.reviewedAt ? '<span style="color:#127a3f;font-weight:700">✓ Reviewed</span>' : (m.invitedAt ? '<span style="color:#0b6ea8">Emailed</span>' : '<span style="color:#8a6d00">Link ready</span>');
+          return '<div class="rv-row" style="border-top:1px solid #e7efeb;padding:8px 0"><div><b>'+esc(m.to)+'</b>'+(m.name?' · '+esc(m.name):'')+' · <span style="color:#5b7167">'+esc(m.productName||'')+'</span> · '+status+'</div>'+
+            '<div class="rv-acts">'+(m.reviewedAt?'':'<button class="act" data-copy="'+esc(m.formUrl)+'">Copy link</button>')+
+            '<button class="act" data-rv-delreq="'+esc(m.id)+'" title="Delete this request link" style="color:#b0261a">Delete</button></div></div>';
+        }).join('')+'</div>';
+    }
+    return form + log + '</div>';
+  }
+  function submitReviewRequest(btn){
+    var emailEl = document.getElementById('rvReqEmail');
+    var nameEl = document.getElementById('rvReqName');
+    var prodEl = document.getElementById('rvReqProduct');
+    var out = document.getElementById('rvReqResult');
+    var email = (emailEl && emailEl.value || '').trim();
+    if(!/.+@.+\..+/.test(email)){ if(out) out.innerHTML = '<div class="wb-warn">Enter a valid email address.</div>'; return; }
+    var payload = { action:'requestReview', to: email, name:(nameEl&&nameEl.value||'').trim(), productSlug:(prodEl&&prodEl.value||'store') };
+    btn.disabled = true; var label = btn.textContent; btn.textContent = 'Working…';
+    revApi('POST', payload).then(function(res){
+      btn.disabled = false; btn.textContent = label;
+      var j = res.j || {};
+      if(!res.ok || !j.ok){ if(out) out.innerHTML = '<div class="wb-warn">Could not create the request. '+esc((j&&j.message)||(j&&j.error)||'Try again.')+'</div>'; return; }
+      var sentLine = j.sent
+        ? '<div style="color:#127a3f;font-weight:700;margin-bottom:6px">✓ Emailed to '+esc(j.to)+'</div>'
+        : '<div style="color:#8a6d00;font-weight:700;margin-bottom:6px">Link created for '+esc(j.to)+' (email not sent yet'+(j.error?': '+esc(j.error):'')+'). Copy it below and send it to them.</div>';
+      if(out) out.innerHTML = '<div class="rv-card" style="border-color:#bfe6cd;background:#fff">'+sentLine+
+        '<div class="rv-sub" style="margin-bottom:6px">Review link for <b>'+esc(j.productName||'')+'</b>:</div>'+
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code style="font-size:12px;background:#eef7f1;border:1px solid #cfe0d8;border-radius:8px;padding:8px 10px;word-break:break-all;flex:1;min-width:200px">'+esc(j.formUrl)+'</code>'+
+        '<button class="act" data-copy="'+esc(j.formUrl)+'" style="background:#127a3f;color:#fff;border-color:#127a3f">Copy link</button></div></div>';
+      if(emailEl) emailEl.value=''; if(nameEl) nameEl.value='';
+      // Silent refresh of counts + manual-log data, WITHOUT re-rendering (which
+      // would wipe the result box the operator needs to copy).
+      revApi('GET').then(function(r2){ if(r2.ok){ reviews = r2.j; renderTopIndicators(); } });
+    }).catch(function(){ btn.disabled=false; btn.textContent=label; if(out) out.innerHTML='<div class="wb-warn">Network error. Try again.</div>'; });
+  }
+
+  /* ---- archived orders: a permanent record, grouped per customer ---- */
+  function custKey(c){ c=c||{}; return String(c.email||'').trim().toLowerCase() || (F.toE164(c.phone)||'') || String(c.name||'').trim().toLowerCase() || '?'; }
+  function recentArch(orders){ return orders.reduce(function(m,o){ var a=(o.flow&&o.flow.archived)||''; return a>m?a:m; },''); }
+  function renderArchived(archived){
+    var list = document.getElementById('list');
+    archived = archived || (data.orders||[]).filter(function(o){ return o.flow && o.flow.archived; });
+    if(!archived.length){ list.innerHTML = '<div class="empty">No archived orders yet. When an order is delivered, press <b>Archive order</b> on it and it is filed here, grouped by customer.</div>'; return; }
+    var groups = {};
+    archived.forEach(function(o){ var k=custKey(o.order.customer); (groups[k]=groups[k]||[]).push(o); });
+    var keys = Object.keys(groups).sort(function(a,b){ return String(recentArch(groups[b])).localeCompare(String(recentArch(groups[a]))); });
+    list.innerHTML = '<div class="arch-intro">'+archived.length+' archived order'+(archived.length===1?'':'s')+' across '+keys.length+' customer'+(keys.length===1?'':'s')+'. Click a customer to see everything they have ordered and when.</div>' +
+      keys.map(function(k){ return archCustomer(groups[k]); }).join('');
+  }
+  function archCustomer(orders){
+    orders = orders.slice().sort(function(a,b){ return String(b.order.placedAt||'').localeCompare(String(a.order.placedAt||'')); });
+    var c = orders[0].order.customer || {};
+    var addr = [c.address,c.suburb,c.state,c.postcode].filter(Boolean).join(', ');
+    var spent = orders.reduce(function(s,o){ return s+(Number(o.order.totalCents)||0); },0);
+    var n = orders.length;
+    var head = '<summary class="arch-sum"><span class="arch-name">'+esc(c.name||'(no name)')+'</span>'+
+      '<span class="arch-count">'+n+' order'+(n===1?'':'s')+'</span>'+
+      '<span class="arch-spent">'+money(spent)+' total</span></summary>';
+    var det = '<div class="arch-cust-detail"><div class="cust">'+
+        cell('Name', esc(c.name), c.name) +
+        cell('Contact number', c.phone?esc(c.phone):'<span style="color:#b4690e">none</span>', c.phone) +
+        cell('Email', c.email?esc(c.email):'', c.email) +
+        cell('Address', esc(addr), addr) +
+      '</div><div class="cust-copyall"><button class="copy-all" type="button" data-copy="'+esc(custBlock(orders[0].order))+'">Copy all details</button></div></div>';
+    var rows = orders.map(function(o){
+      var ord=o.order;
+      var lines=(ord.lines||[]).map(function(l){ return '<li><span>'+esc(l.quantity+'x '+l.name+(l.strength?' '+l.strength:''))+(l.isKit?'<span class="kit">Full Kit</span>':'')+'</span><span>'+money(l.lineCents)+'</span></li>'; }).join('');
+      return '<div class="arch-order">'+
+        '<div class="arch-order-head"><div><b>'+esc(ord.reference)+'</b> <span class="arch-when">placed '+esc(fmtDate(ord.placedAt))+'</span></div>'+
+          '<div class="arch-order-total">'+money(ord.totalCents)+'</div></div>'+
+        '<ul class="lines">'+lines+'</ul>'+
+        '<div class="arch-order-foot"><span>Archived '+esc(fmtDate(o.flow.archived))+'</span>'+
+          '<button class="act act-undo" type="button" data-unarchive="'+esc(ord.reference)+'">Restore to board</button></div>'+
+      '</div>';
+    }).join('');
+    return '<details class="arch-cust">'+head+det+rows+'</details>';
+  }
+
+  /* ---- win-back view ---- */
+  function daysLabel(n){ if(n==null) return 'n/a'; if(n===0) return 'today'; return n+' day'+(n===1?'':'s')+' ago'; }
+  function renderWinback(){
+    var list = document.getElementById('list');
+    if(!retention){ list.innerHTML = '<div class="loading">Loading customers…</div>'; return; }
+    var cust = retention.customers || [];
+    var due = cust.filter(function(x){ return x.due; });
+    var others = cust.filter(function(x){ return !x.due; });
+    var warn = retention.emailConfigured ? '' :
+      '<div class="wb-warn"><b>Email isn\'t wired up yet.</b> Add <code>RESEND_API_KEY</code> and <code>RESEND_FROM</code> on the server to send. You can still preview any email below.</div>';
+    var head = '<div class="wb-head"><div><b>'+due.length+'</b> customer'+(due.length===1?'':'s')+' overdue, no order in '+retention.windowDays+'+ days</div>'+
+      (due.length ? '<button class="wb-all" data-wb-all>Review &amp; send all ('+due.length+')</button>' : '')+'</div>';
+    var dueHtml = due.length ? due.map(winbackCard).join('') :
+      '<div class="empty">No customers are overdue right now.</div>';
+    var othersHtml = others.length ?
+      '<details class="wb-others"><summary>'+others.length+' other customer'+(others.length===1?'':'s')+' (active or already contacted)</summary>'+others.map(winbackCard).join('')+'</details>' : '';
+    list.innerHTML = warn + head + dueHtml + othersHtml;
+  }
+  function winbackCard(cu){
+    var status = cu.unsubscribed ? '<span class="wb-badge wb-unsub">Unsubscribed</span>'
+      : cu.due ? '<span class="wb-badge wb-due">Overdue</span>'
+      : cu.contactedAt ? '<span class="wb-badge wb-done">Emailed '+esc(fmtDate(cu.contactedAt))+'</span>'
+      : '<span class="wb-badge wb-ok">Active</span>';
+    return '<div class="wb-card">'+
+      '<div class="wb-top"><div><div class="wb-name">'+esc(cu.name||'(no name)')+'</div><div class="wb-email">'+esc(cu.email)+'</div></div>'+status+'</div>'+
+      '<div class="wb-meta"><span>Last order <b>'+daysLabel(cu.daysSince)+'</b></span><span>Orders <b>'+cu.orderCount+'</b></span><span>Spent <b>'+money(cu.totalCents)+'</b></span></div>'+
+      (cu.unsubscribed ? '' : '<div class="wb-actions"><button class="wb-btn" data-wb-review="'+esc(cu.email)+'">Review &amp; send</button></div>')+
+    '</div>';
+  }
+  /* review modal: preview the exact email, then send in one click */
+  function openWinbackModal(email){
+    retApi('POST', { action:'preview', email:email }).then(function(res){
+      if(!res.ok || !res.j){ alert('Could not build a preview for '+email); return; }
+      showWinbackModal(email, res.j.subject, res.j.html);
+    });
+  }
+  function showWinbackModal(email, subject, html){
+    closeWinbackModal();
+    var ov = document.createElement('div'); ov.className='wb-modal'; ov.id='wbModal';
+    var live = retention && retention.emailConfigured;
+    ov.innerHTML = '<div class="wb-modal-card">'+
+      '<div class="wb-modal-h"><div><div class="wb-modal-t">Review email</div><div class="wb-modal-s">To '+esc(email)+'</div></div><button class="wb-x" data-wb-close aria-label="Close">&times;</button></div>'+
+      '<div class="wb-modal-sub">Subject: <b>'+esc(subject)+'</b></div>'+
+      '<iframe class="wb-frame" title="Email preview" sandbox=""></iframe>'+
+      '<div class="wb-modal-f">'+(live?'':'<span class="wb-warn-inline">Email not wired up, sending disabled</span>')+
+        '<button class="wb-cancel" data-wb-close>Cancel</button>'+
+        '<button class="wb-send" data-wb-send="'+esc(email)+'"'+(live?'':' disabled')+'>Send now</button>'+
+      '</div></div>';
+    document.body.appendChild(ov);
+    var frame = ov.querySelector('.wb-frame'); if(frame){ frame.srcdoc = html; }
+  }
+  function closeWinbackModal(){ var m=document.getElementById('wbModal'); if(m) m.remove(); }
+
+  /* ---- delete confirmation screen ---- */
+  function openDeleteModal(ref){
+    closeDeleteModal();
+    var o = data.orders.find(function(x){ return x.order.reference===ref; });
+    var ord = o ? o.order : { reference: ref };
+    var c = (ord && ord.customer) || {};
+    var ov = document.createElement('div'); ov.className='wb-modal'; ov.id='delModal';
+    ov.innerHTML = '<div class="wb-modal-card">'+
+      '<div class="wb-modal-h"><div><div class="wb-modal-t" style="color:#b0261a">Delete this order permanently?</div><div class="wb-modal-s">This cannot be undone. The order and all its details are erased.</div></div><button class="wb-x" data-del-cancel aria-label="Close">&times;</button></div>'+
+      '<div class="del-body">'+
+        '<div class="del-row"><span>Reference</span><b>'+esc(ord.reference)+'</b></div>'+
+        '<div class="del-row"><span>Customer</span><b>'+esc(c.name||'(no name)')+'</b></div>'+
+        '<div class="del-row"><span>Total</span><b>'+money(ord.totalCents)+'</b></div>'+
+        '<p class="del-hint">If you only want it off the board, press <b>Cancel</b> and use <b>Archive order</b> instead. To delete, type <b>DELETE</b> below.</p>'+
+        '<input type="text" id="delConfirmInput" placeholder="Type DELETE to confirm" autocomplete="off" autocapitalize="characters">'+
+      '</div>'+
+      '<div class="wb-modal-f">'+
+        '<button class="wb-cancel" data-del-cancel>Cancel</button>'+
+        '<button class="del-go" data-del-confirm="'+esc(ord.reference)+'">Delete permanently</button>'+
+      '</div></div>';
+    document.body.appendChild(ov);
+    var box = document.getElementById('delConfirmInput'); if(box) box.focus();
+  }
+  function closeDeleteModal(){ var m=document.getElementById('delModal'); if(m) m.remove(); }
+  function sendWinback(email, btn){
+    if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
+    retApi('POST', { action:'send', email:email }).then(function(res){
+      if(res.ok && res.j && res.j.ok){ closeWinbackModal(); loadRetention(); }
+      else { var err=(res.j&&res.j.error)||'failed'; if(btn){ btn.disabled=false; btn.textContent='Send now'; } alert('Could not send: '+err); }
+    });
+  }
+  function sendAllWinback(btn){
+    var n = retention ? retention.dueCount : 0;
+    if(!n) return;
+    if(!confirm('Send the win-back email to all '+n+' overdue customer'+(n===1?'':'s')+' now?')) return;
+    btn.disabled=true; btn.textContent='Sending…';
+    retApi('POST', { action:'sendAll' }).then(function(res){
+      var j = res.j || {};
+      alert('Sent '+(j.sent||0)+' of '+(j.attempted||0)+(j.failed?(', '+j.failed+' failed'):'')+'.');
+      loadRetention();
+    });
+  }
+
+  function orderCard(o){
+    var ord = o.order, c = ord.customer || {};
+    var stageIdx = F.STAGE_IDS.indexOf(o.stage);
+    var addr = [c.address, c.suburb, c.state, c.postcode].filter(Boolean).join(', ');
+    var exHtml = (o.exceptions||[]).map(function(e){ return '<div class="exc exc-'+(e.tone==='bad'?'bad':'warn')+'"><strong>'+esc(e.label)+'</strong>'+esc(e.detail)+'</div>'; }).join('');
+    var dupHtml = o.duplicateOf ? '<div class="dup">Looks like a possible duplicate of '+esc(o.duplicateOf.join(', '))+'.</div>' : '';
+    // Each stage is a single tap that (1) opens WhatsApp pre-loaded with that
+    // stage's own message and (2) advances the lifecycle. "Received" just
+    // re-sends its message (it is set at checkout). "Shipped" carries the
+    // AusPost tracking link when a tracking number has been saved.
+    var stages = F.STAGES.map(function(s){
+      var done = F.hasStage(o.flow, s.id);
+      var cls = 'stage'+(done?' done':'')+(o.stage===s.id?' current':'');
+      var wa = F.whatsappLink(c.phone, F.stageMessage(ord, s.id, o.flow.tracking));
+      if (wa) return '<a class="'+cls+'" href="'+esc(wa)+'" target="_blank" rel="noopener" data-stage="'+s.id+'" data-ref="'+esc(ord.reference)+'" title="Message the customer'+(F.isSettable(s.id)?' and mark '+esc(s.label):'')+'">'+esc(s.label)+'</a>';
+      return '<button class="'+cls+'" data-stage="'+s.id+'" data-ref="'+esc(ord.reference)+'" title="Mark '+esc(s.label)+' (no WhatsApp number on file)">'+esc(s.label)+'</button>';
+    }).join('');
+
+    var payMsg = F.paymentReminderMessage(ord);
+    var waPay = F.whatsappLink(c.phone, payMsg);
+    var unpaid = !F.hasStage(o.flow,'paid');
+    var curMsg = F.stageMessage(ord, o.stage, o.flow.tracking);
+    var mailCur = F.mailtoLink(c.email, 'Your NovaPeptides order '+ord.reference, curMsg);
+    var canUndo = o.stage!=='placed';
+
+    return '<div class="order" data-ref="'+esc(ord.reference)+'">' +
+      '<div class="order-head"><div><div class="order-ref">'+esc(ord.reference)+(ord.code?' <span style="font-family:var(--sans);font-size:11px;font-weight:800;color:#2a1b02;background:#f3d27e;border-radius:6px;padding:2px 7px;vertical-align:middle">'+esc(ord.code)+'</span>':'')+'</div><div class="order-when">Placed '+esc(fmtDate(ord.placedAt))+'</div></div>' +
+        '<div style="text-align:right"><div class="order-total">'+money(ord.totalCents)+'</div><span class="pill pill-'+esc(o.stage)+'">'+esc((F.STAGES[stageIdx]||{}).full||o.stage)+'</span></div></div>' +
+      exHtml + dupHtml +
+      '<div class="cust">' +
+        cell('Name', esc(c.name), c.name) +
+        cell('Contact number', c.phone?('<a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a>'):'<span style="color:#b4690e">none</span>', c.phone) +
+        cell('Email', c.email?('<a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a>'):'', c.email) +
+        cell('Address', esc(addr), addr) +
+      '</div>' +
+      '<div class="cust-copyall"><button class="copy-all" type="button" data-copy="'+esc(custBlock(ord))+'" title="Copy name, address, phone and email as one block for the shipping software">Copy all details</button></div>' +
+      '<ul class="lines">'+(ord.lines||[]).map(function(l){ return '<li><span>'+esc(l.quantity+'x '+l.name+(l.strength?' '+l.strength:''))+(l.isKit?'<span class="kit">Full Kit</span>':'')+'</span><span>'+money(l.lineCents)+'</span></li>'; }).join('')+'</ul>' +
+      '<div class="totals"><span>Subtotal <b>'+money(ord.subtotalCents)+'</b></span>'+(ord.discountCents?'<span>'+esc(ord.discountLabel||'Discount')+' <b>-'+money(ord.discountCents)+'</b></span>':'')+'<span>Shipping <b>'+(ord.shippingCents?money(ord.shippingCents):'Free')+'</b></span><span>Total <b>'+money(ord.totalCents)+'</b></span></div>' +
+      '<div class="stages">'+stages+'</div>' +
+      '<p class="stage-hint">Tap a stage to text the customer that exact update and move the order along. Add a tracking number first so <b>Shipped</b> includes their live AusPost link.</p>' +
+      '<div class="track"><input type="text" placeholder="Tracking number" data-trk="'+esc(ord.reference)+'" value="'+esc(o.flow.tracking?o.flow.tracking.number:'')+'"><button data-trksave="'+esc(ord.reference)+'">Save tracking</button></div>' +
+      '<div class="notebox"><textarea rows="2" placeholder="Dispatch note for the team (e.g. leave at door, fragile, split shipment)…" data-note="'+esc(ord.reference)+'">'+esc(o.flow.note||'')+'</textarea><button data-notesave="'+esc(ord.reference)+'">Save note</button></div>' +
+      '<div class="actions">' +
+        (unpaid && waPay?'<a class="act act-warn" href="'+esc(waPay)+'" target="_blank" rel="noopener">Payment reminder</a>':'') +
+        (mailCur?'<a class="act act-mail" href="'+esc(mailCur)+'">Email this update</a>':'') +
+        (o.stage==='delivered'?'<button class="act act-archive" data-archive="'+esc(ord.reference)+'" title="File this completed order away in Archived orders">Archive order</button>':'') +
+        (canUndo?'<button class="act act-undo" data-undo="'+esc(ord.reference)+'">Undo last step</button>':'') +
+        '<button class="act act-del" data-del="'+esc(ord.reference)+'">Delete</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function copyBtn(text,label){ text=String(text==null?'':text); if(!text.trim()) return ''; return ' <button class="copy-btn" type="button" data-copy="'+esc(text)+'" title="Copy '+esc(label||'')+'">Copy</button>'; }
+  function cell(k,v,copyText){ return '<div><div class="k">'+esc(k)+copyBtn(copyText,k)+'</div><div class="v">'+(v||'')+'</div></div>'; }
+  // One block ready to paste straight into the shipping software.
+  function custBlock(ord){ var c=(ord&&ord.customer)||{}; var addr=[c.address,c.suburb,c.state,c.postcode].filter(Boolean).join(', '); return [c.name||'', addr, c.phone||'', c.email||''].filter(Boolean).join('\n'); }
+  function fallbackCopy(txt){ try{ var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); return ok; }catch(e){ return false; } }
+  function copyText(txt, btn){
+    txt = String(txt==null?'':txt);
+    function flash(ok){ if(!btn||btn._flashing) return; btn._flashing=true; var old=btn.textContent; btn.textContent=ok?'Copied':'Copy failed'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent=old; btn.classList.remove('copied'); btn._flashing=false; }, 1100); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ flash(true); }, function(){ flash(fallbackCopy(txt)); }); }
+    else { flash(fallbackCopy(txt)); }
+  }
+
+  /* ---- interactions ---- */
+  document.addEventListener('click', function(e){
+    var tab = e.target.closest && e.target.closest('[data-tab]');
+    if(tab){ filter = tab.getAttribute('data-tab'); render(); if(filter==='winback' && !retention) loadRetention(); if(filter==='reviews' && !reviews) loadReviews(); return; }
+
+    var cp = e.target.closest && e.target.closest('[data-copy]');
+    if(cp){ copyText(cp.getAttribute('data-copy'), cp); return; }
+
+    var wbReview = e.target.closest && e.target.closest('[data-wb-review]');
+    if(wbReview){ openWinbackModal(wbReview.getAttribute('data-wb-review')); return; }
+    var wbAll = e.target.closest && e.target.closest('[data-wb-all]');
+    if(wbAll){ sendAllWinback(wbAll); return; }
+    var wbSend = e.target.closest && e.target.closest('[data-wb-send]');
+    if(wbSend){ sendWinback(wbSend.getAttribute('data-wb-send'), wbSend); return; }
+    var wbClose = e.target.closest && e.target.closest('[data-wb-close]');
+    if(wbClose){ closeWinbackModal(); return; }
+    if(e.target.id==='wbModal'){ closeWinbackModal(); return; }
+
+    // ---- review platform actions ----
+    var rvSendAll = e.target.closest && e.target.closest('[data-rv-sendall]');
+    if(rvSendAll){ rvSendAll.disabled=true; rvSendAll.textContent='Sending…'; rvAction('sendAll', {}, null).then(function(){ rvSendAll.disabled=false; }); return; }
+    var rvSendAllNow = e.target.closest && e.target.closest('[data-rv-sendallnow]');
+    if(rvSendAllNow){
+      if(!window.confirm('Email a review invite to EVERY past customer right now? Only do this once the sending domain is verified, or the emails will bounce.')) return;
+      rvSendAllNow.disabled=true; var _t=rvSendAllNow.textContent; rvSendAllNow.textContent='Sending to all…';
+      revApi('POST', { action:'sendAllNow' }).then(function(res){
+        var j=res.j||{};
+        window.alert('Attempted '+(j.attempted||0)+' · Sent '+(j.sent||0)+' · Failed '+(j.failed||0)+(j.failed?'\n\n(Failures usually mean the sending domain is not verified yet.)':''));
+        rvSendAllNow.disabled=false; rvSendAllNow.textContent=_t; loadReviews();
+      }).catch(function(){ rvSendAllNow.disabled=false; rvSendAllNow.textContent=_t; });
+      return;
+    }
+    var rvSend = e.target.closest && e.target.closest('[data-rv-send]');
+    if(rvSend){ rvSend.textContent='Sending…'; rvAction('send', { reference: rvSend.getAttribute('data-rv-send') }, rvSend); return; }
+    var rvApprove = e.target.closest && e.target.closest('[data-rv-approve]');
+    if(rvApprove){ rvAction('approve', { id: rvApprove.getAttribute('data-rv-approve') }, rvApprove); return; }
+    var rvReject = e.target.closest && e.target.closest('[data-rv-reject]');
+    if(rvReject){ rvAction('reject', { id: rvReject.getAttribute('data-rv-reject') }, rvReject); return; }
+    var rvUnpub = e.target.closest && e.target.closest('[data-rv-unpublish]');
+    if(rvUnpub){ rvAction('unpublish', { id: rvUnpub.getAttribute('data-rv-unpublish') }, rvUnpub); return; }
+    var rvDel = e.target.closest && e.target.closest('[data-rv-delete]');
+    if(rvDel){ if(!window.confirm('Delete this review permanently?')) return; rvAction('delete', { id: rvDel.getAttribute('data-rv-delete') }, rvDel); return; }
+    var rvReq = e.target.closest && e.target.closest('[data-rv-request]');
+    if(rvReq){ submitReviewRequest(rvReq); return; }
+    var rvDelReq = e.target.closest && e.target.closest('[data-rv-delreq]');
+    if(rvDelReq){ if(!window.confirm('Delete this review request link? The link will stop working.')) return; rvAction('deleteRequest', { id: rvDelReq.getAttribute('data-rv-delreq') }, rvDelReq); return; }
+
+    var sync = e.target.closest && e.target.closest('[data-sync]');
+    if(sync){
+      sync.disabled = true; var old = sync.textContent; sync.textContent = 'Syncing…';
+      var note = document.getElementById('syncNote'); if(note) note.textContent = '';
+      api('POST', { action: 'syncDeliveries' }).then(function(res){
+        sync.disabled = false; sync.textContent = old;
+        var s = res && res.ok && res.j && res.j.sync;
+        if(s && s.ran){
+          if(note) note.textContent = 'Checked ' + s.checked + ', ' + s.delivered + ' newly delivered';
+          if(s.delivered > 0) load(); // only refresh when something actually moved
+        } else if(s && s.reason === 'not_configured'){
+          if(note) note.textContent = 'Starshippit keys not set on the server yet';
+        } else {
+          if(note) note.textContent = 'Sync unavailable, try again shortly';
+        }
+      });
+      return;
+    }
+
+    var stage = e.target.closest && e.target.closest('[data-stage]');
+    if(stage && !stage.disabled){
+      var ref = stage.getAttribute('data-ref'), sid = stage.getAttribute('data-stage');
+      var o = data.orders.find(function(x){ return x.order.reference===ref; });
+      // The stage link opens the pre-loaded WhatsApp message via its href, so do
+      // NOT preventDefault. Also advance the lifecycle, but only for a settable
+      // stage not yet reached (a re-tap just re-sends the message, never rewinds).
+      if(o && F.isSettable(sid) && !F.hasStage(o.flow, sid)){
+        stage.style.opacity = '.5';
+        api('POST', { reference: ref, stage: sid, on: true }).then(function(res){
+          if(res.ok && o){ o.flow = res.j.flow; o.stage = res.j.stage; o.exceptions = recomputeExceptions(o); render(); }
+          else { load(); }
+        });
+      }
+      return;
+    }
+
+    var undo = e.target.closest && e.target.closest('[data-undo]');
+    if(undo){
+      var uref = undo.getAttribute('data-undo');
+      var uo = data.orders.find(function(x){ return x.order.reference===uref; });
+      if(uo && F.isSettable(uo.stage)){
+        undo.textContent = 'Undoing...';
+        api('POST', { reference: uref, stage: uo.stage, on: false }).then(function(res){
+          if(res.ok && uo){ uo.flow = res.j.flow; uo.stage = res.j.stage; uo.exceptions = recomputeExceptions(uo); render(); }
+          else { load(); }
+        });
+      }
+      return;
+    }
+
+    var arch = e.target.closest && e.target.closest('[data-archive]');
+    if(arch){
+      var aref = arch.getAttribute('data-archive'); arch.disabled=true; var aold=arch.textContent; arch.textContent='Archiving…';
+      api('POST', { reference: aref, archived: true }).then(function(res){
+        if(res && res.ok){ var o=data.orders.find(function(x){ return x.order.reference===aref; }); if(o&&o.flow){ o.flow.archived=(res.j&&res.j.flow&&res.j.flow.archived)||new Date().toISOString(); } render(); }
+        else { arch.disabled=false; arch.textContent=aold; load(); }
+      });
+      return;
+    }
+    var unarch = e.target.closest && e.target.closest('[data-unarchive]');
+    if(unarch){
+      var uaref = unarch.getAttribute('data-unarchive'); unarch.disabled=true; unarch.textContent='Restoring…';
+      api('POST', { reference: uaref, archived: false }).then(function(res){
+        if(res && res.ok){ var o=data.orders.find(function(x){ return x.order.reference===uaref; }); if(o&&o.flow){ o.flow.archived=null; } render(); }
+        else { load(); }
+      });
+      return;
+    }
+
+    var del = e.target.closest && e.target.closest('[data-del]');
+    if(del){ openDeleteModal(del.getAttribute('data-del')); return; }
+
+    var dmCancel = e.target.closest && e.target.closest('[data-del-cancel]');
+    if(dmCancel){ closeDeleteModal(); return; }
+    if(e.target.id==='delModal'){ closeDeleteModal(); return; }
+    var dmConfirm = e.target.closest && e.target.closest('[data-del-confirm]');
+    if(dmConfirm){
+      var cref = dmConfirm.getAttribute('data-del-confirm');
+      // Only fire when the typed confirmation matches, so a stray click can never delete.
+      var box = document.getElementById('delConfirmInput');
+      if(!box || box.value.trim().toUpperCase()!=='DELETE'){ if(box){ box.focus(); box.classList.add('del-shake'); setTimeout(function(){ box.classList.remove('del-shake'); },500); } return; }
+      dmConfirm.disabled=true; dmConfirm.textContent='Deleting…';
+      api('DELETE', { reference: cref }).then(function(){ closeDeleteModal(); load(); });
+      return;
+    }
+
+    var trk = e.target.closest && e.target.closest('[data-trksave]');
+    if(trk){
+      var tref = trk.getAttribute('data-trksave');
+      var input = document.querySelector('[data-trk="'+CSS.escape(tref)+'"]');
+      saveTracking(tref, input?input.value.trim():'', trk);
+      return;
+    }
+
+    var noteBtn = e.target.closest && e.target.closest('[data-notesave]');
+    if(noteBtn){
+      var nref = noteBtn.getAttribute('data-notesave');
+      var nta = document.querySelector('[data-note="'+CSS.escape(nref)+'"]');
+      saveNote(nref, nta?nta.value:'', noteBtn);
+      return;
+    }
+  });
+
+  // Save a dispatch note. Flashes "Saved" without a full re-render, so the team
+  // can edit several notes without the board jumping under them.
+  function saveNote(ref, note, btn){
+    if(btn){ btn.disabled=true; btn.textContent='Saving…'; }
+    return api('POST', { reference: ref, note: note }).then(function(res){
+      var o=data.orders && data.orders.find(function(x){ return x.order.reference===ref; });
+      if(res.ok && o && res.j.flow){
+        o.flow=res.j.flow;
+        if(btn){ btn.textContent='Saved ✓'; setTimeout(function(){ btn.textContent='Save note'; btn.disabled=false; }, 1200); }
+      } else if(btn){ btn.textContent='Save note'; btn.disabled=false; }
+    });
+  }
+
+  // Save a tracking number, then refresh the card so the Shipped message picks up
+  // the AusPost link. Shared by the Save button and by leaving the field.
+  function saveTracking(ref, num, btn){
+    if(btn) btn.textContent='Saving...';
+    return api('POST', { reference: ref, tracking: { carrier:'', number: num } }).then(function(res){
+      var o=data.orders.find(function(x){ return x.order.reference===ref; });
+      if(res.ok && o && res.j.flow){ o.flow=res.j.flow; render(); }
+      else if(btn){ btn.textContent='Save tracking'; }
+    });
+  }
+  // Auto-save tracking when the operator leaves the field (only if it changed).
+  document.addEventListener('change', function(e){
+    var t=e.target.closest && e.target.closest('[data-trk]');
+    if(!t || !data || !data.orders) return;
+    var ref=t.getAttribute('data-trk'), num=t.value.trim();
+    var o=data.orders.find(function(x){ return x.order.reference===ref; });
+    var cur=(o && o.flow.tracking && o.flow.tracking.number)||'';
+    if(num!==cur) saveTracking(ref, num, null);
+  });
+  function recomputeExceptions(o){ try{ return F.exceptionsFor(o.order, o.flow, Date.now()); }catch(e){ return o.exceptions; } }
+
+  /* ---- boot: auto-login with the embedded key so the dashboard opens straight
+     in, no password prompt. Falls back to the login form only if that key no
+     longer works (e.g. rotated). ---- */
+  loginEl.style.display='none';
+  var startKey = EMBEDDED_KEY;
+  try{ var saved = localStorage.getItem(KEY_STORE); if(saved){ startKey = saved; } }catch(e){}
+  // Deep link: /dashboard/index.html?tab=reviews opens straight to a tab.
+  try{ var _qt = new URLSearchParams(location.search).get('tab'); if(_qt){ filter = _qt; } }catch(e){}
+  if(startKey){
+    key = startKey;
+    // Auto-login with the embedded key and RETRY silently on a transient failure,
+    // so a network blip never drops the user to the password screen.
+    (function attempt(n){
+      load().then(function(ok){
+        if(ok){ if(filter==='reviews') loadReviews(); return; }
+        if(n < 5){ setTimeout(function(){ attempt(n+1); }, 1500); return; }
+        key=null; loginEl.style.display='flex';
+      });
+    })(0);
+  }
+  else { loginEl.style.display='flex'; }
+})();
+</script>
+</body>
+</html>

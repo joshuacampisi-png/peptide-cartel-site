@@ -1,0 +1,12 @@
+{
+  "name": "NovaPeptides Orders",
+  "short_name": "Nova Orders",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f4f8f6",
+  "theme_color": "#0c3b28",
+  "icons": [
+    { "src": "icon.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ]
+}

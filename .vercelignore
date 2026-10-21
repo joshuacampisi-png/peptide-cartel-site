@@ -1,0 +1,38 @@
+# This Vercel project is the TRACKER ONLY. It deliberately does not carry the marketing site.
+#
+# Two reasons, and the first one is the important one:
+#
+#  1. www.novapeptidesaustralia.com is a live business site with 77 indexed pages. Publishing a
+#     second copy of those pages on a *.vercel.app URL invites Google to index the duplicate and
+#     split the ranking signal. vercel.json also sends X-Robots-Tag: noindex on every response,
+#     so this is belt and braces, but excluding the files is the part that cannot be misread.
+#
+#  2. np-assets alone is 38MB of marketing imagery that no tracker route ever reads, and every
+#     megabyte of it is upload time on each deploy.
+#
+# Leading slash on /*.html matters: without it the pattern matches at every depth and would
+# take tracker/index.html with it, which is the app's own entry point.
+
+# np-assets/* rather than np-assets/, because the tracker's favicon lives in there and a
+# re-include cannot reach inside a directory that has itself been excluded. Excluding the
+# CONTENTS leaves the directory itself listed, which is what makes the negation below work.
+# Measured before this change: /np-assets/mark.png answered 404 on the deployed site.
+np-assets/*
+!np-assets/mark.png
+pricelist/
+Test Batch 2/
+/*.html
+/sitemap*.xml
+/robots.txt
+
+# Root .json content files are NOT excluded here, deliberately. A negation list to claw back
+# package.json is one typo away from shipping a deploy with no dependencies, and server.js
+# already refuses to serve any root .json over HTTP. A few KB of upload is the cheaper risk.
+
+# Never upload local state or history.
+node_modules/
+.git/
+.data/
+.env
+.env.*
+!.env.example
