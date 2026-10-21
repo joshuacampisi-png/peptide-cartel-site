@@ -281,7 +281,7 @@ const SPRING_STACK_PRODUCT = {
    isEquipment marks them so the shop-data mirror uses the equip image dir and
    skips the -kit variant, and so they stay out of the peptide grid/PDPs/search. */
 function eq(slug, name, blurb, variants) {
-  return { slug: slug, name: name, cat: 'Equipment', img: slug + '.jpg', isEquipment: true, certName: null, blurb: blurb, variants: variants };
+  return { slug: slug, name: name, cat: 'Equipment', img: slug + '.png', isEquipment: true, certName: null, blurb: blurb, variants: variants };
 }
 const EQUIPMENT = [
   eq('bacteriostatic-water', 'Bacteriostatic Water', 'A sterile solution of water for injection with 0.9 percent benzyl alcohol as a preservative, the standard solvent for reconstituting research peptides. For laboratory research use only.', [ v('3ml', 14.95, 14.95, 100), v('10ml', 25.95, 25.95, 100), v('30ml', 55, 55, 100) ]),

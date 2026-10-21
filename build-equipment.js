@@ -114,58 +114,57 @@ const TITLE = 'Equipment | Pens, needles, syringes & prep | Peptide Cartel';
 const DESC = 'Everything you need to reconstitute and dose your research peptides: reusable pens, cartridges, syringes, needles, prep pads and cases. Dispatched same day from the Gold Coast. Research use only.';
 
 const STYLE = '<style>\n' +
-  '.eq-hero{ background:linear-gradient(180deg,#ecf8f9 0%,#fff 100%); border-bottom:1px solid var(--line); padding:clamp(30px,4.5vw,52px) 0 clamp(24px,3vw,38px); text-align:center; }\n' +
+  '.eq-hero{ background:linear-gradient(180deg,#0f0f0f 0%,#0B0B0B 100%); border-bottom:1px solid rgba(201,162,39,.18); padding:clamp(34px,5vw,60px) 0 clamp(26px,3.5vw,42px); text-align:center; }\n' +
   '.eq-hero .wrap{ max-width:760px; }\n' +
-  '.eq-eyebrow{ font-family:var(--label); font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }\n' +
-  '.eq-hero h1{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:clamp(28px,4.2vw,42px); line-height:1.08; letter-spacing:-.015em; color:var(--navy); margin:0 0 13px; }\n' +
-  '.eq-hero .lead{ font-size:clamp(15px,2vw,17px); line-height:1.6; color:var(--muted); margin:0 auto; max-width:600px; }\n' +
-  '.eq-wrap{ max-width:var(--maxw); margin:0 auto; padding:clamp(26px,4vw,42px) var(--gutter); }\n' +
+  '.eq-eyebrow{ font-family:var(--label); font-weight:700; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#C9A227; margin-bottom:12px; }\n' +
+  '.eq-hero h1{ font-family:var(--font-display),"Bebas Neue",sans-serif; font-weight:400; font-size:clamp(42px,7vw,72px); line-height:1; letter-spacing:.012em; color:#F3EEE3; margin:0 0 14px; text-transform:uppercase; }\n' +
+  '.eq-hero .lead{ font-size:clamp(15px,2vw,17px); line-height:1.6; color:#C9C3B6; margin:0 auto; max-width:600px; }\n' +
+  '.eq-wrap{ max-width:var(--maxw,1100px); margin:0 auto; padding:clamp(30px,4.5vw,52px) var(--gutter,24px); }\n' +
   '.eq-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }\n' +
-  '.eq-card{ display:flex; flex-direction:column; background:#fff; border:1px solid var(--line2); border-radius:18px; overflow:hidden; box-shadow:var(--shadow-green-sm,0 2px 8px rgba(11,40,42,.06)); transition:transform .18s var(--ease,ease),box-shadow .18s; }\n' +
-  '.eq-card:hover{ transform:translateY(-3px); box-shadow:var(--shadow-green-md,0 10px 26px rgba(11,40,42,.1)); }\n' +
-  '.eq-media{ background:#fff; border-bottom:1px solid var(--line); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:14px; }\n' +
+  '.eq-card{ display:flex; flex-direction:column; background:#141414; border:1px solid rgba(201,162,39,.16); border-radius:16px; overflow:hidden; transition:transform .18s ease,border-color .18s,box-shadow .18s; }\n' +
+  '.eq-card:hover{ transform:translateY(-3px); border-color:rgba(201,162,39,.42); box-shadow:0 14px 34px rgba(0,0,0,.5); }\n' +
+  '.eq-media{ background:#0f0f0f; border-bottom:1px solid rgba(255,255,255,.06); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:16px; }\n' +
   '.eq-media img{ width:100%; height:100%; object-fit:contain; }\n' +
-  '.eq-body{ display:flex; flex-direction:column; gap:9px; padding:15px 16px 16px; flex:1; }\n' +
-  '.eq-cat{ align-self:flex-start; font-family:var(--label); font-size:11px; font-weight:600; letter-spacing:.02em; text-transform:none; color:var(--chip-ink); background:var(--chip-fill); border-radius:6px; padding:3px 9px; }\n' +
-  '.eq-name{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:15.5px; line-height:1.22; color:var(--navy); margin:0; min-height:38px; }\n' +
-  '.eq-tag{ font-family:var(--label); font-size:11px; font-weight:600; color:var(--chip-ink); background:var(--chip-fill); border:0; border-radius:999px; padding:3px 9px; white-space:nowrap; }\n' +
+  '.eq-body{ display:flex; flex-direction:column; gap:10px; padding:16px 16px 18px; flex:1; }\n' +
+  '.eq-cat{ align-self:flex-start; font-family:var(--label); font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#E8C66B; background:rgba(201,162,39,.12); border-radius:6px; padding:3px 9px; }\n' +
+  '.eq-name{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:700; font-size:16px; line-height:1.25; color:#F3EEE3; margin:0; min-height:40px; }\n' +
+  '.eq-tag{ font-family:var(--label); font-size:11px; font-weight:600; color:#E8C66B; background:rgba(201,162,39,.12); border:0; border-radius:999px; padding:3px 9px; white-space:nowrap; }\n' +
   '.eq-packs{ display:flex; flex-wrap:wrap; gap:6px; }\n' +
-  '.eq-pack{ font-family:var(--mono); font-size:12px; font-weight:600; color:var(--navy); background:#fff; border:1px solid var(--line); border-radius:8px; padding:5px 10px; cursor:pointer; transition:border-color .15s,background .15s,color .15s; }\n' +
-  '.eq-pack:hover{ border-color:var(--blue); }\n' +
-  '.eq-pack.active{ background:var(--navy); color:#fff; border-color:var(--navy); }\n' +
-  '.eq-stock{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; }\n' +
-  '.eq-stock-in{ color:var(--blue); }\n' +
+  '.eq-pack{ font-family:var(--mono); font-size:12px; font-weight:600; color:#F3EEE3; background:#1a1a1a; border:1px solid rgba(201,162,39,.2); border-radius:8px; padding:5px 10px; cursor:pointer; transition:border-color .15s,background .15s,color .15s; }\n' +
+  '.eq-pack:hover{ border-color:#C9A227; }\n' +
+  '.eq-pack.active{ background:linear-gradient(135deg,#E8C66B,#C9A227); color:#0B0B0B; border-color:#C9A227; }\n' +
+  '.eq-stock{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; }\n' +
+  '.eq-stock-in{ color:#C9A227; }\n' +
   '.eq-stock svg{ flex:none; }\n' +
-  '.eq-loc{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); }\n' +
-  '.eq-loc svg{ color:var(--blue); flex:none; }\n' +
-  '.eq-buy{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:8px; }\n' +
-  '.eq-price{ font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; font-size:19px; color:var(--navy); font-variant-numeric:tabular-nums; }\n' +
-  '.eq-add{ flex:1 1 132px; min-width:132px; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--navy); color:#fff; font-weight:800; font-size:13.5px; border:0; border-radius:11px; padding:12px 14px; cursor:pointer; transition:background .15s,transform .12s; }\n' +
-  '.eq-add:hover{ background:var(--navy-hover,#155a56); }\n' +
+  '.eq-loc{ display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#8E887A; }\n' +
+  '.eq-loc svg{ color:#C9A227; flex:none; }\n' +
+  '.eq-buy{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:10px; }\n' +
+  '.eq-price{ font-family:var(--mono); font-weight:600; font-size:19px; color:#F3EEE3; font-variant-numeric:tabular-nums; }\n' +
+  '.eq-add{ flex:1 1 132px; min-width:132px; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:7px; background:linear-gradient(135deg,#E8C66B,#C9A227); color:#0B0B0B; font-weight:800; font-size:13.5px; border:0; border-radius:11px; padding:13px 14px; cursor:pointer; transition:filter .15s,transform .12s,box-shadow .15s; }\n' +
+  '.eq-add:hover{ filter:brightness(1.07); box-shadow:0 8px 22px rgba(201,162,39,.3); }\n' +
   '.eq-add:active{ transform:scale(.98); }\n' +
-  '.eq-add.is-added{ background:var(--blue) !important; }\n' +
+  '.eq-add.is-added{ filter:none; background:#C9A227 !important; }\n' +
   '.eq-add svg{ flex:none; }\n' +
-  /* featured Full Kit card */
-  '.eq-card-kit{ position:relative; border:2px solid var(--blue); }\n' +
-  '.eq-best{ position:absolute; top:10px; left:10px; z-index:2; background:var(--blue); color:#fff; font-family:var(--label); font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:4px 11px; border-radius:999px; }\n' +
-  '.eq-card-refill{ border-color:var(--green,#157a42); }\n' +
-  '.eq-best-refill{ background:var(--green,#157a42); }\n' +
-  '.eq-refill-note{ margin:0; font-size:12px; line-height:1.45; color:#177a44; background:#e6f6ec; border:1px solid #bfe6cd; border-radius:10px; padding:9px 11px; }\n' +
-  '.eq-was{ color:var(--muted); text-decoration:line-through; font-weight:700; font-size:14px; margin-right:3px; }\n' +
-  '.eq-kitwhat{ border:1px solid var(--line2); border-radius:10px; background:#f4fafb; }\n' +
-  '.eq-kitwhat summary{ cursor:pointer; list-style:none; padding:10px 12px; font-size:12.5px; font-weight:700; color:var(--navy); display:flex; align-items:center; justify-content:space-between; }\n' +
+  '.eq-card-kit{ position:relative; border:1.5px solid rgba(201,162,39,.5); }\n' +
+  '.eq-best{ position:absolute; top:10px; left:10px; z-index:2; background:linear-gradient(135deg,#E8C66B,#C9A227); color:#0B0B0B; font-family:var(--label); font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:4px 11px; border-radius:999px; }\n' +
+  '.eq-card-refill{ border-color:rgba(201,162,39,.5); }\n' +
+  '.eq-best-refill{ background:linear-gradient(135deg,#E8C66B,#C9A227); }\n' +
+  '.eq-refill-note{ margin:0; font-size:12.5px; line-height:1.5; color:#C9C3B6; background:rgba(201,162,39,.08); border:1px solid rgba(201,162,39,.25); border-radius:10px; padding:10px 12px; }\n' +
+  '.eq-was{ color:#8E887A; text-decoration:line-through; font-weight:700; font-size:14px; margin-right:3px; }\n' +
+  '.eq-kitwhat{ border:1px solid rgba(255,255,255,.08); border-radius:10px; background:#101010; }\n' +
+  '.eq-kitwhat summary{ cursor:pointer; list-style:none; padding:11px 12px; font-size:12.5px; font-weight:700; color:#F3EEE3; display:flex; align-items:center; justify-content:space-between; }\n' +
   '.eq-kitwhat summary::-webkit-details-marker{ display:none; }\n' +
-  '.eq-kitwhat summary::after{ content:"\\203a"; font-size:17px; line-height:1; color:var(--muted); transform:rotate(90deg); transition:transform .2s; }\n' +
+  '.eq-kitwhat summary::after{ content:"\\203a"; font-size:17px; line-height:1; color:#C9A227; transform:rotate(90deg); transition:transform .2s; }\n' +
   '.eq-kitwhat[open] summary::after{ transform:rotate(-90deg); }\n' +
   '.eq-kitlist{ margin:0; padding:0 14px 12px 30px; }\n' +
-  '.eq-kitlist li{ font-size:12.5px; line-height:1.55; color:#3d5247; }\n' +
-  '.eq-foot{ text-align:center; margin-top:clamp(26px,4vw,40px); }\n' +
-  '.eq-foot a{ display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:15px; color:var(--navy); background:#fff; border:1.5px solid var(--line2); border-radius:12px; padding:14px 24px; text-decoration:none; }\n' +
-  '.eq-foot a:hover{ border-color:var(--blue); }\n' +
-  '.eq-ruo{ text-align:center; font-family:var(--label); font-size:11.5px; letter-spacing:.01em; color:#55705f; text-transform:none; margin:22px 0 0; }\n' +
+  '.eq-kitlist li{ font-size:12.5px; line-height:1.6; color:#C9C3B6; }\n' +
+  '.eq-foot{ text-align:center; margin-top:clamp(28px,4vw,44px); }\n' +
+  '.eq-foot a{ display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:15px; color:#E8C66B; background:transparent; border:1.5px solid rgba(201,162,39,.4); border-radius:12px; padding:14px 26px; text-decoration:none; transition:background .15s,border-color .15s; }\n' +
+  '.eq-foot a:hover{ border-color:#C9A227; background:rgba(201,162,39,.08); }\n' +
+  '.eq-ruo{ text-align:center; font-family:var(--label); font-size:11.5px; letter-spacing:.02em; color:#8E887A; margin:24px 0 0; }\n' +
   '@media (max-width:1000px){ .eq-grid{ grid-template-columns:repeat(3,1fr); } }\n' +
   '@media (max-width:760px){ .eq-grid{ grid-template-columns:repeat(2,1fr); gap:16px; } }\n' +
-  '@media (max-width:560px){ .eq-grid{ grid-template-columns:repeat(2,1fr); gap:12px; } .eq-card-kit{ grid-column:1 / -1; } .eq-media{ padding:10px; } .eq-body{ padding:12px 12px 13px; gap:8px; } .eq-cat{ font-size:9.5px; padding:3px 8px; } .eq-name{ min-height:0; font-size:14px; line-height:1.2; } .eq-pack{ font-size:11px; padding:4px 8px; } .eq-buy{ flex-direction:column; align-items:stretch; gap:8px; } .eq-price{ font-size:17px; } .eq-add{ flex:none; width:100%; min-width:0; padding:11px 10px; font-size:13px; } .eq-card-kit .eq-buy{ flex-direction:row; align-items:center; flex-wrap:wrap; } .eq-card-kit .eq-add{ flex:1 1 132px; width:auto; min-width:132px; } }\n' +
+  '@media (max-width:560px){ .eq-grid{ grid-template-columns:repeat(2,1fr); gap:12px; } .eq-card-kit{ grid-column:1 / -1; } .eq-media{ padding:12px; } .eq-body{ padding:13px 13px 14px; gap:9px; } .eq-cat{ font-size:10px; padding:3px 8px; } .eq-name{ min-height:0; font-size:14.5px; line-height:1.25; } .eq-pack{ font-size:11px; padding:4px 8px; } .eq-buy{ flex-direction:column; align-items:stretch; gap:9px; } .eq-price{ font-size:18px; } .eq-add{ flex:none; width:100%; min-width:0; padding:12px 10px; font-size:13.5px; } .eq-card-kit .eq-buy{ flex-direction:row; align-items:center; flex-wrap:wrap; } .eq-card-kit .eq-add{ flex:1 1 132px; width:auto; min-width:132px; } }\n' +
   '</style>\n';
 
 const jsonld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -179,7 +178,7 @@ const html =
   '<meta name="description" content="' + attr(DESC) + '">\n' +
   '<link rel="canonical" href="' + URL + '">\n' +
   '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
-  '<meta name="theme-color" content="#0b3b3f">\n' +
+  '<meta name="theme-color" content="#0B0B0B">\n' +
   '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Peptide Cartel">\n' +
   '<meta property="og:title" content="' + attr(TITLE) + '">\n' +
   '<meta property="og:description" content="' + attr(DESC) + '">\n' +
@@ -197,7 +196,7 @@ const html =
   '    <p class="lead">Everything you need to reconstitute and dose, dispatched same day from the Gold Coast. Add equipment to any peptide order.</p>\n' +
   '  </div></section>\n\n' +
   '  <section class="eq-wrap">\n' +
-  '    <div class="eq-grid">\n' + [eqKitCard(), eqRefillCard()].concat(cat.EQUIPMENT.map(eqCard)).join('\n') + '\n    </div>\n' +
+  '    <div class="eq-grid">\n' + [eqRefillCard()].concat(cat.EQUIPMENT.map(eqCard)).join('\n') + '\n    </div>\n' +
   '    <div class="eq-foot"><a href="shop-peptides.html">' + ARROW + ' Back to all peptides</a></div>\n' +
   '    <p class="eq-ruo">For laboratory and research use only.</p>\n' +
   '  </section>\n' +

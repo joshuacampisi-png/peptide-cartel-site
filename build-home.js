@@ -46,7 +46,8 @@ shared.HEAD_ASSETS +
 '  .pc-hero{position:relative;overflow:hidden;background:#0B0B0B url(np-assets/brand/hero-bg.png) center/cover no-repeat}\n' +
 '  .pc-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%, rgba(11,11,11,.5), rgba(11,11,11,.8) 72%, #0B0B0B);z-index:1}\n' +
 '  .pc-hero .pc-hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:72px 24px 68px;text-align:center}\n' +
-'  .pc-emblem{width:auto;max-width:min(360px,78vw);max-height:46vh;height:auto;display:block;margin:0 auto 18px;filter:drop-shadow(0 8px 40px rgba(201,162,39,.35))}\n' +
+'  .pc-emblem{width:auto;max-width:min(400px,80vw);max-height:48vh;height:auto;display:block;margin:0 auto 22px;filter:drop-shadow(0 10px 44px rgba(201,162,39,.42))}\n' +
+'  @media (max-width:560px){ .pc-emblem{max-width:84vw;max-height:none;margin:0 auto 20px} .pc-hero .pc-hero-inner{padding:52px 20px 56px} }\n' +
 '  .pc-hero h1{font-size:clamp(46px,8vw,92px);line-height:.95;margin:0 0 18px}\n' +
 '  .pc-hero p.lead{font-size:clamp(16px,2.2vw,20px);line-height:1.6;max-width:640px;margin:0 auto 30px;color:var(--body)}\n' +
 '  .pc-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}\n' +
@@ -89,7 +90,7 @@ const featured =
 '    <div class="center-head">\n' +
 '      <div class="eyebrow" style="justify-content:center">THE FULL RANGE</div>\n' +
 '      <h2 class="section-title">Shop the range</h2>\n' +
-'      <p>Every vial priced, every batch lab-tested. Pick a strength and add to cart — single vial or complete kit.</p>\n' +
+'      <p>Every vial priced, every batch lab-tested. Pick a strength and add to cart.</p>\n' +
 '    </div>\n' +
 '    <!-- FEATURED:START -->\n      <div class="shopall-grid" id="shopallFeatured"></div>\n      <!-- FEATURED:END -->\n' +
 '    <div style="text-align:center;margin-top:34px"><a class="btn-ghost" href="shop-peptides.html">View all peptides ' + shared.ARROW + '</a></div>\n' +

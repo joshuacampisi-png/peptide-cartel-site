@@ -182,7 +182,7 @@ const REFILL_KIT = {
   name: 'Pen Refill Kit',
   blurb: 'Refill consumables for your next round, if you already have the full pen kit.',
   img: 'np-assets/pep/pen-refill-pack.jpg',
-  note: 'This refill kit is for anyone who has already purchased a full pen kit and is refilling their next round.',
+  note: 'Everything you need to reconstitute and prep your next vial in one go: bacteriostatic water, pins and syringes.',
 };
 const REFILL_INCLUDES = [
   '10 x Pen Needle Heads',
