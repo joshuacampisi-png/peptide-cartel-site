@@ -82,11 +82,11 @@ function CROWN(h) {
     '<path d="M3 18.2h18l1-10-5 3.4L12 4 7 11.6l-5-3.4 1 10z" fill="url(#pcg' + h + ')"/>' +
     '<rect x="3" y="19.3" width="18" height="2" rx="1" fill="url(#pcg' + h + ')"/></svg>';
 }
-function brandLockup(fs, cls) {
+function brandLockup(fs, cls, noCrown) {
   var crownH = Math.round(fs * 0.92);
   var sub = Math.max(8, Math.round(fs * 0.3));
   return '<a class="brand' + (cls ? ' ' + cls : '') + '" href="/" aria-label="Peptide Cartel by Pepology, home" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;">' +
-    CROWN(crownH) +
+    (noCrown ? '' : CROWN(crownH)) +
     '<span style="display:flex;flex-direction:column;line-height:.9;">' +
     '<span style="font-family:\'Bebas Neue\',\'Oswald\',Impact,sans-serif;font-size:' + fs + 'px;letter-spacing:.03em;background:linear-gradient(135deg,#F3D88A,#C9A227);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;white-space:nowrap;">PEPTIDE CARTEL</span>' +
     '<span style="font-family:\'Inter\',sans-serif;font-size:' + sub + 'px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#9A8F73;margin-top:2px;">by pepology</span>' +
@@ -195,7 +195,7 @@ function footerAndFloat(opts) {
 '<footer class="site">\n  <div class="wrap">\n' +
 '    <div class="foot-grid">\n' +
 '      <div class="foot-brand">\n' +
-'        ' + brandLockup(24) + '\n' +
+'        ' + brandLockup(26, 'foot-logo', true) + '\n' +
 '        <p>Australian supplied research peptides, as complete kits with a verifiable Certificate of Analysis on every batch. Science · Performance · Recovery.</p>\n' +
 '      </div>\n' +
 '      <div class="foot-col"><div class="h">Catalogue</div><div class="links"><a href="shop-peptides.html">Shop all peptides</a><a href="shop-peptides.html?cat=Oral%20Tablets">Oral tablets</a><a href="equipment.html">Equipment</a><a href="coas.html">Certificates of analysis</a></div></div>\n' +

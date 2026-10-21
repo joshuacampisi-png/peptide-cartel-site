@@ -2039,3 +2039,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 /* ---- scroll progress bar ---- */
 .scroll-progress{ background:var(--pc-gold-grad); }
 /* ===== end PEPTIDE CARTEL overrides ===== */
+
+/* Peptide Cartel: cluster cart + hamburger together on the right (mobile) */
+@media (max-width:720px){ .header-inner .cart-btn{ margin-left:auto; } .header-inner{ gap:12px; } }
