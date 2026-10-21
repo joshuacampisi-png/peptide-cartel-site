@@ -43,8 +43,10 @@ const head =
 shared.HEAD_ASSETS +
 /* Tiny page-local polish layered on top of the themed loc.css. */
 '<style>\n' +
-'  .pc-hero{position:relative;overflow:hidden}\n' +
-'  .pc-hero .pc-hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:84px 24px 72px;text-align:center}\n' +
+'  .pc-hero{position:relative;overflow:hidden;background:#0B0B0B url(np-assets/brand/hero-bg.png) center/cover no-repeat}\n' +
+'  .pc-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%, rgba(11,11,11,.5), rgba(11,11,11,.8) 72%, #0B0B0B);z-index:1}\n' +
+'  .pc-hero .pc-hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:72px 24px 68px;text-align:center}\n' +
+'  .pc-emblem{width:min(420px,86vw);height:auto;display:block;margin:0 auto 20px;filter:drop-shadow(0 10px 48px rgba(201,162,39,.3))}\n' +
 '  .pc-hero h1{font-size:clamp(46px,8vw,92px);line-height:.95;margin:0 0 18px}\n' +
 '  .pc-hero p.lead{font-size:clamp(16px,2.2vw,20px);line-height:1.6;max-width:640px;margin:0 auto 30px;color:var(--body)}\n' +
 '  .pc-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}\n' +
@@ -71,9 +73,8 @@ const hero =
 '<section class="lhero pc-hero" aria-label="Peptide Cartel">\n' +
 '  <span class="glow" aria-hidden="true"></span>\n' +
 '  <div class="pc-hero-inner">\n' +
-'    <div class="eyebrow" style="justify-content:center">AUSTRALIA · RESEARCH USE ONLY</div>\n' +
-'    <h1>Premium research peptides.<br>No limits.</h1>\n' +
-'    <p class="lead">Lab-verified peptides supplied as complete, ready-to-run kits — with a Novagen Certificate of Analysis on every single batch. Dispatched same day from Australia.</p>\n' +
+'    <img class="pc-emblem" src="np-assets/brand/logo-emblem.png" alt="Peptide Cartel — Science, Performance, Recovery. No Limits." width="420" height="420" fetchpriority="high">\n' +
+'    <p class="lead">Lab-verified research peptides, Australian supplied, with a Novagen Certificate of Analysis on every single batch. Same-day dispatch, discreet delivery.</p>\n' +
 '    <div class="pc-cta">\n' +
 '      <a class="btn-enquire" href="shop-peptides.html">Shop the range ' + shared.ARROW + '</a>\n' +
 '      <a class="btn-wa" data-wa href="' + shared.waHref('Hi Peptide Cartel, I have a question about your research peptides.') + '" target="_blank" rel="noopener">' + shared.WA_ICON + ' Message us</a>\n' +
@@ -101,7 +102,7 @@ const why =
 '    <div class="center-head"><div class="eyebrow" style="justify-content:center">WHY RUN WITH US</div><h2 class="section-title">Built for people who don\'t cut corners</h2></div>\n' +
 '    <div class="pc-vgrid">\n' +
 '      ' + valueCard(SHIELD, 'Verified, not promised', 'Independent Novagen lab testing on every batch. Scan the COA before you ever open the box — purity, identity and result, all public.') + '\n' +
-'      ' + valueCard(BOX, 'Complete kits', 'Not just a vial. Every kit ships with the reusable pen, bacteriostatic water, mixing syringe, tips and travel case. Ready to run out of the box.') + '\n' +
+'      ' + valueCard(BOX, 'Lab-tested vials', 'Every compound ships as a sealed research vial at your chosen strength, with its own published Certificate of Analysis. Reconstitution gear available separately.') + '\n' +
 '      ' + valueCard(BOLT, 'Fast &amp; discreet', 'Order before 11am and it ships the same day, plain packaging, tracked Australia-wide. Free Express over $250.') + '\n' +
 '    </div>\n' +
 '  </div>\n' +
@@ -123,7 +124,7 @@ const faq =
 '      ' + faqItem('Is everything lab-tested?', 'Yes. Every batch is tested by Novagen and the Certificate of Analysis is published on our COAs page. You can verify purity, identity and result before you order.') + '\n' +
 '      ' + faqItem('How do I pay?', 'Bank transfer or PayID at checkout. Orders are dispatched once payment is verified, usually within 1 to 2 business days.') + '\n' +
 '      ' + faqItem('How fast is shipping?', 'Same-day dispatch on orders placed before 11am, tracked Australia-wide. Free Express shipping on orders over $250.') + '\n' +
-'      ' + faqItem('Single vial or full kit?', 'Both. Every product sells as a single vial or as a complete kit with all the reconstitution gear included. Choose on the product page.') + '\n' +
+'      ' + faqItem('How is it supplied?', 'As a single research vial at your chosen strength, each batch independently tested with a published Novagen COA. Reconstitution gear is available in our Equipment range.') + '\n' +
 '    </div>\n' +
 '  </div>\n' +
 '</section>\n';
