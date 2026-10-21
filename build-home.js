@@ -43,7 +43,7 @@ const head =
 shared.HEAD_ASSETS +
 /* Tiny page-local polish layered on top of the themed loc.css. */
 '<style>\n' +
-'  .pc-hero{position:relative;overflow:hidden;background:#0B0B0B url(np-assets/brand/hero-bg.png) center/cover no-repeat}\n' +
+'  .pc-hero{position:relative;overflow:hidden;background:#0B0B0B url(np-assets/brand/hero-bg.png?v=2) center/cover no-repeat}\n' +
 '  .pc-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%, rgba(11,11,11,.5), rgba(11,11,11,.8) 72%, #0B0B0B);z-index:1}\n' +
 '  .pc-hero .pc-hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:72px 24px 68px;text-align:center}\n' +
 '  .pc-emblem{width:auto;max-width:min(400px,80vw);max-height:48vh;height:auto;display:block;margin:0 auto 22px;filter:drop-shadow(0 10px 44px rgba(201,162,39,.42))}\n' +
@@ -66,6 +66,16 @@ shared.HEAD_ASSETS +
 '  .pc-band .btn-ghost{border-color:rgba(11,11,11,.4);color:#0B0B0B}\n' +
 '  .pc-band .btn-ghost:hover{background:rgba(11,11,11,.08)}\n' +
 '  .center-head{text-align:center;max-width:720px;margin:0 auto 10px}\n' +
+'  /* lifestyle band (real people, branded gear) */\n' +
+'  .pc-lifestyle{position:relative;background:linear-gradient(rgba(8,8,8,.74),rgba(8,8,8,.9)),url(np-assets/lifestyle/lifestyle-gym-wide.jpg) center/cover no-repeat;border-top:1px solid rgba(201,162,39,.18);border-bottom:1px solid rgba(201,162,39,.18)}\n' +
+'  .pc-lifestyle-inner{max-width:1100px;margin:0 auto;padding:clamp(56px,8vw,104px) 24px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center}\n' +
+'  .pc-lifestyle-copy h2{font-size:clamp(40px,6.5vw,76px);line-height:1;margin:10px 0 14px;background:linear-gradient(135deg,#F3D88A,#C9A227);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}\n' +
+'  .pc-lifestyle-copy p{max-width:460px;margin:0 0 26px;color:#D8D2C4;font-size:clamp(16px,2vw,18px);line-height:1.6}\n' +
+'  .pc-lifestyle-img{border-radius:16px;overflow:hidden;border:1px solid rgba(201,162,39,.3);aspect-ratio:4/5;box-shadow:0 20px 60px rgba(0,0,0,.55)}\n' +
+'  .pc-lifestyle-img img{width:100%;height:100%;object-fit:cover;display:block}\n' +
+'  @media(max-width:760px){ .pc-lifestyle-inner{grid-template-columns:1fr;gap:26px} .pc-lifestyle-img{max-width:380px;width:100%;margin:0 auto} .pc-lifestyle-copy{text-align:center} .pc-lifestyle-copy p{margin-left:auto;margin-right:auto} }\n' +
+'  /* beach-backed CTA */\n' +
+'  .midcta.pc-cta-beach{position:relative;background:linear-gradient(rgba(8,8,8,.74),rgba(8,8,8,.9)),url(np-assets/lifestyle/lifestyle-beach.jpg) center/cover no-repeat;border-top:1px solid rgba(201,162,39,.18)}\n' +
 '</style>\n' +
 '</head>\n<body>\n';
 
@@ -109,6 +119,19 @@ const why =
 '  </div>\n' +
 '</section>\n';
 
+const lifestyleBand =
+'<section class="pc-lifestyle reveal" aria-label="The Peptide Cartel">\n' +
+'  <div class="pc-lifestyle-inner">\n' +
+'    <div class="pc-lifestyle-copy">\n' +
+'      <div class="eyebrow">THE CARTEL</div>\n' +
+'      <h2>Run with<br>the Cartel.</h2>\n' +
+'      <p>Built for people who train hard and recover harder. Real compounds, independently lab-verified, no shortcuts and no limits.</p>\n' +
+'      <a class="btn-enquire" href="shop-peptides.html">Shop the range ' + shared.ARROW + '</a>\n' +
+'    </div>\n' +
+'    <div class="pc-lifestyle-img"><img src="np-assets/lifestyle/lifestyle-gym-portrait.jpg" alt="Two people in Peptide Cartel training gear at the gym" width="1122" height="1402" loading="lazy"></div>\n' +
+'  </div>\n' +
+'</section>\n';
+
 const coaBand =
 '<section class="pc-band" aria-label="Certificates of analysis">\n' +
 '  <div class="wrap">\n' +
@@ -131,7 +154,7 @@ const faq =
 '</section>\n';
 
 const cta =
-'<section class="midcta block" aria-label="Talk to us">\n' +
+'<section class="midcta block pc-cta-beach" aria-label="Talk to us">\n' +
 '  <div class="wrap" style="text-align:center">\n' +
 '    <div class="eyebrow" style="justify-content:center">NO LIMITS</div>\n' +
 '    <h2 class="section-title">Ready when you are.</h2>\n' +
@@ -146,7 +169,7 @@ const cta =
 const html =
 head +
 shared.header({ enquireMsg: 'Hi Peptide Cartel, I have a question about your research peptides.' }) +
-hero + featured + why + coaBand + faq + cta +
+hero + featured + why + lifestyleBand + coaBand + faq + cta +
 shared.footerAndFloat({ enquireMsg: 'Hi Peptide Cartel, I have a question.' }) +
 shared.SITE_JS +
 '</body>\n</html>\n';

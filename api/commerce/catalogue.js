@@ -289,12 +289,10 @@ const EQUIPMENT = [
   eq('sterile-water', 'Sterile Water', 'Purified sterile water used as a laboratory diluent for reconstituting and diluting research compounds. For laboratory research use only.', [ v('10ml', 25, 25, 100) ]),
   eq('v3-medical-pen', 'V3 Medical Pen (Reusable)', 'A reusable aluminium dosing pen for accurate, repeatable measuring.', [ v(null, 50, 50, 100) ]),
   eq('medical-pen-case', 'Medical Thermal Peptide Pen Case', 'An insulated thermal case that protects and stores your pen and vials.', [ v(null, 20, 20, 100) ]),
-  eq('pen-cartridge-3ml', '3ml Sterile Empty Cartridge', 'A sterile 3ml cartridge for the reusable dosing pen.', [ v(null, 10, 10, 100) ]),
-  eq('insulin-syringe-31g', '1ml Insulin Syringe (31g, 8mm)', 'A 1ml / 100 unit insulin syringe with a fine 31g, 8mm needle.', [ v(null, 10, 10, 100) ]),
+  eq('insulin-syringe-31g', '1ml Insulin Syringe (31g, 8mm)', 'A 1ml / 100 unit insulin syringe with a fine 31g, 8mm needle. Five per pack.', [ v('5 Pack', 10, 10, 100) ]),
   eq('3ml-reconstitution-needle', '3ml Reconstitution Needle', 'A 3ml reconstitution syringe with a safety needle, for drawing and mixing.', [ v(null, 10, 10, 100) ]),
   eq('venting-needle', 'Venting Needle', 'A vented needle that equalises pressure when drawing from a cartridge or vial.', [ v(null, 2, 2, 100) ]),
   eq('alcohol-prep-pads', 'Alcohol & Chlorhexidine Prep Pads', '70% alcohol and 2% chlorhexidine prep pads for clean handling.', [ v('20 Pack', 5, 5, 100) ]),
-  eq('pen-needle-heads', '5mm 29g Disposable Pen Needle Heads', 'Fine 5mm, 29g disposable pen needle heads that screw straight onto the reusable dosing pen. Single use, 30 per pack.', [ v('30 Pack', 10, 10, 100) ]),
 ];
 
 const CATEGORIES = ['Oral Tablets', 'Metabolic', 'Recovery', 'Regenerative', 'Dermal', 'Longevity', 'Cognitive', 'Performance'];

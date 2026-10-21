@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="np-assets/loc.css?v=c4cb902b785">
 <style>
-  .pc-hero{position:relative;overflow:hidden;background:#0B0B0B url(np-assets/brand/hero-bg.png) center/cover no-repeat}
+  .pc-hero{position:relative;overflow:hidden;background:#0B0B0B url(np-assets/brand/hero-bg.png?v=2) center/cover no-repeat}
   .pc-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%, rgba(11,11,11,.5), rgba(11,11,11,.8) 72%, #0B0B0B);z-index:1}
   .pc-hero .pc-hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:72px 24px 68px;text-align:center}
   .pc-emblem{width:auto;max-width:min(400px,80vw);max-height:48vh;height:auto;display:block;margin:0 auto 22px;filter:drop-shadow(0 10px 44px rgba(201,162,39,.42))}
@@ -38,6 +38,16 @@
   .pc-band .btn-ghost{border-color:rgba(11,11,11,.4);color:#0B0B0B}
   .pc-band .btn-ghost:hover{background:rgba(11,11,11,.08)}
   .center-head{text-align:center;max-width:720px;margin:0 auto 10px}
+  /* lifestyle band (real people, branded gear) */
+  .pc-lifestyle{position:relative;background:linear-gradient(rgba(8,8,8,.74),rgba(8,8,8,.9)),url(np-assets/lifestyle/lifestyle-gym-wide.jpg) center/cover no-repeat;border-top:1px solid rgba(201,162,39,.18);border-bottom:1px solid rgba(201,162,39,.18)}
+  .pc-lifestyle-inner{max-width:1100px;margin:0 auto;padding:clamp(56px,8vw,104px) 24px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center}
+  .pc-lifestyle-copy h2{font-size:clamp(40px,6.5vw,76px);line-height:1;margin:10px 0 14px;background:linear-gradient(135deg,#F3D88A,#C9A227);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .pc-lifestyle-copy p{max-width:460px;margin:0 0 26px;color:#D8D2C4;font-size:clamp(16px,2vw,18px);line-height:1.6}
+  .pc-lifestyle-img{border-radius:16px;overflow:hidden;border:1px solid rgba(201,162,39,.3);aspect-ratio:4/5;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .pc-lifestyle-img img{width:100%;height:100%;object-fit:cover;display:block}
+  @media(max-width:760px){ .pc-lifestyle-inner{grid-template-columns:1fr;gap:26px} .pc-lifestyle-img{max-width:380px;width:100%;margin:0 auto} .pc-lifestyle-copy{text-align:center} .pc-lifestyle-copy p{margin-left:auto;margin-right:auto} }
+  /* beach-backed CTA */
+  .midcta.pc-cta-beach{position:relative;background:linear-gradient(rgba(8,8,8,.74),rgba(8,8,8,.9)),url(np-assets/lifestyle/lifestyle-beach.jpg) center/cover no-repeat;border-top:1px solid rgba(201,162,39,.18)}
 </style>
 </head>
 <body>
@@ -125,6 +135,17 @@
     </div>
   </div>
 </section>
+<section class="pc-lifestyle reveal" aria-label="The Peptide Cartel">
+  <div class="pc-lifestyle-inner">
+    <div class="pc-lifestyle-copy">
+      <div class="eyebrow">THE CARTEL</div>
+      <h2>Run with<br>the Cartel.</h2>
+      <p>Built for people who train hard and recover harder. Real compounds, independently lab-verified, no shortcuts and no limits.</p>
+      <a class="btn-enquire" href="shop-peptides.html">Shop the range <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="pc-lifestyle-img"><img src="np-assets/lifestyle/lifestyle-gym-portrait.jpg" alt="Two people in Peptide Cartel training gear at the gym" width="1122" height="1402" loading="lazy"></div>
+  </div>
+</section>
 <section class="pc-band" aria-label="Certificates of analysis">
   <div class="wrap">
     <div><h2>Every batch, lab-verified.</h2><p>We publish the Novagen Certificate of Analysis for every batch we sell. Check the purity yourself before you buy.</p></div>
@@ -142,7 +163,7 @@
     </div>
   </div>
 </section>
-<section class="midcta block" aria-label="Talk to us">
+<section class="midcta block pc-cta-beach" aria-label="Talk to us">
   <div class="wrap" style="text-align:center">
     <div class="eyebrow" style="justify-content:center">NO LIMITS</div>
     <h2 class="section-title">Ready when you are.</h2>
@@ -170,11 +191,11 @@
 </footer>
 <a class="wa-float" data-wa data-wa-msg="Hi Peptide Cartel, I have a question." href="https://wa.me/61420744532?text=Hi%20Peptide%20Cartel%2C%20I%20have%20a%20question." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.04c-.24.68-1.4 1.3-1.93 1.38-.49.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.61-.13.25.09 1.6.75 1.87.89.27.14.45.21.52.32.07.12.07.66-.17 1.34z"/></svg><span class="lbl">Chat with us</span></a>
 <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
-<script src="np-assets/shop-data.js?v=c8f1511fe9a" defer></script>
-<script src="np-assets/cart.js?v=c8f1511fe9a" defer></script>
-<script src="np-assets/shop-search.js?v=c8f1511fe9a" defer></script>
-<script src="np-assets/presence.js?v=c8f1511fe9a" defer></script>
-<script src="np-assets/reviews.js?v=c8f1511fe9a" defer></script>
+<script src="np-assets/shop-data.js?v=c9eb38488cc" defer></script>
+<script src="np-assets/cart.js?v=c9eb38488cc" defer></script>
+<script src="np-assets/shop-search.js?v=c9eb38488cc" defer></script>
+<script src="np-assets/presence.js?v=c9eb38488cc" defer></script>
+<script src="np-assets/reviews.js?v=c9eb38488cc" defer></script>
 <script src="np-assets/site.js?v=20260923" defer></script>
 </body>
 </html>

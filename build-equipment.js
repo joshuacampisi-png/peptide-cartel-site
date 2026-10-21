@@ -196,7 +196,7 @@ const html =
   '    <p class="lead">Everything you need to reconstitute and dose, dispatched same day from the Gold Coast. Add equipment to any peptide order.</p>\n' +
   '  </div></section>\n\n' +
   '  <section class="eq-wrap">\n' +
-  '    <div class="eq-grid">\n' + [eqRefillCard()].concat(cat.EQUIPMENT.map(eqCard)).join('\n') + '\n    </div>\n' +
+  '    <div class="eq-grid">\n' + cat.EQUIPMENT.map(eqCard).join('\n') + '\n    </div>\n' +
   '    <div class="eq-foot"><a href="shop-peptides.html">' + ARROW + ' Back to all peptides</a></div>\n' +
   '    <p class="eq-ruo">For laboratory and research use only.</p>\n' +
   '  </section>\n' +

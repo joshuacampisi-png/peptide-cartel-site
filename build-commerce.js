@@ -175,14 +175,11 @@ function buildShopData() {
     freeShipping: cfg.FREE_SHIPPING,
     shipping: { defaultMethod: cfg.SHIPPING.defaultMethod, freeThresholdAud: cfg.SHIPPING.freeThresholdAud, methods: cfg.SHIPPING.methods },
     bank: { accountName: cfg.BANK.accountName, bsb: cfg.BANK.bsb, bsbDisplay: cfg.formatBsb(cfg.BANK.bsb), accountNumber: cfg.BANK.accountNumber, bankName: cfg.BANK.bankName, payid: cfg.BANK.payid },
-    // Cart upsells, shown when the cart holds a single vial with no kit. Order:
-    // Pen Refill Kit (for returning full-kit owners), then Bac Water (cheap
-    // solvent), then the standalone Full Kit at $95. Kits carry `includes` (a
-    // "what's in the kit" dropdown) and the refill carries a `note`.
+    // Cart upsell: bacteriostatic water only (the solvent a vial needs). Peptide
+    // Cartell is vials-only — the Full Reconstitution Kit and Pen Refill Kit were
+    // removed; we don't sell kits.
     upsells: [
-      { id: cat.REFILLKIT_PRODUCT.slug, name: cfg.REFILL_KIT.name, blurb: cfg.REFILL_KIT.blurb, img: 'np-assets/pep-nobg/' + cat.REFILLKIT_PRODUCT.img, price: cat.REFILLKIT_PRODUCT.variants[0].price_aud, includes: cfg.REFILL_INCLUDES, note: cfg.REFILL_KIT.note },
       { id: cat.UPSELL_PRODUCT.slug, name: cfg.UPSELL.name, blurb: cfg.UPSELL.blurb, img: 'np-assets/pep-nobg/' + cat.UPSELL_PRODUCT.img, price: cat.UPSELL_PRODUCT.variants[0].price_aud },
-      { id: cat.FULLKIT_PRODUCT.slug, name: cfg.FULL_KIT.name, blurb: cfg.FULL_KIT.blurb, img: 'np-assets/pep-nobg/' + cat.FULLKIT_PRODUCT.img, price: cat.FULLKIT_PRODUCT.variants[0].price_aud, valueAud: cfg.FULL_KIT.valueAud, includes: cfg.KIT_INCLUDES },
     ],
     // The bac water upsell alone, for the PDP inline slot (PDP already offers the
     // per-variant Full Kit option, so it only needs the solvent add-on).
@@ -1012,7 +1009,7 @@ function buildCoasPage() {
     '  <section class="sp-help"><div class="wrap" style="max-width:var(--maxw);"><div class="sp-help-card">\n' +
     '    <h2>Ready when you are</h2>\n' +
     '    <p>Every product in the shop links to its own certificate. Browse the range and add to cart.</p>\n' +
-    '    <a class="sp-help-wa" href="shop-peptides.html" style="background:#fff;color:var(--navy);">Shop all peptides ' + ARROW + '</a>\n' +
+    '    <a class="sp-help-wa" href="shop-peptides.html" style="background:linear-gradient(135deg,#E8C66B,#C9A227);color:#0B0B0B;box-shadow:0 10px 30px rgba(201,162,39,.3);">Shop all peptides ' + ARROW + '</a>\n' +
     '  </div></div></section>\n' +
     '</main>\n' +
     shared.footerAndFloat({ enquireMsg: ENQUIRE }) +
