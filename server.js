@@ -213,7 +213,7 @@ function requestHandler(req, res) {
   try {
     var host = String(req.headers.host || '').toLowerCase().split(':')[0];
     if (host === 'novapeptides.com.au' || host === 'www.novapeptides.com.au') {
-      res.writeHead(301, { Location: 'https://www.peptidecartel.com.au' + req.url, 'Cache-Control': 'public, max-age=3600' });
+      res.writeHead(301, { Location: 'https://peptidecartelaustralia.com' + req.url, 'Cache-Control': 'public, max-age=3600' });
       res.end();
       return;
     }

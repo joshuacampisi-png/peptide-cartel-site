@@ -37,7 +37,7 @@ function certForVariant(p, variant) {
 let PDP_COPY = {};
 try { PDP_COPY = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdp-copy.json'), 'utf8')); } catch (e) { PDP_COPY = {}; }
 
-const SITE = 'https://www.peptidecartel.com.au';
+const SITE = 'https://peptidecartelaustralia.com';
 const NO_KITS = true; // Peptide Cartel: vials only, Full Kit variant removed sitewide.
 const WA = '61420744532';
 const ENQUIRE = "Hi Peptide Cartel, I'd like some help choosing a research peptide.";

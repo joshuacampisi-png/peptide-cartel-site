@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const shared = require('./build-shared');
 
-const SITE = 'https://www.peptidecartel.com.au';
+const SITE = 'https://peptidecartelaustralia.com';
 const TITLE = 'Peptide Cartel — Premium Research Peptides | Science · Performance · Recovery';
 const DESC = 'Peptide Cartel (by Pepology): lab-verified Australian research peptides supplied as complete kits with a Novagen Certificate of Analysis on every batch. Same-day dispatch. Research use only.';
 

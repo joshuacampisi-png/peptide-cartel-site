@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const shared = require('./build-shared');
 
-const SITE = 'https://www.peptidecartel.com.au';
+const SITE = 'https://peptidecartelaustralia.com';
 const SLUG = 'how-to-use-my-kit.html';
 const URL = SITE + '/' + SLUG;
 const PUBLISH = '2026-06-25';

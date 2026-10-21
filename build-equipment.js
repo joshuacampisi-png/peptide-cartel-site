@@ -13,7 +13,7 @@ const shared = require('./build-shared');
 const cfg = require('./api/commerce/config');
 const cat = require('./api/commerce/catalogue');
 
-const SITE = 'https://www.peptidecartel.com.au';
+const SITE = 'https://peptidecartelaustralia.com';
 const SLUG = 'equipment.html';
 const URL = SITE + '/' + SLUG;
 const ENQUIRE = "Hi Peptide Cartel, I'd like some help with equipment.";

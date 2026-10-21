@@ -10,7 +10,7 @@ const path = require('path');
 const shared = require('./build-shared');
 const { LOCATIONS } = require('./build-locations');
 
-const SITE = 'https://www.peptidecartel.com.au';
+const SITE = 'https://peptidecartelaustralia.com';
 const PUBLISH = '2026-06-25';
 
 const GOLD_ACCENT = { ac: '#E8C66B', tint: 'rgba(201,162,39,.08)', border: 'rgba(201,162,39,.25)', soft: 'rgba(201,162,39,.1)' };
