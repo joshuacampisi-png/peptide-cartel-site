@@ -46,7 +46,7 @@ shared.HEAD_ASSETS +
 '  .pc-hero{position:relative;overflow:hidden;background:#0B0B0B url(np-assets/brand/hero-bg.png) center/cover no-repeat}\n' +
 '  .pc-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%, rgba(11,11,11,.5), rgba(11,11,11,.8) 72%, #0B0B0B);z-index:1}\n' +
 '  .pc-hero .pc-hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:72px 24px 68px;text-align:center}\n' +
-'  .pc-emblem{width:min(420px,86vw);height:auto;display:block;margin:0 auto 20px;filter:drop-shadow(0 10px 48px rgba(201,162,39,.3))}\n' +
+'  .pc-emblem{width:auto;max-width:min(360px,78vw);max-height:46vh;height:auto;display:block;margin:0 auto 18px;filter:drop-shadow(0 8px 40px rgba(201,162,39,.35))}\n' +
 '  .pc-hero h1{font-size:clamp(46px,8vw,92px);line-height:.95;margin:0 0 18px}\n' +
 '  .pc-hero p.lead{font-size:clamp(16px,2.2vw,20px);line-height:1.6;max-width:640px;margin:0 auto 30px;color:var(--body)}\n' +
 '  .pc-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}\n' +
@@ -73,7 +73,7 @@ const hero =
 '<section class="lhero pc-hero" aria-label="Peptide Cartel">\n' +
 '  <span class="glow" aria-hidden="true"></span>\n' +
 '  <div class="pc-hero-inner">\n' +
-'    <img class="pc-emblem" src="np-assets/brand/logo-emblem.png" alt="Peptide Cartel — Science, Performance, Recovery. No Limits." width="420" height="420" fetchpriority="high">\n' +
+'    <img class="pc-emblem" src="np-assets/brand/logo-emblem.png?v=3" alt="Peptide Cartel — Science, Performance, Recovery. No Limits." width="770" height="942" fetchpriority="high">\n' +
 '    <p class="lead">Lab-verified research peptides, Australian supplied, with a Novagen Certificate of Analysis on every single batch. Same-day dispatch, discreet delivery.</p>\n' +
 '    <div class="pc-cta">\n' +
 '      <a class="btn-enquire" href="shop-peptides.html">Shop the range ' + shared.ARROW + '</a>\n' +
