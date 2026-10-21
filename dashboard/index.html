@@ -353,7 +353,7 @@
   // password prompt. The order API stays key-gated server-side (defence in
   // depth); this just supplies the key silently. The login form below only
   // appears as a fallback if this key is ever rotated.
-  var EMBEDDED_KEY = 'npd_b5381ce96a49701a87337d9d';
+  var EMBEDDED_KEY = 'pck_cartel_dash_7f3a9c2e5b1d4a86';
   // Peptide Cartel backend URL. Set this once the backend is deployed; leave it
   // empty to use the same-origin API (the server that serves this dashboard).
   const CARTEL_API_BASE = ''; // set to the Peptide Cartel backend URL once deployed
@@ -1247,24 +1247,32 @@
   /* ---- boot: auto-login with the embedded key so the dashboard opens straight
      in, no password prompt. Falls back to the login form only if that key no
      longer works (e.g. rotated). ---- */
+  // No login gate — the dashboard opens straight in. The login form is never
+  // shown; the embedded key authenticates silently against the backend.
   loginEl.style.display='none';
+  appEl.hidden=false;
+  try{ var _lo=document.getElementById('logoutBtn'); if(_lo) _lo.style.display='none'; }catch(e){}
+  // Friendly empty state shown until the backend is live / the store sells.
+  function pcEmptyState(){
+    try{
+      var s=document.getElementById('stats'); if(s && !s.innerHTML){ s.innerHTML = statCard('Orders',0)+statCard('Open',0)+statCard('Revenue placed','$0')+statCard('Today',0); }
+      var lv=document.getElementById('live'); if(lv && !lv.innerHTML){ lv.innerHTML='<div class="av-card"><div class="av-head"><b>Waiting for the store to go live</b><span>orders, revenue &amp; live sessions appear here automatically</span></div><div class="an-empty" style="padding:30px 18px">No data yet — this fills in the moment the store starts taking orders.</div></div>'; }
+    }catch(e){}
+  }
   var startKey = EMBEDDED_KEY;
   try{ var saved = localStorage.getItem(KEY_STORE); if(saved){ startKey = saved; } }catch(e){}
   // Deep link: /dashboard/index.html?tab=reviews opens straight to a tab.
   try{ var _qt = new URLSearchParams(location.search).get('tab'); if(_qt){ filter = _qt; } }catch(e){}
-  if(startKey){
-    key = startKey;
-    // Auto-login with the embedded key and RETRY silently on a transient failure,
-    // so a network blip never drops the user to the password screen.
-    (function attempt(n){
-      load().then(function(ok){
-        if(ok){ if(filter==='reviews') loadReviews(); return; }
-        if(n < 5){ setTimeout(function(){ attempt(n+1); }, 1500); return; }
-        key=null; loginEl.style.display='flex';
-      });
-    })(0);
-  }
-  else { loginEl.style.display='flex'; }
+  key = startKey;
+  pcEmptyState();
+  // Try the backend; populate when reachable, otherwise keep the shell visible
+  // and keep retrying quietly. NEVER drop to a login screen.
+  (function attempt(){
+    load().then(function(ok){
+      if(ok){ if(filter==='reviews') loadReviews(); return; }
+      setTimeout(attempt, 15000);
+    });
+  })();
 })();
 </script>
 </body>

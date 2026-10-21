@@ -1,0 +1,11 @@
+dashboard/
+_trash/
+.git/
+node_modules/
+np-assets/reels/
+np-assets/*-src.png
+np-assets/brand/*-src.png
+*.backup*
+*.BACKUP*
+Test Batch 2
+.vercel/
