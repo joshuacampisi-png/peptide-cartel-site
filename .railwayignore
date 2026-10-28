@@ -1,11 +1,14 @@
+np-assets/
 dashboard/
 _trash/
-.git/
 node_modules/
-np-assets/reels/
-np-assets/*-src.png
-np-assets/brand/*-src.png
-*.backup*
-*.BACKUP*
-Test Batch 2
+.git/
 .vercel/
+build-*.js
+*-content.json
+pdp-copy.json
+pages-content.json
+*.md
+*.html
+Test Batch 2
+.DS_Store

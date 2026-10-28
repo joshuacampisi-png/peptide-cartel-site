@@ -234,26 +234,34 @@
       var gwHandle = gwHandleEl ? gwHandleEl.value.trim() : '';
 
       submitBtn.disabled = true; submitBtn.classList.add('loading');
-      // Peptide Cartel is a bank-transfer store (PayID / bank transfer), verified
-      // by hand before dispatch. The order is placed with a unique reference and
-      // the success page shows the bank details plus a WhatsApp confirm. The
-      // reference ties the customer's transfer to their order.
-      try {
-        var _d = new Date();
-        var _pad = function (n) { return (n < 10 ? '0' : '') + n; };
-        var ref = 'PC' + String(_d.getFullYear()).slice(2) + _pad(_d.getMonth() + 1) + _pad(_d.getDate()) + '-' + String(Math.floor(1000 + Math.random() * 9000));
-        var order = { ref: ref, totalCents: pr.totalCents, items: summary, customer: data, placedAt: Date.now() };
-        lsSet(LS_ORDER, order);
-        lsDel(LS_FIELDS); // order placed: clear the in-progress delivery fields
-        try { if (window.npTrack) npTrack('order', { valueCents: pr.totalCents, items: items.reduce(function (s, i) { return s + i.qty; }, 0), ref: ref }); } catch (e) {}
-        var q = new URLSearchParams({ ref: order.ref, total: String(order.totalCents), items: order.items });
-        window.NPCart.clear();
-        // brief pause so the button's loading state reads as "placing your order"
-        setTimeout(function () { window.location.href = 'checkout-success.html?' + q.toString(); }, 350);
-      } catch (err) {
-        showErr('Something went wrong placing your order. Please try again.');
-        submitBtn.disabled = false; submitBtn.classList.remove('loading');
+      // Bank-transfer store (PayID / bank transfer), verified by hand before
+      // dispatch. Record the order on the backend (so it appears in the orders
+      // dashboard) and take the authoritative reference + repriced total. If the
+      // backend is unreachable or declines, fall back to a client-side reference
+      // so checkout NEVER breaks. Either way the success page shows the bank
+      // details + a WhatsApp confirm, and the reference ties the transfer to it.
+      function clientRef() {
+        var _d = new Date(), _p = function (n) { return (n < 10 ? '0' : '') + n; };
+        return 'PC' + String(_d.getFullYear()).slice(2) + _p(_d.getMonth() + 1) + _p(_d.getDate()) + '-' + String(Math.floor(1000 + Math.random() * 9000));
       }
+      function goSuccess(ref, totalCents) {
+        var order = { ref: ref, totalCents: totalCents, items: summary, customer: data, placedAt: Date.now() };
+        lsSet(LS_ORDER, order); lsDel(LS_FIELDS);
+        try { if (window.npTrack) npTrack('order', { valueCents: totalCents, items: items.reduce(function (s, i) { return s + i.qty; }, 0), ref: ref }); } catch (e) {}
+        var q = new URLSearchParams({ ref: ref, total: String(totalCents), items: summary });
+        window.NPCart.clear();
+        window.location.href = 'checkout-success.html?' + q.toString();
+      }
+      fetch('/api/order', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: items.map(function (i) { return { id: i.id, quantity: i.qty }; }),
+          shippingMethod: shipSel, customer: data, vid: window.npVid || '',
+          code: (window.NPCart.promoCode ? window.NPCart.promoCode() : ''),
+        }),
+      }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { goSuccess((j && j.reference) || clientRef(), (j && j.totalCents != null) ? j.totalCents : pr.totalCents); })
+        .catch(function () { goSuccess(clientRef(), pr.totalCents); });
     });
     function showErr(m) { if (errEl) { errEl.textContent = m; errEl.hidden = false; errEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
     return true;
