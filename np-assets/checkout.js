@@ -234,33 +234,26 @@
       var gwHandle = gwHandleEl ? gwHandleEl.value.trim() : '';
 
       submitBtn.disabled = true; submitBtn.classList.add('loading');
-      fetch('/api/order', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          items: items.map(function (i) { return { id: i.id, quantity: i.qty }; }),
-          shippingMethod: shipSel, customer: data, vid: window.npVid || '',
-          code: (window.NPCart.promoCode ? window.NPCart.promoCode() : ''),
-          giveawayHandle: gwHandle,
-        }),
-      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-        .then(function (res) {
-          if (!res.ok) {
-            var msg = (res.j && res.j.message) || 'Could not place your order. Please try again.';
-            throw new Error(msg);
-          }
-          // Save the placed order locally BEFORE navigating, so the confirmation
-          // (reference + bank details) survives a refresh or a return to the page
-          // even if the URL query is ever lost.
-          var gw = res.j.giveaway || {};
-          var order = { ref: res.j.reference, totalCents: res.j.totalCents, items: summary, placedAt: Date.now(), gwTickets: gw.tickets || 0, gwHandle: gw.handle || '', gwHandleError: gw.handleError || '' };
-          lsSet(LS_ORDER, order);
-          lsDel(LS_FIELDS); // order placed: clear the in-progress delivery fields
-          var q = new URLSearchParams({ ref: order.ref, total: String(order.totalCents), items: order.items });
-          if (gw.active && order.gwTickets) { q.set('gt', String(order.gwTickets)); if (order.gwHandle) q.set('gh', order.gwHandle); else if (order.gwHandleError) q.set('ge', order.gwHandleError); }
-          window.NPCart.clear();
-          window.location.href = 'checkout-success.html?' + q.toString();
-        })
-        .catch(function (err) { showErr(err.message || 'Something went wrong. Please try again.'); submitBtn.disabled = false; submitBtn.classList.remove('loading'); });
+      // Peptide Cartel is a bank-transfer store (PayID / bank transfer), verified
+      // by hand before dispatch. The order is placed with a unique reference and
+      // the success page shows the bank details plus a WhatsApp confirm. The
+      // reference ties the customer's transfer to their order.
+      try {
+        var _d = new Date();
+        var _pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        var ref = 'PC' + String(_d.getFullYear()).slice(2) + _pad(_d.getMonth() + 1) + _pad(_d.getDate()) + '-' + String(Math.floor(1000 + Math.random() * 9000));
+        var order = { ref: ref, totalCents: pr.totalCents, items: summary, customer: data, placedAt: Date.now() };
+        lsSet(LS_ORDER, order);
+        lsDel(LS_FIELDS); // order placed: clear the in-progress delivery fields
+        try { if (window.npTrack) npTrack('order', { valueCents: pr.totalCents, items: items.reduce(function (s, i) { return s + i.qty; }, 0), ref: ref }); } catch (e) {}
+        var q = new URLSearchParams({ ref: order.ref, total: String(order.totalCents), items: order.items });
+        window.NPCart.clear();
+        // brief pause so the button's loading state reads as "placing your order"
+        setTimeout(function () { window.location.href = 'checkout-success.html?' + q.toString(); }, 350);
+      } catch (err) {
+        showErr('Something went wrong placing your order. Please try again.');
+        submitBtn.disabled = false; submitBtn.classList.remove('loading');
+      }
     });
     function showErr(m) { if (errEl) { errEl.textContent = m; errEl.hidden = false; errEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
     return true;

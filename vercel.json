@@ -3,17 +3,6 @@
   "github": {
     "enabled": false
   },
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    }
-  ],
   "cleanUrls": false,
   "trailingSlash": false,
   "services": {

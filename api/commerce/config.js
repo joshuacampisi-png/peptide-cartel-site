@@ -129,15 +129,14 @@ const SHIPPING = {
    the site (checkout summary + success screen). Nothing here is a claim about a
    product; changing a bank detail happens here and only here.
    bankName is optional: when empty the "Bank" row is hidden. */
-// PLACEHOLDER — Peptide Cartel retailer bank details pending from Josh.
-// Do NOT go live until these are the retailer's real account. Nova's live
-// account (Michael Thor) was intentionally removed so no payment misroutes.
+// Peptide Cartel bank account (supplied by Josh 2026-10-28). Single source of
+// truth for every bank string on the site (checkout + success screen).
 const BANK = {
-  accountName: 'PEPTIDE CARTEL (pending)',
-  bsb: '000-000',
-  accountNumber: 'PENDING',
+  accountName: 'Mike T Gar',
+  bsb: '923100',
+  accountNumber: '321169098',
   bankName: '',
-  payid: 'PENDING',
+  payid: '0420 744 532',
 };
 
 /* Shown under the bank details on the checkout and success screen. */
@@ -277,7 +276,7 @@ const GIVEAWAY = {
 /* Display helper: a BSB as 3 + 3 with a space (923100 -> "923 100"). */
 function formatBsb(bsb) {
   const d = String(bsb || '').replace(/\D/g, '');
-  return d.length === 6 ? d.slice(0, 3) + ' ' + d.slice(3) : String(bsb || '');
+  return d.length === 6 ? d.slice(0, 3) + '-' + d.slice(3) : String(bsb || '');
 }
 
 /* Shipping cost in cents for a chosen method, given the post-discount order
