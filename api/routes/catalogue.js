@@ -23,7 +23,7 @@ const v = require('../lib/validate');
 // It is served from the API rather than typed into the front end so there is a single
 // source. Two hardcoded copies of a number is exactly how the live pen guide ended up
 // disagreeing with its own calculator.
-const WHATSAPP_NUMBER = process.env.NOVA_WHATSAPP_NUMBER || '61420744532';
+const WHATSAPP_NUMBER = process.env.NOVA_WHATSAPP_NUMBER || '61466984705';
 
 module.exports = function (route) {
 

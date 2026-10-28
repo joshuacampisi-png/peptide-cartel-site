@@ -39,7 +39,7 @@ try { PDP_COPY = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdp-copy.json'
 
 const SITE = 'https://peptidecartelaustralia.com';
 const NO_KITS = true; // Peptide Cartel: vials only, Full Kit variant removed sitewide.
-const WA = '61420744532';
+const WA = '61466984705';
 const ENQUIRE = "Hi Peptide Cartel, I'd like some help choosing a research peptide.";
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }

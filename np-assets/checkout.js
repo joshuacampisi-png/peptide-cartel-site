@@ -12,7 +12,7 @@
   function fmt(c) { return '$' + (c / 100).toFixed(2); }
 
   function cfg() { return (window.NP_SHOP && window.NP_SHOP.config) || {}; }
-  function waHref(msg) { return 'https://wa.me/' + (cfg().waNumber || '61420744532') + '?text=' + encodeURIComponent(msg); }
+  function waHref(msg) { return 'https://wa.me/' + (cfg().waNumber || '61466984705') + '?text=' + encodeURIComponent(msg); }
 
   // Durable, per-browser record of the last placed order + the in-progress
   // delivery details, so a refresh (or reopening the tab, or coming back from

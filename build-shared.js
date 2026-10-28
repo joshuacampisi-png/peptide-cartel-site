@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const WA = '61420744532';
+const WA = '61466984705';
 const COMMUNITY_URL = 'https://chat.whatsapp.com/LoozEf7ZXVABi0ewFsNpep?mode=gi_t';
 const USERS_ICON = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
 const communityFloat = '<a class="community-float" data-community="' + COMMUNITY_URL + '" href="' + COMMUNITY_URL + '" target="_blank" rel="noopener" aria-label="Join our WhatsApp community group">' + USERS_ICON + '<span class="lbl">Join our community</span></a>\n';

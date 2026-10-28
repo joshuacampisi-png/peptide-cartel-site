@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var WA_NUMBER = '61420744532';
+  var WA_NUMBER = '61466984705';
 
   /* ---------- WhatsApp links (data-wa [+ data-wa-msg]) ---------- */
   function waHref(msg) {
