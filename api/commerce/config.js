@@ -133,7 +133,7 @@ const SHIPPING = {
 // Do NOT go live until these are the retailer's real account. Nova's live
 // account (Michael Thor) was intentionally removed so no payment misroutes.
 const BANK = {
-  accountName: 'PEPTIDE CARTEL — PENDING',
+  accountName: 'PEPTIDE CARTEL (pending)',
   bsb: '000-000',
   accountNumber: 'PENDING',
   bankName: '',

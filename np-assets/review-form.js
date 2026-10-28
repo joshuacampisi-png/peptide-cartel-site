@@ -1,5 +1,5 @@
 /* =====================================================================
-   NovaPeptides review form — optional photo handling.
+   Peptide Cartel review form, optional photo handling.
 
    This is an EXTERNAL script on purpose. The review form is served under
    /api/review, and every /api/* response carries a strict CSP

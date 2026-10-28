@@ -113,7 +113,7 @@
   }
 
   // Small shield/check mark, the universal "verified" cue trusted-review widgets
-  // use. This is NovaPeptides' OWN verified-review system, not a third party.
+  // use. This is Peptide Cartel' OWN verified-review system, not a third party.
   var CHECK = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>';
 
   function render(el, data) {
@@ -126,7 +126,7 @@
     var brand =
       '<div class="nvr-brand">' +
         '<span class="nvr-brandmark">' + CHECK + '<span>Verified Reviews</span></span>' +
-        '<span class="nvr-brandnote">Real reviews from real NovaPeptides customers</span>' +
+        '<span class="nvr-brandnote">Real reviews from real Peptide Cartel customers</span>' +
       '</div>';
 
     // Only show the score header when there are real reviews (never a bare 0.0).

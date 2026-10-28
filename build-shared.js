@@ -15,7 +15,7 @@ const communityFloat = '<a class="community-float" data-community="' + COMMUNITY
 
 // Top scrolling announcement marquee (free shipping). Two identical seqs so the
 // CSS translateX(-50%) loops seamlessly; 10 items per seq keeps it gapless on wide screens.
-var _promoMsgs = ['PEPTIDE CARTEL — Science · Performance · Recovery', 'Free Express shipping over $250', 'Same day dispatch before 11am ⚡', 'Australian owned &amp; operated 🇦🇺', 'No limits'];
+var _promoMsgs = ['PEPTIDE CARTEL · Science · Performance · Recovery', 'Free Express shipping over $250', 'Same day dispatch before 11am ⚡', 'Australian owned &amp; operated 🇦🇺', 'No limits'];
 var _promoSeq = '';
 for (var _pi = 0; _pi < 6; _pi++) { for (var _mi = 0; _mi < _promoMsgs.length; _mi++) { _promoSeq += '<span class="promo-item">' + _promoMsgs[_mi] + '</span><span class="promo-sep" aria-hidden="true">·</span>'; } }
 const PROMO_MARQUEE = '<div class="promo-marquee"><span class="sr-only">Australian owned and operated. Free Express shipping over $250. Same day dispatch before 11am.</span><div class="promo-track" aria-hidden="true"><div class="promo-seq">' + _promoSeq + '</div><div class="promo-seq">' + _promoSeq + '</div></div></div>\n';
@@ -157,7 +157,9 @@ opts.complianceBar +
 '      <a href="shop-peptides.html">Shop</a>\n' +
 '      <a href="shop-peptides.html?cat=Oral%20Tablets">Oral Tablets</a>\n' +
 '      <a href="equipment.html">Equipment</a>\n' +
+'      <a href="pen-guide.html">Pen Guide</a>\n' +
 '      <a href="coas.html" class="hnav-verify">COAs</a>\n' +
+'      <a href="blog.html">Blog</a>\n' +
 '      <a href="contact.html">Contact</a>\n' +
 '    </nav>\n' +
 '    ' + CART_BUTTON + '\n' +
@@ -180,7 +182,9 @@ function drawer(msg) {
 '    <a href="shop-peptides.html">Shop</a>\n' +
 '    <a href="shop-peptides.html?cat=Oral%20Tablets">Oral Tablets</a>\n' +
 '    <a href="equipment.html">Equipment</a>\n' +
+'    <a href="pen-guide.html">Pen Guide &amp; dose tool</a>\n' +
 '    <a href="coas.html" class="md-verify"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg> View All COAs</a>\n' +
+'    <a href="blog.html">Blog &amp; guides</a>\n' +
 '    <a href="contact.html">Contact us</a>\n' +
 '    <a class="btn-wa md-cta" data-wa data-wa-msg="' + msg.replace(/"/g, '&quot;') + '" href="' + waHref(msg) + '" target="_blank" rel="noopener">' + WA_ICON + ' Chat on WhatsApp</a>\n' +
 '  </div>\n' +
@@ -199,6 +203,7 @@ function footerAndFloat(opts) {
 '        <p>Australian supplied research peptides, as complete kits with a verifiable Certificate of Analysis on every batch. Science · Performance · Recovery.</p>\n' +
 '      </div>\n' +
 '      <div class="foot-col"><div class="h">Catalogue</div><div class="links"><a href="shop-peptides.html">Shop all peptides</a><a href="shop-peptides.html?cat=Oral%20Tablets">Oral tablets</a><a href="equipment.html">Equipment</a><a href="coas.html">Certificates of analysis</a></div></div>\n' +
+'      <div class="foot-col"><div class="h">Learn</div><div class="links"><a href="pen-guide.html">Pen guide &amp; dose tool</a><a href="how-to-use-my-kit.html">How to use my kit</a><a href="blog.html">Blog &amp; guides</a></div></div>\n' +
 '      <div class="foot-col"><div class="h">Company</div><div class="links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="coas.html">Lab testing</a></div></div>\n' +
 '    </div>\n' +
 '    <p class="legal"><strong>Important:</strong> This site is a catalogue and educational resource supplied strictly for research and educational reference. It is not medical advice, a prescription, or a claim to diagnose, treat, cure or prevent any condition. Peptides referenced are investigational and not approved for human consumption. Always consult a qualified healthcare professional. © 2026 Peptide Cartel (by Pepology). All rights reserved.</p>\n' +

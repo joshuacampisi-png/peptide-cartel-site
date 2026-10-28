@@ -1,5 +1,5 @@
 /* =====================================================================
-   NovaPeptides — shared site behaviour (no dependencies)
+   Peptide Cartel, shared site behaviour (no dependencies)
    One source of truth for: nav dropdowns + mobile drawer, condensing
    header, scroll-progress, scrollspy section-nav, back-to-top,
    scroll-reveal, accessible modal helper, and WhatsApp links.
@@ -12,7 +12,7 @@
 
   /* ---------- WhatsApp links (data-wa [+ data-wa-msg]) ---------- */
   function waHref(msg) {
-    var text = msg || "Hi NovaPeptides, I'd like to ask about your research peptides.";
+    var text = msg || "Hi Peptide Cartel, I'd like to ask about your research peptides.";
     return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
   }
   [].forEach.call(document.querySelectorAll('[data-wa]'), function (el) {

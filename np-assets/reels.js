@@ -20,7 +20,7 @@
   'use strict';
 
   var AVATAR = 'np-assets/reels/nova-avatar.png';
-  var SHARE_URL = 'https://www.novapeptidesaustralia.com';
+  var SHARE_URL = 'https://www.peptidecartelaustralia.com';
 
   // src/poster live under np-assets/reels; captions are about Aussies using Nova.
   var REELS = [
@@ -138,7 +138,7 @@
 
     // handle (avatar + verified name)
     var handle = el('div', 'rl-handle',
-      '<img class="rl-ava" src="' + AVATAR + '" alt="NovaPeptides" width="30" height="30">' +
+      '<img class="rl-ava" src="' + AVATAR + '" alt="Peptide Cartel" width="30" height="30">' +
       '<span class="rl-name">novapeptides ' + SVG.verified + '</span>');
     card.appendChild(handle);
 

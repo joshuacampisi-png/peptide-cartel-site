@@ -315,7 +315,7 @@
           '<span class="cos-gw-go">&rsaquo;</span></a>';
     }
     var bank = cfg().bank || {};
-    var msg = 'Hi NovaPeptides, I have just placed an order and would like to confirm it.\n\n' +
+    var msg = 'Hi Peptide Cartel, I have just placed an order and would like to confirm it.\n\n' +
       'Reference: ' + ref + '\n' + (summary ? 'Items: ' + summary + '\n' : '') +
       'Total: ' + fmt(totalCents) + ' AUD\nPayment: Bank transfer';
     card.innerHTML =

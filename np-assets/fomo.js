@@ -1,5 +1,5 @@
 /* =====================================================================
-   np-assets/fomo.js, the NovaPeptides recent-purchase social proof popup.
+   np-assets/fomo.js, the Peptide Cartel recent-purchase social proof popup.
    Loaded site-wide (defer) via build-shared COMMERCE_JS.
 
    Shows cold, bank-transfer traffic that orders are happening: a small,

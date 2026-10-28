@@ -309,8 +309,8 @@ videoCards +
 '          <h3>Once your pen is loaded</h3>\n' +
 '          <div class="ht-nextlinks">\n' +
 '            <a class="ht-nextlink" href="pen-guide.html"><span>Pen &amp; dosing tool<small>Turn your amount into exact pen clicks, no maths.</small></span><span class="ht-nl-ic">' + ARROW + '</span></a>\n' +
-'            <a class="ht-nextlink" href="how-to-reconstitute-peptides.html"><span>Reconstitution guide<small>The full written walkthrough and mixing ratios.</small></span><span class="ht-nl-ic">' + ARROW + '</span></a>\n' +
-'            <a class="ht-nextlink" href="peptides.html"><span>Peptide research library<small>Read the science behind each peptide in your kit.</small></span><span class="ht-nl-ic">' + ARROW + '</span></a>\n' +
+'            <a class="ht-nextlink" href="pen-guide.html"><span>Reconstitution guide<small>The full written walkthrough and mixing ratios.</small></span><span class="ht-nl-ic">' + ARROW + '</span></a>\n' +
+'            <a class="ht-nextlink" href="shop-peptides.html"><span>Peptide research library<small>Read the science behind each peptide in your kit.</small></span><span class="ht-nl-ic">' + ARROW + '</span></a>\n' +
 '          </div>\n' +
 '        </div>\n' +
 '      </div>\n' +

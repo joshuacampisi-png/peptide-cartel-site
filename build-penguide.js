@@ -187,7 +187,7 @@ function build() {
             '            </span>\n' +
             '          </div>\n') +
         '          <div class="sim-basis" id="' + code + 'Basis"></div>\n' +
-        '          <img class="sim-penimg" src="np-assets/pen-hero.png" alt="NovaPeptides reusable dosing pen" width="1100" height="208">\n' +
+        '          <img class="sim-penimg" src="np-assets/pen-hero.png" alt="Peptide Cartel reusable dosing pen" width="1100" height="208">\n' +
         '          <div class="sim-readout" role="status" aria-live="polite" aria-atomic="true">\n' +
         '            <div class="sim-val sim-dose"><div class="n" id="' + code + 'Dose">' + startValue + '</div><div class="u">' + U + ' dose</div></div>\n' +
         '            <div class="sim-eq">=</div>\n' +
@@ -197,7 +197,7 @@ function build() {
         '          <input type="range" id="' + code + 'Slider" min="' + sliderMin + '" max="' + sliderMax + '" step="' + step + '" value="' + startValue + '" class="sim-range" aria-label="' + esc(name) + ' dose in ' + U + '">\n' +
         '          <div class="sim-scale"><span>' + unitStr(sliderMin, unit) + '</span><span>' + unitStr(mid, unit) + '</span><span>' + unitStr(sliderMax, unit) + '</span></div>\n' +
         '          <div class="sim-chips" id="' + code + 'Chips">\n' + chipBtns + '\n          </div>\n' +
-        '          <p class="sim-note">Dial in whole clicks. NovaPeptides has supplied research peptides to Australians for over 3 years, and every batch ships with a verifiable Novagen Certificate of Analysis.</p>\n' +
+        '          <p class="sim-note">Dial in whole clicks. Peptide Cartel supplies research peptides to Australians, and every batch ships with a verifiable Novagen Certificate of Analysis.</p>\n' +
         '        </div>\n' +
         '      </section>\n' +
         '      <section class="block">\n' +

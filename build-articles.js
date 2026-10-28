@@ -1,5 +1,5 @@
 /* =====================================================================
-   build-articles.js — NovaPeptides authority/resource pages (SEO blogs
+   build-articles.js - Peptide Cartel authority/resource pages (SEO blogs
    targeting keyword gaps: legality, comparisons, buying guides, how-tos).
    Reads articles-content.json. Shared chrome (build-shared) + loc.css.
    Run: node build-articles.js
@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const shared = require('./build-shared');
 
-const SITE = 'https://www.novapeptidesaustralia.com';
+const SITE = 'https://www.peptidecartelaustralia.com';
 const PUBLISH = '2026-06-25';
 
 const ACCENTS = {
@@ -114,12 +114,12 @@ const LINKS = {
   'BPC-157': 'bpc-157-peptide.html', 'TB-500': 'tb-500-peptide.html', 'KPV': 'kpv-peptide.html',
   'GLOW': 'glow-peptide-blend.html', 'GLOW blend': 'glow-peptide-blend.html', 'GLOW peptide blend': 'glow-peptide-blend.html',
   'Pen guide': 'pen-guide.html', 'Dose tool': 'pen-guide.html', 'Pen & dosing guide': 'pen-guide.html',
-  'Peptide guides': 'peptides.html', 'All guides': 'peptides.html',
+  'Peptide guides': 'shop-peptides.html', 'All guides': 'shop-peptides.html',
   'BPC-157 vs TB-500': 'bpc-157-vs-tb-500.html', 'Retatrutide vs Tirzepatide': 'retatrutide-vs-tirzepatide.html',
   'Bacteriostatic water': 'bacteriostatic-water-peptides.html', 'How to reconstitute peptides': 'how-to-reconstitute-peptides.html',
   'Where to buy research peptides in Australia': 'where-to-buy-research-peptides-australia.html',
   'Is BPC-157 legal in Australia': 'is-bpc-157-legal-australia.html', 'Retatrutide in Australia': 'retatrutide-australia.html',
-  'Sourcing & testing': 'sourcing-and-testing.html', 'Research-use-only': 'research-use-only.html',
+  'Sourcing & testing': 'research-use-only.html', 'Research-use-only': 'research-use-only.html',
   'What is a research peptide': 'what-is-a-research-peptide.html', 'What is a research peptide?': 'what-is-a-research-peptide.html',
   'How to read a peptide COA': 'how-to-read-a-peptide-coa.html', 'Certificate of Analysis': 'how-to-read-a-peptide-coa.html',
   'GHK-Cu vs BPC-157': 'ghk-cu-vs-bpc-157.html', 'Wolverine stack': 'wolverine-stack-guide.html', 'Wolverine Stack': 'wolverine-stack-guide.html',
@@ -132,7 +132,7 @@ const LINKS = {
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function txt(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function clampMeta(m) { m = String(m || '').trim(); if (m.length <= 160) return m; var c = m.slice(0, 158), sp = c.lastIndexOf(' '); if (sp > 120) c = c.slice(0, sp); return c.replace(/[\s,;:.]+$/, '') + '.'; }
-function cleanTitle(t) { return String(t || '').replace(/\s*[|–-]\s*NovaPeptides\s*$/i, '').trim(); }
+function cleanTitle(t) { return String(t || '').replace(/\s*[|-]\s*Peptide Cartel\s*$/i, '').trim(); }
 
 const CHECK = '<svg class="li-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 function block(b) {
@@ -217,15 +217,15 @@ function pageHtml(rec) {
   var title = cleanTitle(c.seo.title);
   var desc = clampMeta(c.seo.metaDescription);
   var og = SITE + '/' + meta.og;
-  var enquireMsg = 'Hi NovaPeptides, I have a question about ' + meta.crumb + '.';
+  var enquireMsg = 'Hi Peptide Cartel, I have a question about ' + meta.crumb + '.';
   var hasFaq = c.faq && c.faq.length;
 
   var graph = [
-    { '@type': 'Organization', '@id': SITE + '/#org', name: 'NovaPeptides', url: SITE + '/', logo: SITE + '/np-assets/logo-trim.png' },
-    { '@type': 'Article', headline: title, description: desc, image: og, datePublished: PUBLISH, dateModified: PUBLISH, author: { '@type': 'Organization', name: 'NovaPeptides Research Team' }, publisher: { '@id': SITE + '/#org' }, mainEntityOfPage: url, about: (c.seo.keywords || []).slice(0, 6) },
+    { '@type': 'Organization', '@id': SITE + '/#org', name: 'Peptide Cartel', url: SITE + '/', logo: SITE + '/np-assets/logo-trim.png' },
+    { '@type': 'Article', headline: title, description: desc, image: og, datePublished: PUBLISH, dateModified: PUBLISH, author: { '@type': 'Organization', name: 'Peptide Cartel Research Team' }, publisher: { '@id': SITE + '/#org' }, mainEntityOfPage: url, about: (c.seo.keywords || []).slice(0, 6) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Peptide guides', item: SITE + '/peptides.html' },
+      { '@type': 'ListItem', position: 2, name: 'Peptide guides', item: SITE + '/shop-peptides.html' },
       { '@type': 'ListItem', position: 3, name: meta.crumb, item: url },
     ] },
   ];
@@ -237,7 +237,7 @@ function pageHtml(rec) {
   var heroStyle = hasImg ? ' style="background-image:linear-gradient(120deg, rgba(12,59,40,.94) 0%, rgba(12,59,40,.74) 52%, rgba(26,97,68,.55) 100%), url(\'' + heroImg + '?v=20261018\'); background-size:cover; background-position:center;"' : '';
   return '<!DOCTYPE html>\n<html lang="en-AU">\n<head>\n' +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-    '<title>' + esc(title) + ' | NovaPeptides</title>\n<meta name="description" content="' + esc(desc) + '">\n' +
+    '<title>' + esc(title) + ' | Peptide Cartel</title>\n<meta name="description" content="' + esc(desc) + '">\n' +
     '<meta name="keywords" content="' + esc((c.seo.keywords || []).join(', ')) + '">\n' +
     '<meta name="robots" content="index, follow, max-image-preview:large">\n<meta name="theme-color" content="#0c3b28">\n' +
     '<link rel="canonical" href="' + url + '">\n<link rel="icon" type="image/png" href="np-assets/mark.png">\n' +
@@ -248,7 +248,7 @@ function pageHtml(rec) {
     '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) + '</script>\n' +
     '</head>\n<body>\n\n' +
     shared.header({ enquireMsg: enquireMsg }) +
-    shared.breadcrumb([{ name: 'Home', href: '/' }, { name: 'Peptide guides', href: 'peptides.html' }, { name: meta.crumb }]) +
+    shared.breadcrumb([{ name: 'Home', href: '/' }, { name: 'Peptide guides', href: 'shop-peptides.html' }, { name: meta.crumb }]) +
     '\n<main id="main">\n' +
     '  <div class="blog-hero"' + heroStyle + '><div class="bh-glow"></div>' + (hasImg ? '' : '<svg class="bh-net" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + NET + '</svg>') + '\n' +
     '    <div class="bh-inner"><div class="bh-eyebrow">' + txt(c.hero.eyebrow) + '</div><h1>' + txt(c.hero.h1) + '</h1><p class="bh-dek">' + txt(c.hero.dek) + '</p>' +
@@ -270,7 +270,7 @@ function build() {
     written.push(rec.key + '.html');
     console.log('  wrote', rec.key + '.html');
   });
-  console.log('\nGenerated ' + written.length + ' authority pages. (sitemap is owned by build-locations.js — run it last)');
+  console.log('\nGenerated ' + written.length + ' authority pages. (sitemap is owned by build-locations.js, run it last)');
   return written;
 }
 

@@ -1,5 +1,5 @@
 /* =====================================================================
-   np-assets/cart.js, the NovaPeptides cart. Loaded site-wide (defer).
+   np-assets/cart.js, the Peptide Cartel cart. Loaded site-wide (defer).
    Reads window.NP_SHOP (np-assets/shop-data.js) for the catalogue + config,
    keeps the cart in localStorage, renders the slide-in drawer, and mirrors the
    server pricing (Stack & Save, free shipping) for display. The server reprices

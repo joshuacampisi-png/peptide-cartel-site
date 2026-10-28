@@ -1,5 +1,5 @@
 /* =====================================================================
-   build-storageguide.js: the NovaPeptides "How to Store Peptides" guide
+   build-storageguide.js: the Peptide Cartel "How to Store Peptides" guide
    (rebuilds peptide-storage-and-shelf-life.html as an image-rich, easy-to-read
    guide, replacing the old text article at the same indexed URL).
 
@@ -19,12 +19,12 @@ const fs = require('fs');
 const path = require('path');
 const shared = require('./build-shared');
 
-const SITE = 'https://www.novapeptidesaustralia.com';
+const SITE = 'https://www.peptidecartelaustralia.com';
 const SLUG = 'peptide-storage-and-shelf-life.html';
 const URL = SITE + '/' + SLUG;
 const LAST_UPDATED_ISO = '2026-09-22';
 const LAST_UPDATED_HUMAN = '22 September 2026';
-const ENQUIRE = "Hi NovaPeptides, I have a question about storing research peptides.";
+const ENQUIRE = "Hi Peptide Cartel, I have a question about storing research peptides.";
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
 /* ---- sourced content (see header) --------------------------------------- */
@@ -102,8 +102,8 @@ const graph = {
       'datePublished': LAST_UPDATED_ISO,
       'dateModified': LAST_UPDATED_ISO,
       'inLanguage': 'en-AU',
-      'author': { '@type': 'Organization', 'name': 'NovaPeptides', 'url': SITE + '/' },
-      'publisher': { '@type': 'Organization', 'name': 'NovaPeptides', 'url': SITE + '/' },
+      'author': { '@type': 'Organization', 'name': 'Peptide Cartel', 'url': SITE + '/' },
+      'publisher': { '@type': 'Organization', 'name': 'Peptide Cartel', 'url': SITE + '/' },
       'mainEntityOfPage': { '@type': 'WebPage', '@id': URL }
     },
     {
@@ -168,7 +168,7 @@ const DESC = 'How to store research peptides in Australia, as freeze-dried powde
 const html =
 '<!doctype html>\n<html lang="en-AU">\n<head>\n' +
 '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-'<title>How to Store Peptides: Powder &amp; Reconstituted | NovaPeptides Guide</title>\n' +
+'<title>How to Store Peptides: Powder &amp; Reconstituted | Peptide Cartel Guide</title>\n' +
 '<meta name="description" content="' + esc(DESC) + '">\n' +
 '<link rel="canonical" href="' + URL + '">\n' +
 '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
@@ -182,12 +182,12 @@ shared.HEAD_ASSETS + STYLE +
 '</head>\n<body>\n' +
 shared.header({ enquireMsg: ENQUIRE }) +
 '<main class="stg">\n' +
-shared.breadcrumb([{ name: 'Home', href: '/' }, { name: 'Guides', href: 'peptides.html' }, { name: 'How to store peptides' }]) +
+shared.breadcrumb([{ name: 'Home', href: '/' }, { name: 'Guides', href: 'shop-peptides.html' }, { name: 'How to store peptides' }]) +
 
 '<p class="stg-up">Storage guide &middot; Last updated ' + LAST_UPDATED_HUMAN + '</p>\n' +
 '<h1>How to Store Peptides: Powder and Reconstituted</h1>\n' +
 '<p class="stg-lead">A plain-language guide to keeping research peptides stable, both as a freeze-dried powder before mixing and as a liquid once reconstituted, using the storage conditions peptide manufacturers actually recommend.</p>\n' +
-img(SITE + '/np-assets/whats-in-package-v2.jpg', 'A NovaPeptides research peptide kit with vials, bacteriostatic water and handling equipment', 1200, 675).replace('class="stg-img"', 'class="stg-hero"') +
+img(SITE + '/np-assets/whats-in-package-v2.jpg', 'A Peptide Cartel research peptide kit with vials, bacteriostatic water and handling equipment', 1200, 675).replace('class="stg-img"', 'class="stg-hero"') +
 '<div class="stg-flag"><strong>The short version.</strong> Keep the powder dry and out of light. A sealed vial is fine at room temperature for up to about 7 months; the fridge (2C to 8C) extends it to about 7 to 12 months, and the freezer at -20C is for 1 year or longer. Once mixed into liquid, keep it refrigerated and use it soon. Let a cold or frozen vial warm to room temperature before you open it, and keep everything out of direct light.</div>\n' +
 '<p class="stg-note">This is laboratory material-handling and stability information for products supplied strictly for laboratory research use only, not for human or veterinary use. It contains no dosing, administration or usage guidance. The temperatures and timeframes below are general guidance; storage times vary by compound and conditions, so the authoritative storage condition and expiry for any product is the one printed on its <a href="coas.html">Certificate of Analysis</a> or vial label.</p>\n' +
 
@@ -224,8 +224,8 @@ quickTableHtml() + '\n' +
 '<h2>Always follow your product\'s Certificate of Analysis</h2>\n' +
 '<div class="stg-row rev">' +
 '<div><p>Real shelf life is peptide-specific. Sequences with methionine, cysteine or tryptophan oxidise faster, and asparagine or glutamine deamidate, so no single number fits every compound. The figures in this guide are the general industry consensus for a well-kept vial. The condition and expiry that actually apply to your material are the ones printed on that batch\'s certificate.</p>' +
-'<p>Every NovaPeptides batch is matched to an independent <a href="coas.html">Certificate of Analysis</a> from Novagen Analytical Labs, verifiable by key on the lab\'s own website.</p></div>' +
-'<div class="stg-media">' + img(SITE + '/np-assets/novagen-coa.jpg', 'A Novagen Analytical Labs Certificate of Analysis for a NovaPeptides batch', 900, 1160) + '<div class="cap">The batch certificate is the authoritative source for storage and expiry.</div></div>' +
+'<p>Every Peptide Cartel batch is matched to an independent <a href="coas.html">Certificate of Analysis</a> from Novagen Analytical Labs, verifiable by key on the lab\'s own website.</p></div>' +
+'<div class="stg-media">' + img(SITE + '/np-assets/novagen-coa.jpg', 'A Novagen Analytical Labs Certificate of Analysis for a Peptide Cartel batch', 900, 1160) + '<div class="cap">The batch certificate is the authoritative source for storage and expiry.</div></div>' +
 '</div>\n' +
 
 /* FAQ */
@@ -234,7 +234,7 @@ faqHtml() + '\n' +
 
 /* CTA */
 '<div class="stg-cta"><a class="stg-btn" href="equipment.html">Shop storage &amp; reconstitution equipment</a><a class="stg-btn ghost" href="shop-peptides.html">Browse the research range</a></div>\n' +
-'<p class="stg-note">General peptide storage guidance. Storage times vary by compound and conditions, so always follow the storage condition and expiry printed on your product&rsquo;s Certificate of Analysis or vial label. NovaPeptides products are supplied for laboratory research use only, not for human or veterinary consumption.</p>\n' +
+'<p class="stg-note">General peptide storage guidance. Storage times vary by compound and conditions, so always follow the storage condition and expiry printed on your product&rsquo;s Certificate of Analysis or vial label. Peptide Cartel products are supplied for laboratory research use only, not for human or veterinary consumption.</p>\n' +
 
 '</main>\n' +
 shared.footerAndFloat({ enquireMsg: ENQUIRE }) +

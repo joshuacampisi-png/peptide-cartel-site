@@ -602,7 +602,7 @@ function pdp(p) {
     { q: 'Is ' + p.name + ' for human use?', a: 'No. Everything on Peptide Cartel is supplied strictly for laboratory research and educational reference.' },
     (p.noKit
       ? { q: 'Do the tablets need reconstitution or any equipment?', a: 'No. The tablets are ready as they are, with no bacteriostatic water, no mixing and no needles. Each pack is a bottle of 25 tablets' + (p.tabletStrength ? ' at ' + p.tabletStrength + ' each' : '') + ', and you can buy 1, 2 or 3 packs.' }
-      : { q: 'How is ' + p.name + ' supplied?', a: 'As a single research vial at your chosen strength. Every batch is independently tested by Novagen with a Certificate of Analysis you can verify before you buy. Reconstitution gear — bacteriostatic water, pins and syringes — is available separately in our Equipment range.' }),
+      : { q: 'How is ' + p.name + ' supplied?', a: 'As a single research vial at your chosen strength. Every batch is independently tested by Novagen with a Certificate of Analysis you can verify before you buy. Reconstitution gear (bacteriostatic water, pins and syringes) is available separately in our Equipment range.' }),
     { q: 'How do I know it is what it says it is?', a: cert ? 'Every batch is tested by ' + certs.NOVAGEN_LAB_NAME + '. This batch passed at ' + cert.purity + ' purity. You can open the certificate on the lab\'s own register from the button above.' : 'Every batch ships with a verifiable Certificate of Analysis.' },
     { q: 'How does shipping work?', a: 'Standard tracked shipping is $' + cfg.SHIPPING.methods[0].priceAud + ' and Express tracked is $' + cfg.SHIPPING.methods[1].priceAud + ' Australia wide, with free Express shipping once your order is over $' + cfg.FREE_SHIPPING.thresholdAud + '.' },
   ];
@@ -700,7 +700,7 @@ function pdp(p) {
     '            <li><a href="shop-' + attr(injSlug) + '.html">' + esc(injName) + ' injectable vials</a></li>\n' +
     '            <li><a href="shop-peptides.html?cat=Oral%20Tablets">All oral peptide tablets</a></li>\n' +
     '            <li><a href="coas.html">Every batch certificate of analysis</a></li>\n' +
-    '            <li><a href="peptides.html">The research peptide library</a></li>\n' +
+    '            <li><a href="shop-peptides.html">The research peptide library</a></li>\n' +
     '          </ul>\n' +
     '        </div>\n'
   ) : '';
@@ -770,7 +770,7 @@ function pdp(p) {
     specTable +
     (p.oral ? oralInfoHtml : (NO_KITS ? (
     '        <h2>What you get</h2>\n' +
-    '        <p>Supplied as a single research vial of ' + esc(p.name) + ' at your chosen strength. Every batch is independently tested by Novagen, with a Certificate of Analysis you can verify before you buy. Reconstitution gear — bacteriostatic water, pins and syringes — is available in <a href="equipment.html">Equipment</a>.</p>\n'
+    '        <p>Supplied as a single research vial of ' + esc(p.name) + ' at your chosen strength. Every batch is independently tested by Novagen, with a Certificate of Analysis you can verify before you buy. Reconstitution gear (bacteriostatic water, pins and syringes) is available in <a href="equipment.html">Equipment</a>.</p>\n'
     ) : (
     '        <h2>The Full Kit</h2>\n' +
     '        <figure class="pdp-kit-figure"><img src="' + A + attr(cat.KIT_IMAGE) + '?v=20260928" alt="' + attr(p.name + ' Full Kit contents: reusable dosing pen, bacteriostatic water, needles and thermal carry case') + '" width="1100" height="1100" loading="lazy"></figure>\n' +

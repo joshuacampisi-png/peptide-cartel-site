@@ -13,7 +13,7 @@ const path = require('path');
 const shared = require('./build-shared');
 
 const SITE = 'https://peptidecartelaustralia.com';
-const TITLE = 'Peptide Cartel — Premium Research Peptides | Science · Performance · Recovery';
+const TITLE = 'Peptide Cartel: Premium Research Peptides | Science · Performance · Recovery';
 const DESC = 'Peptide Cartel (by Pepology): lab-verified Australian research peptides supplied as complete kits with a Novagen Certificate of Analysis on every batch. Same-day dispatch. Research use only.';
 
 const CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
@@ -43,7 +43,7 @@ const head =
 '<meta property="og:image" content="' + SITE + '/np-assets/brand/og-share.jpg">\n' +
 '<meta property="og:image:width" content="1200">\n' +
 '<meta property="og:image:height" content="630">\n' +
-'<meta property="og:image:alt" content="Peptide Cartel — Science, Performance, Recovery. No Limits.">\n' +
+'<meta property="og:image:alt" content="Peptide Cartel: Science, Performance, Recovery. No Limits.">\n' +
 '<meta name="twitter:card" content="summary_large_image">\n' +
 '<meta name="twitter:title" content="' + TITLE + '">\n' +
 '<meta name="twitter:description" content="' + DESC + '">\n' +
@@ -92,7 +92,7 @@ const hero =
 '<section class="lhero pc-hero" aria-label="Peptide Cartel">\n' +
 '  <span class="glow" aria-hidden="true"></span>\n' +
 '  <div class="pc-hero-inner">\n' +
-'    <img class="pc-emblem" src="np-assets/brand/logo-emblem.png?v=3" alt="Peptide Cartel — Science, Performance, Recovery. No Limits." width="770" height="942" fetchpriority="high">\n' +
+'    <img class="pc-emblem" src="np-assets/brand/logo-emblem.png?v=3" alt="Peptide Cartel: Science, Performance, Recovery. No Limits." width="770" height="942" fetchpriority="high">\n' +
 '    <p class="lead">Lab-verified research peptides, Australian supplied, with a Novagen Certificate of Analysis on every single batch. Same-day dispatch, discreet delivery.</p>\n' +
 '    <div class="pc-cta">\n' +
 '      <a class="btn-enquire" href="shop-peptides.html">Shop the range ' + shared.ARROW + '</a>\n' +
@@ -120,7 +120,7 @@ const why =
 '  <div class="wrap">\n' +
 '    <div class="center-head"><div class="eyebrow" style="justify-content:center">WHY RUN WITH US</div><h2 class="section-title">Built for people who don\'t cut corners</h2></div>\n' +
 '    <div class="pc-vgrid">\n' +
-'      ' + valueCard(SHIELD, 'Verified, not promised', 'Independent Novagen lab testing on every batch. Scan the COA before you ever open the box — purity, identity and result, all public.') + '\n' +
+'      ' + valueCard(SHIELD, 'Verified, not promised', 'Independent Novagen lab testing on every batch. Scan the COA before you ever open the box: purity, identity and result, all public.') + '\n' +
 '      ' + valueCard(BOX, 'Lab-tested vials', 'Every compound ships as a sealed research vial at your chosen strength, with its own published Certificate of Analysis. Reconstitution gear available separately.') + '\n' +
 '      ' + valueCard(BOLT, 'Fast &amp; discreet', 'Order before 11am and it ships the same day, plain packaging, tracked Australia-wide. Free Express over $250.') + '\n' +
 '    </div>\n' +

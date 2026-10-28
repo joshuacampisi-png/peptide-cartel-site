@@ -1,5 +1,5 @@
 /* =====================================================================
-   build-blogs.js  —  NovaPeptides premium peptide-guide generator
+   build-blogs.js - Peptide Cartel premium peptide-guide generator
    ---------------------------------------------------------------------
    Single source of truth for the per-peptide research guides.
    Content (SEO + sections + FAQ) comes from blog-content.json (produced
@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const shared = require('./build-shared');
 
-const SITE = 'https://www.novapeptidesaustralia.com';
+const SITE = 'https://www.peptidecartelaustralia.com';
 const PUBLISH_DATE = '2026-06-24';
 const WA = '61420744532';
 
@@ -31,43 +31,43 @@ const REGISTRY = {
   'retatrutide': {
     slug: 'retatrutide-peptide',
     kitImage: 'np-assets/rt60-kit-v2.jpg', kitName: 'the Retatrutide research kit', kitSpec: 'Retatrutide',
-    waMsg: "Hi NovaPeptides, I'm interested in the Retatrutide kit.",
-    coa: { src: 'np-assets/novagen-coa.jpg', alt: 'Novagen Certificate of Analysis for NovaPeptides Retatrutide, 99.8% purity', stat: '99.8%', sub: 'Verified · batch-tested purity' },
+    waMsg: "Hi Peptide Cartel, I'm interested in the Retatrutide kit.",
+    coa: { src: 'np-assets/novagen-coa.jpg', alt: 'Novagen Certificate of Analysis for Peptide Cartel Retatrutide, 99.8% purity', stat: '99.8%', sub: 'Verified · batch-tested purity' },
   },
   'bpc-157': {
     slug: 'bpc-157-peptide',
     kitImage: 'np-assets/wolverine-kit.jpg', kitName: 'the Wolverine Stack', kitSpec: 'BPC-157 + TB-500',
-    waMsg: "Hi NovaPeptides, I'm interested in BPC-157 (the Wolverine Stack).",
+    waMsg: "Hi Peptide Cartel, I'm interested in BPC-157 (the Wolverine Stack).",
     coa: { src: 'np-assets/novagen-coa-wolverine.jpg', alt: 'Novagen Certificate of Analysis for the Wolverine Stack, BPC-157 and TB-500', stat: 'Verified', sub: 'Verified · BPC-157 + TB-500 blend' },
   },
   'tb-500': {
     slug: 'tb-500-peptide',
     kitImage: 'np-assets/wolverine-kit.jpg', kitName: 'the Wolverine Stack', kitSpec: 'BPC-157 + TB-500',
-    waMsg: "Hi NovaPeptides, I'm interested in TB-500 (the Wolverine Stack).",
+    waMsg: "Hi Peptide Cartel, I'm interested in TB-500 (the Wolverine Stack).",
     coa: { src: 'np-assets/novagen-coa-wolverine.jpg', alt: 'Novagen Certificate of Analysis for the Wolverine Stack, BPC-157 and TB-500', stat: 'Verified', sub: 'Verified · BPC-157 + TB-500 blend' },
   },
   'kpv': {
     slug: 'kpv-peptide',
     kitImage: 'np-assets/klow-kit.jpg', kitName: 'the KLOW blend', kitSpec: 'GHK-Cu · BPC-157 · TB-500 · KPV',
-    waMsg: "Hi NovaPeptides, I'm interested in KPV (the KLOW blend).",
+    waMsg: "Hi Peptide Cartel, I'm interested in KPV (the KLOW blend).",
     coa: { src: 'np-assets/coa-klow-novagen.jpg', alt: 'Novagen Certificate of Analysis for the KLOW peptide blend', stat: 'Verified', sub: 'Verified · four-peptide blend' },
   },
   'ghk-cu': {
     slug: 'ghk-cu-copper-peptide',
     kitImage: 'np-assets/glow-kit-v2.jpg', kitName: 'the GLOW blend', kitSpec: 'GHK-Cu · BPC-157 · TB-500',
-    waMsg: "Hi NovaPeptides, I'm interested in GHK-Cu (the GLOW blend).",
+    waMsg: "Hi Peptide Cartel, I'm interested in GHK-Cu (the GLOW blend).",
     coa: { src: 'np-assets/novagen-coa-ghkcu.jpg', alt: 'Novagen Certificate of Analysis for the GLOW blend containing GHK-Cu', stat: 'Verified', sub: 'Verified · GLOW blend' },
   },
   'ss-31': {
     slug: 'ss-31-elamipretide',
     kitImage: 'np-assets/ss31-kit.jpg', kitName: 'the SS-31 research kit', kitSpec: 'Elamipretide 30mg',
-    waMsg: "Hi NovaPeptides, I'm interested in the SS-31 (Elamipretide) kit.",
-    coa: { src: 'np-assets/novagen-coa-ss31.jpg', alt: 'Novagen Certificate of Analysis for NovaPeptides SS-31, 99.7% purity', stat: '99.7%', sub: 'Verified · batch-tested purity' },
+    waMsg: "Hi Peptide Cartel, I'm interested in the SS-31 (Elamipretide) kit.",
+    coa: { src: 'np-assets/novagen-coa-ss31.jpg', alt: 'Novagen Certificate of Analysis for Peptide Cartel SS-31, 99.7% purity', stat: '99.7%', sub: 'Verified · batch-tested purity' },
   },
   'tesamorelin': {
     slug: 'tesamorelin-peptide',
     kitImage: 'np-assets/whats-in-package-v2.jpg', kitName: 'the Tesamorelin research kit', kitSpec: 'Tesamorelin',
-    waMsg: "Hi NovaPeptides, I'm interested in the Tesamorelin research kit.",
+    waMsg: "Hi Peptide Cartel, I'm interested in the Tesamorelin research kit.",
   },
 };
 
@@ -96,8 +96,8 @@ function txt(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 function waLink(msg) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
-// SEO titles sometimes already carry "| NovaPeptides"; strip it so we don't double-brand.
-function cleanTitle(t) { return String(t || '').replace(/\s*[|–-]\s*NovaPeptides\s*$/i, '').trim(); }
+// SEO titles sometimes already carry "| Peptide Cartel"; strip it so we don't double-brand.
+function cleanTitle(t) { return String(t || '').replace(/\s*[|-]\s*Peptide Cartel\s*$/i, '').trim(); }
 // Keep meta descriptions inside Google's ~160-char display window, trimmed on a word boundary.
 function clampMeta(m) {
   m = String(m || '').trim();
@@ -193,12 +193,12 @@ function page(blog) {
   var jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', '@id': SITE + '/#org', name: 'NovaPeptides', url: SITE + '/', logo: SITE + '/np-assets/logo-trim.png' },
+      { '@type': 'Organization', '@id': SITE + '/#org', name: 'Peptide Cartel', url: SITE + '/', logo: SITE + '/np-assets/logo-trim.png' },
       {
         '@type': 'Article', headline: pageTitle,
         description: metaDesc, image: ogImg,
         datePublished: PUBLISH_DATE, dateModified: PUBLISH_DATE,
-        author: { '@type': 'Organization', name: 'NovaPeptides' },
+        author: { '@type': 'Organization', name: 'Peptide Cartel' },
         publisher: { '@id': SITE + '/#org' },
         mainEntityOfPage: url,
         about: (seo.keywords || []).slice(0, 6),
@@ -217,9 +217,9 @@ function page(blog) {
 
   var coaBlock =
     '<section class="blog-sec" id="coa-report">\n<h2>Verified by Novagen Laboratories</h2>\n' +
-    '<p>Every NovaPeptides batch, including the ' + txt(c.peptideName) + ' in ' + txt(reg.kitName) + ', ships with a verifiable <strong>Novagen Laboratories</strong> Certificate of Analysis covering identity, content and purity. Each certificate carries a unique key so you can confirm it is genuine yourself.</p>\n' +
+    '<p>Every Peptide Cartel batch, including the ' + txt(c.peptideName) + ' in ' + txt(reg.kitName) + ', ships with a verifiable <strong>Novagen Laboratories</strong> Certificate of Analysis covering identity, content and purity. Each certificate carries a unique key so you can confirm it is genuine yourself.</p>\n' +
     '<div class="coa">\n<div class="coa-inner">\n' +
-    '<img src="np-assets/novagen-coa.jpg" alt="Example Novagen Laboratories Certificate of Analysis for a NovaPeptides research batch" width="1024" height="1536" loading="lazy">\n' +
+    '<img src="np-assets/novagen-coa.jpg" alt="Example Novagen Laboratories Certificate of Analysis for a Peptide Cartel research batch" width="1024" height="1536" loading="lazy">\n' +
     '<div class="coa-body">\n<div class="eyebrow">REAL CERTIFICATE OF ANALYSIS · NOVAGEN LABORATORIES</div>\n' +
     '<h2>Verify any batch yourself</h2>\n' +
     '<p>No smoke, no mirrors. Copy the unique key printed on the COA, enter it at Novagen Laboratories, and the certificate is confirmed as genuine. Ask us on WhatsApp and we will send the report for your current batch.</p>\n' +
@@ -227,10 +227,10 @@ function page(blog) {
     '</div>\n</div>\n</div>\n</section>';
 
   var kitBlock =
-    '<section class="blog-sec" id="get-the-kit">\n<h2>How to research ' + txt(c.peptideName) + ' with NovaPeptides</h2>\n' +
-    '<p>At NovaPeptides, ' + txt(c.peptideName) + ' is supplied within ' + txt(reg.kitName) + ' as a complete, ready-to-assemble research kit rather than a loose vial, with the reusable dosing pen, bacteriostatic water, needle heads, an extraction syringe and a thermal hard case, plus a verifiable Novagen Laboratories Certificate of Analysis. Because the right concentration depends on how much bacteriostatic water you reconstitute with, we keep the click-by-click method on a U-100 pen in one place.</p>\n' +
+    '<section class="blog-sec" id="get-the-kit">\n<h2>How to research ' + txt(c.peptideName) + ' with Peptide Cartel</h2>\n' +
+    '<p>At Peptide Cartel, ' + txt(c.peptideName) + ' is supplied within ' + txt(reg.kitName) + ' as a complete, ready-to-assemble research kit rather than a loose vial, with the reusable dosing pen, bacteriostatic water, needle heads, an extraction syringe and a thermal hard case, plus a verifiable Novagen Laboratories Certificate of Analysis. Because the right concentration depends on how much bacteriostatic water you reconstitute with, we keep the click-by-click method on a U-100 pen in one place.</p>\n' +
     '<div class="kit-promo">\n' +
-    '<img src="' + esc(reg.kitImage) + '" alt="' + esc(c.peptideName + ' research kit from NovaPeptides') + '" width="600" height="600" loading="lazy">\n' +
+    '<img src="' + esc(reg.kitImage) + '" alt="' + esc(c.peptideName + ' research kit from Peptide Cartel') + '" width="600" height="600" loading="lazy">\n' +
     '<div class="kp-body">\n<span class="kp-pill">' + txt(c.category) + '</span>\n' +
     '<h3>' + txt(reg.kitName.replace(/^the /, '').replace(/\b\w/, function (m) { return m.toUpperCase(); })) + '</h3>\n' +
     '<p>Contains ' + txt(c.peptideName) + ', supplied as a complete, ready-to-assemble research kit. Research use only.</p>\n' +
@@ -243,7 +243,7 @@ function page(blog) {
   return '<!DOCTYPE html>\n<html lang="en-AU">\n<head>\n' +
 '<meta charset="utf-8">\n' +
 '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
-'<title>' + esc(pageTitle) + ' | NovaPeptides</title>\n' +
+'<title>' + esc(pageTitle) + ' | Peptide Cartel</title>\n' +
 '<meta name="description" content="' + esc(metaDesc) + '">\n' +
 '<meta name="keywords" content="' + esc((seo.keywords || []).join(', ')) + '">\n' +
 '<meta name="robots" content="index, follow, max-image-preview:large">\n' +
@@ -263,8 +263,8 @@ function page(blog) {
 '<style>\n' + STYLE(theme) + '\n</style>\n' +
 '<script type="application/ld+json">' + JSON.stringify(jsonld) + '</script>\n' +
 '</head>\n<body class="blogpage">\n\n' +
-shared.header({ enquireMsg: 'Hi NovaPeptides, I have a question about ' + c.peptideName + '.' }) +
-shared.breadcrumb([{ name: 'Home', href: '/' }, { name: 'Peptide guides', href: 'peptides.html' }, { name: c.peptideName }]) +
+shared.header({ enquireMsg: 'Hi Peptide Cartel, I have a question about ' + c.peptideName + '.' }) +
+shared.breadcrumb([{ name: 'Home', href: '/' }, { name: 'Peptide guides', href: 'shop-peptides.html' }, { name: c.peptideName }]) +
 '\n<main id="main">\n' +
 // HERO
 '  <div class="blog-hero"' + heroStyle + '>\n    <div class="bh-glow"></div>\n    ' + (hasArt ? '' : '<svg class="bh-net" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + NET_SVG + '</svg>') + '\n' +
@@ -430,21 +430,21 @@ const SCRIPT = '<script>\n' +
 function build() {
   var dataPath = path.join(__dirname, 'blog-content.json');
   if (!fs.existsSync(dataPath)) {
-    console.error('blog-content.json not found — run the content workflow first.');
+    console.error('blog-content.json not found, run the content workflow first.');
     process.exit(1);
   }
   var blogs = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   var written = [];
   blogs.forEach(function (blog) {
     var reg = REGISTRY[blog.key];
-    if (!reg) { console.warn('No registry entry for', blog.key, '— skipping'); return; }
+    if (!reg) { console.warn('No registry entry for', blog.key, 'skipping'); return; }
     var file = path.join(__dirname, reg.slug + '.html');
     fs.writeFileSync(file, page(blog));
     written.push(reg.slug + '.html');
     console.log('wrote', reg.slug + '.html');
   });
 
-  // NOTE: sitemap.xml is owned by build-locations.js (single source of truth) — run it last.
+  // NOTE: sitemap.xml is owned by build-locations.js (single source of truth), run it last.
   console.log('\nDone. Wrote ' + written.length + ' guides:\n  ' + written.join('\n  '));
 }
 
