@@ -15,7 +15,7 @@ const shared = require('./build-shared');
 
 const SITE = 'https://www.peptidecartelaustralia.com';
 const PUBLISH_DATE = '2026-06-24';
-const WA = '61420744532';
+const WA = '61466984705';
 
 /* ---- accent themes (mirror the kit pill colours) ---- */
 const ACCENTS = {
