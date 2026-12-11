@@ -106,6 +106,29 @@
   .av-val{ font-family:var(--mono); font-size:13px; font-weight:700; color:var(--gold-bright); white-space:nowrap; }
   .av-val small{ color:var(--muted); font-weight:500; margin-left:5px; }
   .av-note{ font-size:12px; color:var(--muted); margin-top:12px; line-height:1.45; }
+  /* ---- Live Australia map ---- */
+  .map-card{ background:linear-gradient(160deg,#121212,#0C0C0C); border:1px solid var(--line2); border-radius:20px; padding:22px 22px 18px; margin-bottom:18px; box-shadow:0 16px 50px rgba(0,0,0,.5); position:relative; overflow:hidden; }
+  .map-card::before{ content:''; position:absolute; inset:0; background:radial-gradient(120% 90% at 50% -10%, rgba(201,162,39,.10), transparent 60%); pointer-events:none; }
+  .map-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:4px; position:relative; }
+  .map-head b{ font-family:var(--display); font-weight:400; letter-spacing:.04em; font-size:22px; color:var(--gold-bright); }
+  .map-head span{ font-size:12.5px; color:var(--muted); margin-left:auto; }
+  .map-sub{ font-size:13px; color:var(--ink); margin:0 0 10px; position:relative; }
+  .map-sub b{ color:var(--gold-bright); }
+  .map-wrap{ position:relative; width:100%; }
+  .map-svg{ display:block; width:100%; height:auto; }
+  .au-land{ fill:#191919; stroke:rgba(201,162,39,.35); stroke-width:1.4; stroke-linejoin:round; }
+  .au-grid{ stroke:rgba(255,255,255,.04); stroke-width:1; }
+  .dot-live{ fill:var(--gold-bright); }
+  .dot-live-halo{ fill:rgba(232,198,107,.25); animation:pulse 2.4s ease-out infinite; transform-box:fill-box; transform-origin:center; }
+  .dot-recent{ fill:rgba(201,162,39,.45); }
+  @keyframes pulse{ 0%{ transform:scale(.6); opacity:.9; } 70%{ transform:scale(2.4); opacity:0; } 100%{ opacity:0; } }
+  .map-legend{ display:flex; gap:18px; flex-wrap:wrap; margin-top:12px; font-size:12.5px; color:var(--muted); position:relative; }
+  .map-legend span{ display:inline-flex; align-items:center; gap:7px; }
+  .map-legend i{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .map-cities{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; position:relative; }
+  .map-city{ display:inline-flex; align-items:center; gap:7px; background:rgba(201,162,39,.08); border:1px solid var(--line2); border-radius:999px; padding:6px 12px; font-size:12.5px; color:var(--text); }
+  .map-city b{ color:var(--gold-bright); font-weight:800; }
+  .map-empty{ text-align:center; color:var(--muted); font-size:13px; padding:30px 10px; position:relative; }
   .gsc-range{ font-size:12px; color:var(--muted); margin-bottom:10px; }
   .gsc-note{ font-size:13px; color:var(--muted); line-height:1.5; }
   .gsc-note code{ background:var(--card2); color:var(--gold-bright); padding:1px 6px; border-radius:5px; font-size:12px; }
@@ -356,7 +379,7 @@
   var EMBEDDED_KEY = 'pck_cartel_dash_7f3a9c2e5b1d4a86';
   // Peptide Cartel backend URL. Set this once the backend is deployed; leave it
   // empty to use the same-origin API (the server that serves this dashboard).
-  const CARTEL_API_BASE = 'https://pc-api-production-f0b0.up.railway.app'; // set to the Peptide Cartel backend URL once deployed
+  const CARTEL_API_BASE = ''; // same-origin: the Vercel site proxies /api/* to the Render backend, and Render serves this dashboard directly too
   // API base. Same-origin when served by the Cartel backend (localhost or the
   // same origin); otherwise it targets CARTEL_API_BASE. Override with
   // ?api=https://... or localStorage 'pc_dash_api'.
@@ -450,7 +473,8 @@
   var poller = null;
   function fmtDur(sec){ sec=Math.max(0,Math.round(sec)); if(sec<60) return sec+'s'; var m=Math.floor(sec/60), s=sec%60; if(m<60) return m+'m'+(s?(' '+s+'s'):''); var h=Math.floor(m/60); return h+'h '+(m%60)+'m'; }
   var anRange='d7', liveData=null;
-  var RANGE_LABEL={today:'Today',yesterday:'Yesterday',d7:'Last 7 days',d30:'Last 30 days'};
+  var RANGE_LABEL={today:'Today',yesterday:'Yesterday',d7:'Last 7 days',d14:'Last 14 days',d30:'Last 30 days'};
+  var RANGE_KEYS=['today','yesterday','d7','d14','d30'];
   function loadSessions(){
     fetch(API + '/api/sessions?key=' + encodeURIComponent(key), { headers: { 'x-orders-key': key } })
       .then(function(r){ return r.ok ? r.json() : null; })
@@ -482,7 +506,7 @@
   }
   function renderAnalytics(j){
     var R=j.ranges||{}; var cur=R[anRange]||{};
-    var tabs=['today','yesterday','d7','d30'].map(function(k){ return '<button type="button" class="an-tab'+(anRange===k?' is-on':'')+'" data-an="'+k+'">'+RANGE_LABEL[k]+'</button>'; }).join('');
+    var tabs=RANGE_KEYS.map(function(k){ return '<button type="button" class="an-tab'+(anRange===k?' is-on':'')+'" data-an="'+k+'">'+RANGE_LABEL[k]+'</button>'; }).join('');
     var conv=cur.visitors?(cur.orders/cur.visitors*100):0;
     var metrics=[
       ['Visitors',(cur.visitors||0)],['Page views',(cur.pageviews||0)],['Searches',(cur.searches||0)],['Add to cart',(cur.atc||0)],
@@ -553,11 +577,9 @@
     var frac=(typeof S.dayElapsedFrac==='number')?S.dayElapsedFrac:1;
     function pv(f){ if(!prev) return null; var v=prev[f]; if(v==null) return null; return (range==='today'? v*frac : v); }
     var visits=Number(s.visitors)||0;
-    var landerVisits=Number(s.advertorialArrivals)||0;
-    var tabs=['today','yesterday','d7','d30'].map(function(k){
+    var tabs=RANGE_KEYS.map(function(k){
       return '<button type="button" class="an-tab'+(range===k?' is-on':'')+'" data-an="'+k+'">'+RANGE_LABEL[k]+'</button>'; }).join('');
     var tiles=[
-      heroTile('Visits from landing pages', fmtNum(landerVisits), { delta:heroDelta(landerVisits,pv('advertorialArrivals')), sub: visits?(hPct(landerVisits/visits*100,0)+' of all visits'):'arrivals from a landing page' }),
       heroTile('Website visitors', fmtNum(s.uniqueVisitors||0), { delta:heroDelta(s.uniqueVisitors,pv('uniqueVisitors')), sub:(fmtNum(s.newVisitors||0)+' new, '+fmtNum(s.returning||0)+' returning') }),
       heroTile('Visits', fmtNum(visits), { delta:heroDelta(visits,pv('visitors')), sub:(fmtNum(s.pageviews||0)+' page views') }),
       heroTile('Added to cart', fmtNum(s.atc||0), { delta:heroDelta(s.atc,pv('atc')), sub: visits?(hPct((s.atc||0)/visits*100)+' of visits'):'add to cart taps' }),
@@ -574,19 +596,106 @@
       '<div class="kpi-grid">'+tiles+'</div>'+
       '<div class="kpi-foot">'+foot+'</div></div>';
   }
-  /* ---- traffic avenues: where sessions actually come from, split out of the
-     headline so the main tiles stay clean. Landing pages + Facebook/Instagram +
-     Direct are the Meta funnel; Google + ChatGPT are the only organic sources. ---- */
+  /* ---- Live Australia map: where visitors are RIGHT NOW. Every visitor with a
+     resolved geo (from the backend's ip-api lookup) is plotted on a real lat/lng
+     projection, so a dot lands exactly on the coastline it belongs to. Online
+     visitors pulse gold; recent (last 30 min) are a dimmer static dot. Dots are
+     clustered by city so a busy city reads as one larger marker, not a smear. ---- */
+  // viewBox 1000 x 760. lng 112..154 -> x 30..970 ; lat -9..-44 -> y 30..730.
+  function auProj(lng,lat){
+    var x = 30 + (lng - 112) / 42 * 940;
+    var y = 30 + ((-9) - lat) / 35 * 700;
+    return [x, y];
+  }
+  // Simplified Australian coastline as [lng,lat] vertices (clockwise from Cape York).
+  var AU_MAINLAND = [
+    [142.5,-10.7],[145.3,-14.8],[146.3,-18.5],[149.2,-21.1],[153.1,-25.9],[153.6,-28.2],
+    [153.1,-30.3],[151.8,-32.9],[151.2,-33.9],[150.9,-35.1],[150.0,-37.3],[148.0,-37.8],
+    [146.3,-38.9],[144.5,-38.5],[141.6,-38.4],[140.0,-37.5],[139.0,-35.9],[138.5,-35.6],
+    [137.8,-35.3],[136.9,-35.2],[135.9,-34.8],[134.0,-33.0],[132.0,-32.0],[129.0,-31.6],
+    [126.0,-32.3],[123.6,-33.9],[121.9,-33.9],[119.0,-34.2],[117.9,-35.1],[115.7,-34.3],
+    [115.0,-33.6],[115.7,-31.9],[114.9,-30.5],[114.6,-28.8],[113.7,-26.6],[113.4,-24.9],
+    [114.1,-21.8],[116.7,-20.7],[118.6,-20.3],[121.5,-18.6],[122.2,-18.0],[123.6,-17.3],
+    [124.4,-16.4],[125.8,-14.5],[127.5,-14.0],[129.0,-14.8],[130.2,-12.6],[131.0,-12.2],
+    [132.6,-11.5],[133.4,-11.9],[135.0,-12.0],[136.0,-12.1],[136.7,-12.2],[135.8,-14.9],
+    [136.9,-15.9],[137.9,-16.5],[139.5,-17.5],[140.8,-17.4],[141.6,-15.0],[141.5,-13.0],
+    [142.0,-11.5]
+  ];
+  var AU_TAS = [[144.7,-40.7],[148.3,-40.8],[148.3,-43.0],[146.9,-43.6],[145.5,-42.5]];
+  function auPath(ring){
+    return ring.map(function(p,i){ var xy=auProj(p[0],p[1]); return (i?'L':'M')+xy[0].toFixed(1)+','+xy[1].toFixed(1); }).join(' ')+' Z';
+  }
+  // Fallback coords so a visitor whose city we can't place still lands near their
+  // capital. Keyed by region (state) name as ip-api returns it.
+  var STATE_CENTRE={
+    'Queensland':[153.0,-27.5],'New South Wales':[151.2,-33.87],'Victoria':[144.96,-37.81],
+    'South Australia':[138.6,-34.93],'Western Australia':[115.86,-31.95],'Tasmania':[147.33,-42.88],
+    'Northern Territory':[130.84,-12.46],'Australian Capital Territory':[149.13,-35.28]
+  };
+  function renderMap(j){
+    var all=[].concat(j.online||[], j.recent||[]);
+    // cluster by rounded lat/lng (≈city), keeping a live flag + a label.
+    var clusters={};
+    all.forEach(function(s,idx){
+      var g=s.geo; if(!g) return;
+      var lat=Number(g.lat), lng=Number(g.lng);
+      if(!isFinite(lat)||!isFinite(lng)){
+        var c=STATE_CENTRE[g.region]; if(!c) return; lng=c[0]; lat=c[1];
+      }
+      // only plot Australia
+      if(lng<112||lng>154||lat<-44||lat>-9) { var cc=STATE_CENTRE[g.region]; if(!cc) return; lng=cc[0]; lat=cc[1]; }
+      var isLive=(idx < (j.online||[]).length);
+      var key=lat.toFixed(1)+','+lng.toFixed(1);
+      var cl=clusters[key]||(clusters[key]={lat:lat,lng:lng,city:g.city||g.region||'',region:g.region||'',n:0,live:0});
+      cl.n++; if(isLive) cl.live++;
+    });
+    var list=Object.keys(clusters).map(function(k){ return clusters[k]; }).sort(function(a,b){ return b.n-a.n; });
+    var total=list.reduce(function(n,c){ return n+c.n; },0);
+    var liveTotal=(j.onlineCount||0);
+    var head='<div class="map-card"><div class="map-head"><b>Live visitor map</b><span>Australia &middot; organic traffic</span></div>';
+    if(!list.length){
+      return head+'<div class="map-empty">No located visitors right now. As people browse, they appear here with a glowing dot over their city.</div></div>';
+    }
+    // build grid (meridians/parallels) for depth
+    var grid='';
+    for(var lg=120; lg<=150; lg+=10){ var a=auProj(lg,-9), b=auProj(lg,-44); grid+='<line class="au-grid" x1="'+a[0].toFixed(0)+'" y1="'+a[1].toFixed(0)+'" x2="'+b[0].toFixed(0)+'" y2="'+b[1].toFixed(0)+'"/>'; }
+    for(var la=-15; la>=-40; la-=10){ var c=auProj(112,la), d=auProj(154,la); grid+='<line class="au-grid" x1="'+c[0].toFixed(0)+'" y1="'+c[1].toFixed(0)+'" x2="'+d[0].toFixed(0)+'" y2="'+d[1].toFixed(0)+'"/>'; }
+    var dots=list.map(function(c){
+      var xy=auProj(c.lng,c.lat); var r=Math.min(14, 6+Math.sqrt(c.n)*2.2);
+      if(c.live){
+        return '<circle class="dot-live-halo" cx="'+xy[0].toFixed(1)+'" cy="'+xy[1].toFixed(1)+'" r="'+r.toFixed(1)+'"/>'+
+               '<circle class="dot-live" cx="'+xy[0].toFixed(1)+'" cy="'+xy[1].toFixed(1)+'" r="'+(r*0.45).toFixed(1)+'"><title>'+esc(c.city||c.region)+' — '+c.n+' visitor'+(c.n===1?'':'s')+'</title></circle>';
+      }
+      return '<circle class="dot-recent" cx="'+xy[0].toFixed(1)+'" cy="'+xy[1].toFixed(1)+'" r="'+(r*0.45).toFixed(1)+'"><title>'+esc(c.city||c.region)+' — '+c.n+'</title></circle>';
+    }).join('');
+    var svg='<div class="map-wrap"><svg class="map-svg" viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">'+
+      grid+
+      '<path class="au-land" d="'+auPath(AU_MAINLAND)+'"/>'+
+      '<path class="au-land" d="'+auPath(AU_TAS)+'"/>'+
+      dots+
+    '</svg></div>';
+    var cities=list.slice(0,6).map(function(c){
+      return '<span class="map-city">'+(c.live?'<i style="background:var(--gold-bright)"></i>':'<i style="background:rgba(201,162,39,.45)"></i>')+esc(c.city||c.region||'Unknown')+' <b>'+c.n+'</b></span>';
+    }).join('');
+    return head+
+      '<p class="map-sub"><b>'+liveTotal+'</b> browsing now &middot; <b>'+total+'</b> located in the last 30 min</p>'+
+      svg+
+      '<div class="map-legend"><span><i style="background:var(--gold-bright)"></i> Online now</span><span><i style="background:rgba(201,162,39,.45)"></i> Recent</span></div>'+
+      (cities?'<div class="map-cities">'+cities+'</div>':'')+
+    '</div>';
+  }
+  /* ---- traffic avenues: where organic sessions actually come from. Peptide
+     Cartel runs NO ads, so every bucket here is organic: search engines, AI
+     assistants, social referrals, direct and other. No landing-page / paid row. ---- */
   function renderChannels(sessions){
     var s=(sessions && sessions.ranges && sessions.ranges[anRange])||{};
     var ch=s.channels||{};
     var visits=Number(s.visitors)||0;
     var DEFS=[
-      { k:'landingPage', label:'Landing pages', color:'#E8C66B' },
-      { k:'meta', label:'Facebook / Instagram', color:'#6C8CE0' },
+      { k:'search', label:'Organic search', color:'#C9A227' },
+      { k:'ai', label:'AI assistants', color:'#3BA676' },
+      { k:'social', label:'Social', color:'#6C8CE0' },
       { k:'direct', label:'Direct', color:'#8E887A' },
-      { k:'google', label:'Google', color:'#C9A227' },
-      { k:'chatgpt', label:'ChatGPT', color:'#3BA676' },
       { k:'other', label:'Other', color:'#5B5648' }
     ];
     var rows=DEFS.map(function(d){ return { d:d, n:Number(ch[d.k])||0 }; }).filter(function(r){ return r.n>0; }).sort(function(a,b){ return b.n-a.n; });
@@ -597,9 +706,9 @@
         '<div class="av-bar"><i style="width:'+Math.max(3,Math.round(r.n/max*100))+'%;background:'+r.d.color+'"></i></div>'+
         '<div class="av-val">'+fmtNum(r.n)+'<small>'+(pct<10?pct.toFixed(1):Math.round(pct))+'% of visits</small></div></div>';
     }).join('') : '<div class="an-empty">No sessions in this range yet.</div>';
-    return '<div class="av-card"><div class="av-head"><b>Traffic avenues</b><span>where sessions come from &middot; '+RANGE_LABEL[anRange].toLowerCase()+'</span></div>'+
+    return '<div class="av-card"><div class="av-head"><b>Traffic avenues</b><span>where organic sessions come from &middot; '+RANGE_LABEL[anRange].toLowerCase()+'</span></div>'+
       body+
-      '<div class="av-note">Landing pages and Direct are counted together as landing-page traffic in the headline tile. Google and ChatGPT are the genuinely organic visits.</div></div>';
+      '<div class="av-note">All traffic is organic &mdash; the store runs no ads. Search engines and AI assistants are people who found you; direct is a typed URL or a saved link.</div></div>';
   }
   /* ---- Google searches: the ACTUAL terms people typed to find the store, from
      Search Console (Google hides them from the organic referrer, so this is the
@@ -634,7 +743,7 @@
   }
   function renderLive(j){
     var el=document.getElementById('live'); if(!el) return;
-    el.innerHTML=renderHero(j)+renderChannels(j)+renderSearchTerms()+renderAnalytics(j)+renderOnline(j)+renderFeed(j);
+    el.innerHTML=renderHero(j)+renderMap(j)+renderChannels(j)+renderSearchTerms()+renderAnalytics(j)+renderOnline(j)+renderFeed(j);
     [].forEach.call(el.querySelectorAll('.an-tab'), function(b){ b.onclick=function(){ anRange=b.getAttribute('data-an'); if(liveData) renderLive(liveData); }; });
   }
   function startPolling(){

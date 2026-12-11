@@ -1,0 +1,43 @@
+# Render Blueprint for Peptide Cartel — full Node backend (marketing + shop +
+# checkout + orders dashboard + auto order emails). Orders/analytics are
+# file-based on a persistent disk, exactly like synergybio.nz.
+# The /user community tracker (Postgres) is intentionally NOT included here; add
+# a Postgres service + NOVA_DB_OWNER_URL later to re-enable it. Without it the
+# tracker answers 503 and everything else works.
+#
+# The public site stays on Vercel (vercel.json proxies /api/* to this service),
+# so this backend only needs to answer the API + dashboard; it also serves the
+# full static site so the onrender.com URL works as a direct fallback.
+services:
+  - type: web
+    name: peptide-cartel
+    runtime: node
+    region: singapore            # closest Render region to Australia/NZ
+    plan: starter                # always-on; required for a persistent disk
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    disk:
+      name: cartel-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"               # Render puts exactly one proxy in front
+      - key: NOVA_ORDERS_DIR
+        value: /data/orders      # orders live on the persistent disk
+      - key: NOVA_PUBLIC_BASE
+        value: https://peptide-cartel-site.vercel.app
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: NOVA_ORDERS_KEY     # MUST equal EMBEDDED_KEY in dashboard/index.html, or the board 401s and stays blank
+        value: "pck_cartel_dash_7f3a9c2e5b1d4a86"
+      - key: NOVA_ORDERS_SECRET  # internal AES key for encrypting order PII + HMAC for email/review links (stable across deploys)
+        generateValue: true
+      - key: RESEND_API_KEY      # paste from resend.com to enable auto order/review emails
+        sync: false
+      - key: RESEND_FROM         # e.g. "Peptide Cartel <orders@thepeptidecartel.com>"
+        sync: false

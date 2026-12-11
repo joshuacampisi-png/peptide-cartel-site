@@ -35,12 +35,14 @@ function isOrganicSrc(k) { const kk = String(k || '').toLowerCase(); return ORGA
 /* Bucket a raw source token into a named traffic avenue for the breakdown panel.
    Order matters: an advertorial utm (meta:advertorial) is a landing page, not a
    Facebook click, so :advertorial is tested before the facebook/instagram rule. */
+// Peptide Cartel runs NO ads: all traffic is organic. Buckets are organic
+// channels only (AI assistants, organic search, organic social, direct, other).
+// No landing-page / paid-ad avenue, because there is none.
 function channelKey(k) {
   const kk = String(k || '').toLowerCase();
-  if (kk.indexOf('chatgpt') !== -1 || kk.indexOf('openai') !== -1) return 'chatgpt';
-  if (/:advertorial$/.test(kk) || kk.indexOf('landingpage') === 0 || ADVERTORIAL_HOSTS.some(function (h) { return kk.indexOf(h) !== -1; })) return 'landingPage';
-  if (kk.indexOf('google') !== -1) return 'google';
-  if (kk.indexOf('instagram') !== -1 || kk.indexOf('facebook') !== -1 || kk.indexOf('stagram') !== -1 || kk.indexOf('fb:') === 0 || kk.indexOf('l.facebook') !== -1 || kk.indexOf('lm.') === 0) return 'meta';
+  if (kk.indexOf('chatgpt') !== -1 || kk.indexOf('openai') !== -1 || kk.indexOf('perplexity') !== -1 || kk.indexOf('gemini') !== -1 || kk.indexOf('bard') !== -1 || kk.indexOf('copilot') !== -1 || kk.indexOf('claude') !== -1) return 'ai';
+  if (kk.indexOf('google') !== -1 || kk.indexOf('bing') !== -1 || kk.indexOf('duckduckgo') !== -1 || kk.indexOf('yahoo') !== -1 || kk.indexOf('ecosia') !== -1 || kk.indexOf('brave') !== -1 || kk.indexOf('startpage') !== -1 || kk.indexOf('qwant') !== -1 || kk.indexOf('yandex') !== -1) return 'search';
+  if (kk.indexOf('instagram') !== -1 || kk.indexOf('facebook') !== -1 || kk.indexOf('stagram') !== -1 || kk.indexOf('tiktok') !== -1 || kk.indexOf('reddit') !== -1 || kk.indexOf('youtube') !== -1 || kk.indexOf('fb:') === 0 || kk.indexOf('l.facebook') !== -1 || kk.indexOf('lm.') === 0 || kk.indexOf('t.co') !== -1 || kk.indexOf('twitter') !== -1 || kk.indexOf('x.com') !== -1) return 'social';
   if (kk === 'direct' || kk === '') return 'direct';
   return 'other';
 }
@@ -249,7 +251,7 @@ function aggregate(dayKeys) {
     return isOrganicSrc(k) ? n + srcs[k] : n;
   }, 0);
   // Named traffic-avenue breakdown for the "where sessions come from" panel.
-  var ch = { landingPage: 0, meta: 0, direct: 0, google: 0, chatgpt: 0, other: 0 };
+  var ch = { direct: 0, search: 0, ai: 0, social: 0, other: 0 };
   Object.keys(srcs).forEach(function (k) { ch[channelKey(k)] += srcs[k]; });
   acc.channels = ch;
   acc.topSearches = topOf(terms, 15).map(function (x) { return { term: x.key, count: x.count }; });
@@ -265,6 +267,7 @@ function ranges(now) {
     today: aggregate(keysForRange(now, 1, 0)),
     yesterday: aggregate(keysForRange(now, 1, 1)),
     d7: aggregate(keysForRange(now, 7, 0)),
+    d14: aggregate(keysForRange(now, 14, 0)),
     d30: aggregate(keysForRange(now, 30, 0)),
     // Previous equivalent window for each range, so the dashboard can show a
     // like-for-like delta chip on every tile.
@@ -272,6 +275,7 @@ function ranges(now) {
       today: aggregate(keysForRange(now, 1, 1)),
       yesterday: aggregate(keysForRange(now, 1, 2)),
       d7: aggregate(keysForRange(now, 7, 7)),
+      d14: aggregate(keysForRange(now, 14, 14)),
       d30: aggregate(keysForRange(now, 30, 30)),
     },
     dayElapsedFrac: briSecOfDay / 86400,

@@ -32,6 +32,41 @@ function prune(now) {
   }
 }
 
+/* Geo: resolve a visitor's state / city / lat-long from their IP so the dashboard
+   can plot an Australia map of where organic traffic is coming from. ip-api.com
+   free tier (no key, ~45 req/min), cached per IP so a multi-page session and its
+   repeat heartbeats cost one lookup. The IP itself is NEVER stored on a session,
+   only the resolved city/region/latlng. Private/local IPs are skipped. */
+const GEO_CACHE = new Map(); // ip -> { country, region, city, lat, lng, at }
+const GEO_TTL = 24 * 60 * 60 * 1000;
+function clientIp(c) {
+  const xff = String(c.req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return xff || String((c.req.socket && c.req.socket.remoteAddress) || '').replace(/^::ffff:/, '');
+}
+function lookupGeo(ip) {
+  if (!ip || /^(10\.|127\.|0\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1|fc|fd)/.test(ip)) return Promise.resolve(null);
+  const cached = GEO_CACHE.get(ip);
+  if (cached && (Date.now() - cached.at) < GEO_TTL) return Promise.resolve(cached);
+  return fetch('http://ip-api.com/json/' + encodeURIComponent(ip) + '?fields=status,country,countryCode,regionName,city,lat,lon', { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j || j.status !== 'success') return null;
+      const g = { country: j.country, countryCode: j.countryCode, region: j.regionName, city: j.city, lat: j.lat, lng: j.lon, at: Date.now() };
+      GEO_CACHE.set(ip, g);
+      return g;
+    }).catch(function () { return null; });
+}
+function attachGeo(c, vid) {
+  const ip = clientIp(c);
+  const s = SESSIONS.get(vid);
+  if (!s || s.geo || s._geoPending) return;
+  s._geoPending = true;
+  lookupGeo(ip).then(function (g) {
+    const cur = SESSIONS.get(vid);
+    if (cur) { cur._geoPending = false; if (g) cur.geo = { country: g.country, countryCode: g.countryCode, region: g.region, city: g.city, lat: g.lat, lng: g.lng }; }
+  });
+}
+
 /* Same dashboard key + CORS as the orders endpoints (duplicated deliberately to
    keep this module standalone). */
 let _warned = false;
@@ -85,6 +120,7 @@ module.exports = function (route) {
     // be measured at all.
     s.src = cleanStr(b.src, 80) || s.src || '';
     SESSIONS.set(vid, s);
+    attachGeo(c, vid); // resolve state/city/latlng once per session (organic map)
     prune(now);
     analytics.recordVisit(vid, page, now);
     if (s.src) analytics.recordEntry(vid, s.src, now);
@@ -125,6 +161,7 @@ module.exports = function (route) {
       const row = {
         vid: vid, page: s.page || '/', ref: s.ref || '', secondsAgo: secondsAgo,
         durationSec: Math.round((s.lastSeen - s.firstSeen) / 1000), hits: s.hits,
+        geo: s.geo || null,
       };
       if (now - s.lastSeen <= ONLINE_MS) { row.actions = analytics.eventsForVid(vid, 8); online.push(row); }
       else recent.push(row);

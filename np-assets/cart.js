@@ -108,6 +108,23 @@
     var vialCount = lines.reduce(function (s, l) { return s + (l.stackable ? l.qty : 0); }, 0);
     var stackableSubtotal = lines.reduce(function (s, l) { return s + (l.stackable ? l.lineCents : 0); }, 0);
     var tier = stackTier(vialCount);
+    // Free 3ml reconstitution needle: ALWAYS, one per SINGLE vial (not Full Kits).
+    // Zero the free portion BEFORE any discount, so a whole-cart % comes off the
+    // true merchandise subtotal (mirrors config.priceCart, which zeroes it first).
+    var ndId = CFG.freeReconNeedleId || '3ml-reconstitution-needle';
+    var singleVialCount = lines.reduce(function (s, l) { return s + ((l.stackable && !l.isKit) ? l.qty : 0); }, 0);
+    var freeReconNeedleUnits = 0, freeReconNeedleCents = 0;
+    if (singleVialCount >= 1) {
+      var ndLine = lines.filter(function (l) { return l.id === ndId; })[0];
+      if (ndLine) {
+        freeReconNeedleUnits = Math.min(ndLine.qty, singleVialCount);
+        freeReconNeedleCents = ndLine.unitCents * freeReconNeedleUnits;
+        ndLine.freeGift = true;                      // render as a free gift line
+        ndLine.wasLineCentsGift = ndLine.lineCents;  // the $10 to strike through
+        ndLine.lineCents = ndLine.unitCents * (ndLine.qty - freeReconNeedleUnits); // free units removed
+        subtotalCents -= freeReconNeedleCents;       // keep subtotal clean
+      }
+    }
     // deevip: extra % on the vial subtotal (when a vial is present) + free ship.
     // A review code (wholeCart): its % comes off the WHOLE merchandise subtotal
     // so it works even on an oral/equipment-only cart, and stacks with Stack &
@@ -139,24 +156,6 @@
       }
       // eligible but not yet in the cart -> prompt them to add it free
       freeBacWaterEligible = vialCount >= 1 && !bacWaterInCart;
-    }
-    // Free 3ml reconstitution needle: ALWAYS, one per SINGLE vial (not Full Kits).
-    // ZERO the free portion of the needle line (it costs nothing) and flag it so
-    // render() shows $10 struck through -> Free. Removed from the subtotal rather
-    // than shown as a discount, so the cart math reads cleanly.
-    var ndId = CFG.freeReconNeedleId || '3ml-reconstitution-needle';
-    var singleVialCount = lines.reduce(function (s, l) { return s + ((l.stackable && !l.isKit) ? l.qty : 0); }, 0);
-    var freeReconNeedleUnits = 0, freeReconNeedleCents = 0;
-    if (singleVialCount >= 1) {
-      var ndLine = lines.filter(function (l) { return l.id === ndId; })[0];
-      if (ndLine) {
-        freeReconNeedleUnits = Math.min(ndLine.qty, singleVialCount);
-        freeReconNeedleCents = ndLine.unitCents * freeReconNeedleUnits;
-        ndLine.freeGift = true;                      // render as a free gift line
-        ndLine.wasLineCentsGift = ndLine.lineCents;  // the $10 to strike through
-        ndLine.lineCents = ndLine.unitCents * (ndLine.qty - freeReconNeedleUnits); // free units removed
-        subtotalCents -= freeReconNeedleCents;       // keep subtotal clean
-      }
     }
     var itemsTotalCents = subtotalCents - discountCents;
     var thresholdCents = fs.enabled ? Math.round(fs.thresholdAud * 100) : Infinity;
@@ -619,7 +618,7 @@
     var perks = [];
     if (desc.wholeCart && (desc.extra || 0) > 0) {
       perks.push('<strong>' + desc.extra + '% off</strong> your entire order');
-      perks.push('Stacks on top of <strong>Stack &amp; Save</strong> on your vials');
+      if (CFG.stackSave && CFG.stackSave.enabled) perks.push('Stacks on top of <strong>Stack &amp; Save</strong> on your vials');
     } else if ((desc.extra || 0) > 0) {
       perks.push('<strong>An extra ' + desc.extra + '% off</strong> every Stack &amp; Save tier');
       perks.push('Stacks with your vials, up to <strong>25% off</strong>');

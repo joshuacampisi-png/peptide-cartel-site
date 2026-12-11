@@ -87,7 +87,16 @@ const PROMO_JOEY = {
 // Peptide Cartel: Nova's affiliate/commission codes (DEEVIP/NICKCEO/JOEYVIP)
 // removed — they auto-paid Nova's affiliates and must not run on the retailer's
 // store. Add the retailer's own codes here if/when wanted.
-const PROMOS = [];
+// VIP20: a public 20%-off-total-cart code (wholeCart => the percent comes off the
+// whole merchandise subtotal, works on any product, no vial requirement). Not an
+// affiliate code, so it never sticks to an email or pays a commission.
+const PROMO_VIP20 = {
+  code: 'vip20',
+  wholeCart: true,
+  extraStackPercent: 20,
+  label: 'VIP20',
+};
+const PROMOS = [PROMO_VIP20];
 // The product made free by a freeBacWater promo (the standard 3ml bac water).
 const FREE_BAC_WATER_ID = 'bacteriostatic-water-3ml';
 // ALWAYS-free gift: one 3ml reconstitution needle per SINGLE peptide vial (never

@@ -82,8 +82,8 @@ const flowPath = (ref) => path.join(FLOW_DIR, ref + '.json');
 
 /* ---- create ------------------------------------------------------------- */
 function makeReference() {
-  // Base36 of the request time, uppercased. Unique and sortable. NP- prefix.
-  return 'NP-' + Date.now().toString(36).toUpperCase();
+  // Base36 of the request time, uppercased. Unique and sortable. PC- prefix.
+  return 'PC-' + Date.now().toString(36).toUpperCase();
 }
 
 async function saveOrder(order) {

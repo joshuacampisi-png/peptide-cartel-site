@@ -232,7 +232,7 @@ module.exports = function (route) {
     if (!code) return c.json(200, { valid: false });
     var promo = cfg.resolvePromo(code);
     if (promo) {
-      return c.json(200, { valid: true, code: promo.code, label: promo.label, extraStackPercent: promo.extraStackPercent || 0, freeShipping: !!promo.freeShipping, freeBacWater: !!promo.freeBacWater, giveawayBonusTickets: promo.giveawayBonusTickets || 0, kind: 'promo' });
+      return c.json(200, { valid: true, code: promo.code, label: promo.label, extraStackPercent: promo.extraStackPercent || 0, wholeCart: !!promo.wholeCart, freeShipping: !!promo.freeShipping, freeBacWater: !!promo.freeBacWater, giveawayBonusTickets: promo.giveawayBonusTickets || 0, kind: 'promo' });
     }
     const rc = reviewCodes.validate(code);
     if (rc) return c.json(200, {
