@@ -30,7 +30,7 @@ services:
       - key: NOVA_ORDERS_DIR
         value: /data/orders      # orders live on the persistent disk
       - key: NOVA_PUBLIC_BASE
-        value: https://peptide-cartel-site.vercel.app
+        value: https://peptidecartelaustralia.com
       - key: SESSION_SECRET
         generateValue: true
       - key: NOVA_ORDERS_KEY     # MUST equal EMBEDDED_KEY in dashboard/index.html, or the board 401s and stays blank
